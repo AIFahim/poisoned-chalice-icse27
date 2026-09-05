@@ -29,11 +29,12 @@ def metric(p):
     import numpy as np; s=torch.softmax(torch.tensor(p.predictions),-1)[:,1].numpy()
     return {"auc": roc_auc_score(p.label_ids, s)}
 args=TrainingArguments(output_dir="/scratch/25275311/ft_out", per_device_train_batch_size=4,
-    gradient_accumulation_steps=4, num_train_epochs=a.epochs, learning_rate=5e-5, warmup_ratio=0.03, max_grad_norm=1.0, fp16=True,
-    eval_strategy="epoch", save_strategy="no", logging_steps=50, report_to=[])
+    gradient_accumulation_steps=4, num_train_epochs=a.epochs, learning_rate=5e-5, max_grad_norm=1.0, fp16=True,
+    eval_strategy="steps", eval_steps=500, save_strategy="steps", save_steps=500, save_total_limit=3, logging_steps=50, report_to=[])
 trn=Trainer(model=model,args=args,train_dataset=dtr,eval_dataset=dva,
             data_collator=DataCollatorWithPadding(tok),compute_metrics=metric)
-trn.train(); print("EVAL:", trn.evaluate(), flush=True)
+import os
+trn.train(resume_from_checkpoint=os.path.isdir("/scratch/25275311/ft_out") and any(d.startswith("checkpoint") for d in os.listdir("/scratch/25275311/ft_out"))); print("EVAL:", trn.evaluate(), flush=True)
 model.save_pretrained("/scratch/25275311/ft_adapter"); tok.save_pretrained("/scratch/25275311/ft_adapter"); print("saved LoRA adapter", flush=True)
 # predict all validation rows -> submission
 dall=Dataset.from_pandas(va[["content"]]).map(tok_fn,batched=True)

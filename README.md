@@ -9,6 +9,7 @@ strong-L2 logistic regression, 5-fold OOF AUC 0.738). Beats every loss-based att
 activations are orthogonal to loss (lifts both the AUC and novelty halves of `½(AUC+novelty)`).
 
 ## New teammate? Start here
+0. **`CHANGELOG.md`** — chronological log of EVERY submission (method + score) and the current best. Start here to see the whole journey and what to ensemble.
 1. **`notebooks/poisoned-chalice-solution.ipynb`** — the full tracking notebook: every method +
    code + LB score, wins and negatives, and the reproducible winning cell.
 2. **`WRITEUP.md`** — narrative write-up of the approach.
