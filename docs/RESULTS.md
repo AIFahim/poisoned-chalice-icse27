@@ -28,3 +28,26 @@ metric) is itself modest, i.e. nobody has a silver bullet; it's a marginal-gains
 2. **Direct Stack-overlap lookup** — "member" = in The Stack (a public corpus); content-level
    n-gram/hash/dedup matching against The Stack. Strong in theory, heavy infra.
 3. Per-language calibration + metric-specific operating point (once the official metric is known).
+
+## Leaderboard progression (submitted)
+| approach | LB score |
+|---|---|
+| 3b plain loss (baseline reproduction — verifies pipeline) | 0.28298 |
+| 3b min-k%++ | 0.27646 |
+| 3b blend | 0.28178 |
+| 15b neg_loss | 0.30302 |
+| 15b min-k% | 0.30643 |
+| 15b + cross-scale, blend_all | 0.34912 |
+| **15b min-k% + (15b−3b) diff blend (blend15_diff)** | **0.36322 → #1** |
+
+**Winning signal:** cross-scale memorization difference. A larger model (15b) memorizes training
+members harder than a smaller one (3b); `loss_15b − loss_3b` isolates files the big model
+memorized that the small one didn't → strong membership signal. Blended with 15b min-k% it took
+1st (CV AUC 0.68 vs 0.55 for single-3b attacks). Run cache lives on /scratch (home quota too small
+for the 30GB 15b).
+
+## Next headroom
+- Add a 3rd scale (7b) for a richer cross-scale curve.
+- Reference calibration with a same-family non-Stack model.
+- Per-language calibration; k-sweep for min-k%.
+- Direct Stack-overlap lookup (heaviest, likely strongest).

@@ -23,17 +23,24 @@ def main():
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--out", default="scores_attacks.csv")
+    ap.add_argument("--device-map", default=None, help="set to 'auto' to shard across GPUs")
     args = ap.parse_args()
 
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dtype = torch.float16 if dev.type == "cuda" else torch.float32
     print(f"device={dev} dtype={dtype}", flush=True)
     tok = AutoTokenizer.from_pretrained(args.model)
-    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype).to(dev).eval()
+    if args.device_map:
+        model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype, device_map=args.device_map).eval()
+        in_dev = model.get_input_embeddings().weight.device
+    else:
+        model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype).to(dev).eval()
+        in_dev = dev
+    print("input_device", in_dev, flush=True)
 
     @torch.inference_mode()
     def scores(text):
-        enc = tok(text, return_tensors="pt", truncation=True, max_length=args.max_length).to(dev)
+        enc = tok(text, return_tensors="pt", truncation=True, max_length=args.max_length).to(in_dev)
         ids = enc["input_ids"]
         if ids.shape[1] < 2:
             return {k: math.nan for k in ("neg_loss","mink20","mink20pp","zlib")}
