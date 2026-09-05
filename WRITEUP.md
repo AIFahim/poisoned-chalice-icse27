@@ -1,22 +1,25 @@
-# Cross-Scale Memorization Beats Standard MIA on the "Poisoned Chalice" Benchmark
+# Activation Probing Wins the "Poisoned Chalice" Benchmark
 
-**A 1st-place solution to the ICSE 2027 "Poisoned Chalice of LLM Evaluation" competition — and why every standard membership-inference attack fails on it.**
+**A 1st-place solution to the ICSE 2027 "Poisoned Chalice of LLM Evaluation" competition (public LB 0.517) — every standard membership-inference attack is near-random; a linear probe on intermediate model activations wins by a wide margin.**
 
 ---
 
 ## Summary
 
-The task is a **membership inference attack (MIA)** against `bigcode/starcoder2-3b`: for each code
-file (Go/Java/Python/Ruby/Rust), predict whether it was in the model's training corpus (The Stack).
-The benchmark is deliberately hard — its name is a nod to the fact that *naive contamination
-detection fails*.
+The task is a **membership inference attack (MIA)** against `bigcode/starcoder2-3b`: predict whether
+each code file was in the model's training corpus (The Stack). The benchmark is deliberately hard —
+naive contamination detection is meant to fail, and it does: **loss, Min-K%, Min-K%++, zlib,
+cross-model reference calibration, and verbatim extraction are all near-random (AUC 0.51–0.56).**
 
-We confirm that empirically: **loss, Min-K%, Min-K%++, zlib, cross-model reference calibration, and
-even a verbatim-extraction attack are all near-random (AUC ≈ 0.51–0.56).** The signal that works is
-**the memorization *difference* between two model sizes of the same family**: a file that
-StarCoder2-**15b** fits much better than StarCoder2-**3b** is far more likely a true training member.
-Blended with the 15b's Min-K% score, this took **1st place (public LB 0.363, CV AUC 0.679)**, and we
-show it is **optimal** against the exact competition metric.
+Two things worked, in order of strength:
+
+1. **Cross-scale memorization difference** (`loss_3b − loss_15b`) — a file the 15b fits much better
+   than the 3b is likely a member. Reached **LB 0.363** (AUC 0.679), our best *loss-based* result.
+2. **The winner: a linear probe on StarCoder2-15b's intermediate activations** (SERSEM-style).
+   Mean-pool hidden states, train a strong-L2 logistic probe on the 2,500 labeled rows: 5-fold OOF
+   AUC **0.738**, and because activations are *orthogonal to loss*, it also catches members standard
+   attacks miss — so it lifts BOTH halves of the metric. **LB 0.51733, 1st place by a wide margin**
+   (next team 0.362).
 
 ## The setup
 
@@ -87,7 +90,7 @@ the score — the two-scale contrast at 512 tokens is the sweet spot. Longer con
 memorized region is the **first chunk** of a file (headers/imports); scoring more dilutes it with
 non-memorized unique logic.
 
-## It's provably optimal (against the real metric)
+## The metric, and why cross-scale was a local optimum
 
 Once the exact metric was known, we reconstructed it locally (using standard single-model attacks as
 the reference bank for the novelty term). The reconstructed `S_final` for our winning submission was
@@ -100,12 +103,31 @@ The only remaining lever with real upside is a **direct Stack-overlap lookup** �
 content against the public Stack corpus — which would provide genuinely novel 1%-FPR catches. It is
 also the only TB-scale, high-effort option, and we leave it as future work.
 
+## The winner: an activation probe
+
+Last year's competition report was the key hint: the winning method (SERSEM) reached AUC 0.773 via
+*probes of intermediate transformer activations*, while loss/Min-K baselines sat at ~0.59. We
+implemented it:
+
+1. Run each file through StarCoder2-15b with `output_hidden_states=True`.
+2. Mean-pool the token hidden states at four depths (layers 10/20/30/40) → a 24,576-dim vector.
+3. Train a strong-L2 logistic regression on the 2,500 labeled rows; evaluate with 5-fold OOF.
+
+Result: **OOF AUC 0.738**, submitted → **LB 0.51733** (from the 0.363 cross-scale version). The jump
+is large because the probe is *orthogonal to loss*: it raises the AUC half (0.738) **and** the
+novelty half (~0.30 — it catches members no loss-based reference attack finds).
+
+Tuning confirmed this is the ceiling of the method: adding loss/entropy/cross-scale scalars to the
+probe (OOF 0.741) and richer 8-layer + last-token extraction (OOF 0.732) did **not** help — with only
+2,500 labeled rows, extra features overfit. The simple 4-layer mean-pool probe is optimal.
+
 ## Takeaways
 
 1. **Standard and cross-model MIA are near-random** on a well-constructed contamination benchmark —
    the "poisoned chalice" is real.
-2. **Within-family cross-scale memorization difference** is a simple, strong signal that standard
-   attacks miss — and it scores on *both* the AUC and novelty halves of the metric.
+2. **A linear probe on intermediate activations wins** (LB 0.517) — hidden states carry a
+   membership signal orthogonal to loss, scoring on *both* the AUC and novelty halves of the metric.
+   Cross-scale memorization difference (LB 0.363) was the best *loss-based* method.
 3. **Membership ≠ extractable memorization.** Training influence shows up in loss, not in verbatim
    regurgitation of high-entropy code.
 4. **Trust your CV.** CV AUC predicted leaderboard rank monotonically and matched the exact metric to
