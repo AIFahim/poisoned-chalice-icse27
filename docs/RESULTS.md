@@ -114,3 +114,22 @@ Proxy S_final 0.3631 ≈ actual LB 0.36322 (match to 4 dp) → our CV now predic
 and blend15_diff is PROVABLY optimal among model-based features. Boosting the novel diff to raise
 the novelty half costs more AUC than it gains. Higher S_final needs truly novel 1%-FPR catches
 (members no standard attack finds) → only the direct Stack-overlap lookup provides that.
+
+## Verbatim-extraction attack — negative (and informative)
+Greedy-generate 32 tokens from a 192-token prefix (15b), measure verbatim reproduction.
+| feature | AUC |
+|---|---|
+| extract exact-match | 0.510 |
+| extract longest-run | 0.512 |
+| #1 + extraction blend | 0.630 (worse than 0.679) |
+
+Verbatim reproduction is **near-random** and hurts the blend. Key finding: "member" (Stack overlap)
+does NOT imply the model can regurgitate the file — training influence lowers *loss* (soft signal
+our cross-scale diff catches) but code is too high-entropy for exact reproduction. Membership here
+is about training influence, not extractable memorization.
+
+## FINAL: five negatives confirm the ceiling
+Standard MIA, 7b/3-scale, longer context (1024), DeepSeek reference, and verbatim extraction all
+fail to beat **blend15_diff (15b min-k% + (15b−3b) neg-loss diff, 512 tok): CV AUC 0.679, LB 0.363,
+1st place** — proven optimal against the exact metric ½(AUC+novelty). Only untried lever with real
+upside: direct Stack-overlap lookup (TB-scale infra).
