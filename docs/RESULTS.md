@@ -164,3 +164,19 @@ probe+cross-scale OOF blend.
 intermediate activations** (mean-pooled hidden states, strong-L2 logistic regression). This beats
 all loss-based attacks (~0.28-0.36) because activations are orthogonal to loss, lifting BOTH the AUC
 and the novelty halves of the metric. Key credit: last-year's report pointed to activation probing.
+
+## Multi-model ensemble — negative (confirms the ceiling)
+Probing all Stack-trained StarCoder2 sizes and ensembling:
+| probe | OOF AUC |
+|---|---|
+| 15b alone | 0.738 |
+| 7b alone | 0.699 |
+| 3b alone | 0.683 |
+| 15b+7b | 0.727 |
+| 15b+7b+3b | 0.719 |
+
+Smaller models are weaker AND correlated with the 15b -> ensembling *dilutes*, doesn't help. Rules
+out a small StarCoderBase-1B (v1) too (even weaker). Only a large, uncorrelated Stack-trained model
+could help (StarCoderBase-15.5b v1) but it's gated. **Final ceiling: single 15b activation probe,
+OOF 0.738 -> LB 0.51733, 1st place.** Ungated open-source search (Kaggle Models/Datasets) found only
+StarCoder2 (already have) and small v1 mirrors.
