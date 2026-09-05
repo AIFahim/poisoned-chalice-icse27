@@ -198,3 +198,15 @@ validation-labeled rows. Training on 20k train.csv rows (GPU MLP on 15b activati
 **LB 0.517 -> 0.600, 1st by a landslide.** Lesson: maximise BOTH halves of the metric — a data-rich
 high-AUC probe for AUC, a different probe for novelty, blended. Next: full 49k train data + LoRA
 fine-tuning (both now clearly justified since more data helped hugely).
+
+## Full 49k data -> LB 0.635
+Probe trained on ALL 49,040 train.csv rows (GPU MLP on 15b activations): val-labeled AUC 0.8698
+(2.5k=0.738, 20k=0.843, 49k=0.870). Blended with original high-novelty probe:
+| blend | LB |
+|---|---|
+| pure 49k probe | 0.554 |
+| w50 | 0.6343 |
+| **w60** | **0.63496 (best)** |
+| w65 | 0.6295 |
+Progression: 0.363 (cross-scale) -> 0.517 (probe) -> 0.600 (20k blend) -> 0.635 (49k blend). Next:
+QLoRA fine-tuning (end-to-end classifier).
