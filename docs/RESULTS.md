@@ -68,3 +68,15 @@ Stack-overlap lookup, a different and heavier approach.
 ## CV↔LB correlation (validates the whole method)
 CV AUC predicts LB rank monotonically: (0.541→0.276), (0.554→0.283), (0.608→0.303),
 (0.614→0.306), (0.661→0.349), (0.679→0.363). Trust the CV.
+
+## Longer context (max_length 1024) — negative
+| feature | AUC@512 | AUC@1024 |
+|---|---|---|
+| 15b neg_loss | 0.608 | 0.587 |
+| 15b min-k% | 0.614 | 0.593 |
+| winning blend (mk15 + 15b−3b diff) | 0.679 | 0.670 |
+
+Longer context *dilutes* the signal — the memorized region is the first chunk of a file (headers/
+imports); scoring more mixes in non-memorized unique logic. **512 tokens is the sweet spot.**
+Model-scale approach confirmed maxed at CV 0.679 / LB 0.363 (1st). Remaining upside = a
+different-corpus code reference model (calibration) or direct Stack-overlap lookup.
