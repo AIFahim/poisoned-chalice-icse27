@@ -180,3 +180,21 @@ out a small StarCoderBase-1B (v1) too (even weaker). Only a large, uncorrelated 
 could help (StarCoderBase-15.5b v1) but it's gated. **Final ceiling: single 15b activation probe,
 OOF 0.738 -> LB 0.51733, 1st place.** Ungated open-source search (Kaggle Models/Datasets) found only
 StarCoder2 (already have) and small v1 mirrors.
+
+## BREAKTHROUGH 2: train.csv (more data) + probe blend -> LB ~0.60
+We had been ignoring `train.csv` (49,040 labeled rows) and training the probe on only 2,500
+validation-labeled rows. Training on 20k train.csv rows (GPU MLP on 15b activations):
+- val-labeled AUC **0.843** (from 0.738) — beats SERSEM's 0.773.
+- BUT alone it scored LB 0.5085 (< 0.517): higher AUC, LOWER novelty (its top-1% overlaps standard
+  attacks more). The metric's ½(AUC+novelty) has an AUC/novelty tension.
+- **Fix: blend the high-AUC 20k probe with the original high-novelty probe.**
+  | blend (new/old) | LB |
+  |---|---|
+  | 0.35/0.65 | 0.5875 |
+  | 0.50/0.50 | 0.5967 |
+  | 0.65/0.35 | 0.5988 |
+  | **0.60/0.40** | **0.59966** (best) |
+
+**LB 0.517 -> 0.600, 1st by a landslide.** Lesson: maximise BOTH halves of the metric — a data-rich
+high-AUC probe for AUC, a different probe for novelty, blended. Next: full 49k train data + LoRA
+fine-tuning (both now clearly justified since more data helped hugely).
