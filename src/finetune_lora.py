@@ -16,7 +16,7 @@ model=AutoModelForSequenceClassification.from_pretrained(a.model, num_labels=2, 
 model.config.pad_token_id=tok.pad_token_id
 model=prepare_model_for_kbit_training(model)
 lora=LoraConfig(r=16,lora_alpha=32,lora_dropout=0.05,bias="none",task_type="SEQ_CLS",
-                target_modules=["q_proj","k_proj","v_proj","o_proj"])
+                target_modules=["q_proj","k_proj","v_proj","o_proj"], modules_to_save=["score"])
 model=get_peft_model(model,lora); model.print_trainable_parameters()
 tr=pd.read_csv("/home/people/25275311/mia/data/train.csv"); tr["label"]=(tr["membership"]=="member").astype(int)
 va=pd.read_csv("/home/people/25275311/mia/data/validation.csv"); va_lab=va.dropna(subset=["membership"]).copy(); va_lab["label"]=(va_lab["membership"]=="member").astype(int)
@@ -29,11 +29,12 @@ def metric(p):
     import numpy as np; s=torch.softmax(torch.tensor(p.predictions),-1)[:,1].numpy()
     return {"auc": roc_auc_score(p.label_ids, s)}
 args=TrainingArguments(output_dir="/scratch/25275311/ft_out", per_device_train_batch_size=4,
-    gradient_accumulation_steps=4, num_train_epochs=a.epochs, learning_rate=1e-4, fp16=True,
+    gradient_accumulation_steps=4, num_train_epochs=a.epochs, learning_rate=5e-5, warmup_ratio=0.03, max_grad_norm=1.0, fp16=True,
     eval_strategy="epoch", save_strategy="no", logging_steps=50, report_to=[])
 trn=Trainer(model=model,args=args,train_dataset=dtr,eval_dataset=dva,
             data_collator=DataCollatorWithPadding(tok),compute_metrics=metric)
 trn.train(); print("EVAL:", trn.evaluate(), flush=True)
+model.save_pretrained("/scratch/25275311/ft_adapter"); tok.save_pretrained("/scratch/25275311/ft_adapter"); print("saved LoRA adapter", flush=True)
 # predict all validation rows -> submission
 dall=Dataset.from_pandas(va[["content"]]).map(tok_fn,batched=True)
 pred=trn.predict(dall); s=torch.softmax(torch.tensor(pred.predictions),-1)[:,1].numpy()
