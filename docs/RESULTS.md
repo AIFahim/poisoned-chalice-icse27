@@ -150,3 +150,17 @@ Submitted -> **LB 0.51733** (from 0.363). The probe is orthogonal to loss, so it
 half (0.738) AND the novelty half (~0.30, since it catches members loss attacks miss). Activation
 probing >> any loss-based attack here. Next: larger-model probe (DeepSeek-33b/Qwen-32b), more layers,
 probe+cross-scale OOF blend.
+
+## Probe tuning — maxed at LB 0.517
+- Adding loss/entropy/cross-scale scalars to the probe: OOF 0.738 -> 0.741 (marginal, no submit).
+- Richer extraction (8 layers + last-token pooling, 98k features): OOF 0.730-0.732 -> WORSE (extra
+  dims overfit on 2,500 labeled rows). Best config 0.7317 < 0.738.
+- **Optimal probe = 4-layer mean-pool + strong-L2 LR, OOF AUC 0.738 -> LB 0.51733 (1st by a wide
+  margin).** A larger *different-family* model (DeepSeek-33b/Qwen-32b) would probe the wrong corpus
+  (not The Stack) and is expected to be weaker, not stronger.
+
+## FINAL RESULT
+1st place, LB 0.51733 (next: 0.362). Winning method: **SERSEM-style linear probe on StarCoder2-15b
+intermediate activations** (mean-pooled hidden states, strong-L2 logistic regression). This beats
+all loss-based attacks (~0.28-0.36) because activations are orthogonal to loss, lifting BOTH the AUC
+and the novelty halves of the metric. Key credit: last-year's report pointed to activation probing.
