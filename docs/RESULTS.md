@@ -133,3 +133,20 @@ Standard MIA, 7b/3-scale, longer context (1024), DeepSeek reference, and verbati
 fail to beat **blend15_diff (15b min-k% + (15b−3b) neg-loss diff, 512 tok): CV AUC 0.679, LB 0.363,
 1st place** — proven optimal against the exact metric ½(AUC+novelty). Only untried lever with real
 upside: direct Stack-overlap lookup (TB-scale infra).
+
+## BREAKTHROUGH: SERSEM-style activation probe (LB 0.517, was 0.363)
+Prompted by last year's report (SERSEM won at 0.773 AUC via activation probes). Extract mean-pooled
+hidden states from StarCoder2-15b (layers 10/20/30/40, 24,576-dim), train a strong-L2 logistic probe
+on the 2,500 labeled rows, 5-fold OOF.
+
+| probe | 5-fold OOF AUC |
+|---|---|
+| PCA128 + LR | 0.715 |
+| PCA256 + LR | 0.721 |
+| **strong-L2 LR (C=0.005)** | **0.738** |
+| (prior best: cross-scale diff) | 0.679 |
+
+Submitted -> **LB 0.51733** (from 0.363). The probe is orthogonal to loss, so it lifts BOTH the AUC
+half (0.738) AND the novelty half (~0.30, since it catches members loss attacks miss). Activation
+probing >> any loss-based attack here. Next: larger-model probe (DeepSeek-33b/Qwen-32b), more layers,
+probe+cross-scale OOF blend.
