@@ -51,3 +51,20 @@ for the 30GB 15b).
 - Reference calibration with a same-family non-Stack model.
 - Per-language calibration; k-sweep for min-k%.
 - Direct Stack-overlap lookup (heaviest, likely strongest).
+
+## 7b / 3-scale / logistic — negative results (CV, trustworthy since CV↔LB monotonic)
+| blend | CV AUC |
+|---|---|
+| **best: 15b min-k% + (15b−3b) diff (rank)** | **0.6794** |
+| 3-scale rank blends (add 7b) | 0.637–0.674 |
+| logistic, all 12 scale features (5-fold OOF) | 0.6741 |
+| logistic, 2 winning feats (5-fold OOF) | 0.6766 |
+
+Adding a 3rd scale (7b) dilutes the signal; the 15b-vs-3b contrast already captures memorization
+cleanly. Fitted logistic blends don't beat the hand-picked rank-sum (slight overfit). **Ceiling of
+the model-scale approach ≈ CV AUC 0.68 / LB 0.363 (1st place).** Further gains need the direct
+Stack-overlap lookup, a different and heavier approach.
+
+## CV↔LB correlation (validates the whole method)
+CV AUC predicts LB rank monotonically: (0.541→0.276), (0.554→0.283), (0.608→0.303),
+(0.614→0.306), (0.661→0.349), (0.679→0.363). Trust the CV.
