@@ -80,3 +80,20 @@ Longer context *dilutes* the signal — the memorized region is the first chunk 
 imports); scoring more mixes in non-memorized unique logic. **512 tokens is the sweet spot.**
 Model-scale approach confirmed maxed at CV 0.679 / LB 0.363 (1st). Remaining upside = a
 different-corpus code reference model (calibration) or direct Stack-overlap lookup.
+
+## DeepSeek-Coder reference (calibration) — negative
+| feature | CV AUC |
+|---|---|
+| best (mk15 + 15b−3b diff) | 0.6794 |
+| deepseek ratio (nl15 − nl_deepseek) | 0.566 |
+| best blend with deepseek | 0.654 |
+
+A different-corpus reference doesn't help: DeepSeek-Coder trained on GitHub overlapping The Stack,
+so its loss correlates with StarCoder2's and the ratio doesn't isolate membership. The WITHIN-FAMILY
+scale diff (same data, different memorization) beats any cross-model reference.
+
+## Conclusion (model-based approach)
+Winning recipe: **StarCoder2 15b min-k% + (15b − 3b) neg-loss diff, rank-blended, 512 tokens.**
+CV AUC 0.679 → LB 0.363 → **1st place.** Four negatives confirm the ceiling: standard MIA (min-k/
+zlib), 7b/3-scale, longer context, and different-corpus reference all fail to beat it. Only remaining
+upside: direct Stack-overlap lookup (heavy, TB-scale).
