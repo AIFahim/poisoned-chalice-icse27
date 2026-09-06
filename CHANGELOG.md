@@ -2,11 +2,13 @@
 
 A chronological log of **every submission**: what we did, the leaderboard score, and the code that
 produced it. Newest breakthroughs at the bottom. Metric: `S_final = ½(AUC-ROC + S_novelty)`.
-Current best: **0.63496 (1st place)**. Teammate joining? Read `README.md` → this file → the notebook.
+Current best: **0.70119 (1st place)**. Teammate joining? Read `README.md` → this file → the notebook.
 
 ## Legend
 - **LB** = public leaderboard score. **CV** = local validation AUC. `↑#1` = became 1st place.
-- All models run on Sonic (UCD cluster); Kaggle scores our submitted CSV (it runs no model).
+- All models run on Sonic (UCD cluster). Kaggle **Stage 1** scores a submitted CSV (it runs no model),
+  but **Stage 2 — which produces the final ranking — re-executes your notebook** against an
+  undisclosed model. See Phase 6.
 
 ---
 
@@ -50,28 +52,105 @@ overlaps standard attacks), so *alone* it scores lower (0.554); **blending it wi
 probe captures both halves** → 0.635. More data lifts AUC monotonically (2.5k=0.738, 20k=0.843,
 49k=0.870).
 
-## Phase 4 — Fine-tuning the backbone (QLoRA) — IN PROGRESS
-Frozen backbone maxed at 0.635. Fine-tuning adapts the backbone to the task (upside on top).
-- `finetune_lora.py` — QLoRA (4-bit + LoRA, trainable `score` head) fine-tune of StarCoder2-15b as a
-  membership classifier on 49k. Checkpoints + eval AUC every 500 steps. **Running.** Step-500 eval
-  AUC = 0.696 (early; climbing).
-- `extract_ft.py` + `train_ft_probe.py` — extract activations from the fine-tuned backbone, probe,
-  and blend into our best (`sub_ftprobe_addbest*`). Testing whether the fine-tuned backbone adds to
-  0.635. **Running (checkpoint-500 test).**
+## Phase 4 — Fine-tuning the backbone (QLoRA) — DONE
+`finetune_lora.py`: 4-bit + LoRA fine-tune of StarCoder2-15b as a membership classifier on 49k,
+1 epoch (3,065 steps). Eval AUC by step: 500=0.6955, 1000=0.7719, 1500=0.8098, 2000=0.8232,
+2500=0.8374, 3000=0.8409, **3065=0.8410** (plateaued; 3000→3065 gained 0.0001).
+
+| # | method | LB | val AUC | script |
+|---|---|---|---|---|
+| 15 | ft classifier alone (`sub_finetune.csv`) | 0.4971 | 0.8410 | `finetune_lora.py` |
+| 16 | ft-classifier + 0.635-best, rank-blend w0.10..0.90 | peak **0.65102 ↑#1** at w0.39 | — | `blend_ft_clf.py` |
+
+The weight curve is informative: LB rose to w0.40 (0.6480) then fell off hard (w0.70=0.5829,
+w0.90=0.5242). Peak plateau w0.37–0.39 ≈ 0.650. **Opposite of the ckpt-500 test**, where more ft
+weight always hurt — a strong ft component wants real weight, a weak one wants none.
+
+## Phase 5 — ft-backbone probe + feature fusion → 0.70119  ⭐ breakthrough
+Re-ran `extract_ft.py` (+ new `--start/--end` chunking) on the **full 49k** using ckpt-2500, then
+`train_ft_probe2.py`. Then `train_fusion_probe.py`: concatenate FROZEN 15b activations with the
+fine-tuned-backbone activations (24,576 + 24,576 = 49,152 dims) and train one MLP on all 49k.
+
+| component | val AUC | note |
+|---|---|---|
+| `p49k` frozen 49k probe | 0.8698 | previous AUC driver |
+| ft-probe ckpt-500 / 20k | 0.8467 | earlier attempt |
+| **`ft2`** ft-backbone probe, 49k | **0.8943** | best single component |
+| **`fusion`** frozen⊕ft2 concat, 49k | 0.8924 | *lower AUC but scored HIGHER on LB* |
+
+| # | method | LB | script |
+|---|---|---|---|
+| 17 | ft2 + novelty blend w0.60 | **0.68402 ↑#1** | `train_ft_probe2.py` |
+| 18 | fusion + novelty w0.58 | 0.68894 | `train_fusion_probe.py` |
+| 19 | (ft2+fusion avg) + novelty, b0.64 | 0.69034 | `blend_local.py` |
+| 20 | driver grid b0.66/m0.30 | 0.69697 | `blend_local.py` |
+| 21 | refine b0.67/m0.20 | 0.69904 | `blend_local.py` |
+| 22 | **b0.68 / m0.22** | **0.70119 ↑#1** | `blend_local.py` |
+
+**Winning recipe (LB 0.70119):**
+`0.68 · [0.22·rank(ft2) + 0.78·rank(fusion)] + 0.32·rank(novelty probe)`
+
+**Lesson — val AUC mis-ranks components.** `fusion` had *lower* val AUC than `ft2` (0.8924 vs
+0.8943) but beat it on the LB alone (0.6889 vs 0.6840) and ended up carrying ~78% of the driver.
+Do not prune a component on val AUC; test it on the LB.
+
+**Lesson — the local novelty proxy LEAKS.** `sub_probe_probe.csv` (the novelty probe) was trained on
+the 2,500 *labeled validation rows*, i.e. exactly the rows any local proxy scores on. It reads
+AUC=1.000 / novelty=1.000 there. Any local S_final for a blend containing it is inflated, and a
+higher novelty weight inflates it further. **The novelty mixing weight is LB-tunable only.** This —
+not "over-estimation" — is why the w60 blend read 0.9695 locally and 0.635 on the LB.
+
+**Negatives this phase** (`ensemble_search.py`, coordinate ascent + split-half validation):
+- Searched leak-free weight mixes **overfit**: fit 0.6648 / held-out 0.5802, *below* ft2 alone
+  (0.6056). All 24 searched candidates scored under the then-best on the LB. Split-half caught it.
+- Anti-reference penalty (explicitly pushing the top-1% away from loss/Min-K attacks): best 0.64706.
+- 4th component (ckpt-500 ft-probe) added to the blend: 0.632–0.634, *hurts* — weak + correlated.
+- w50/w65 bases instead of w60: 0.6418 / 0.6463, both worse.
+- Negative weight on the 20k probe helped locally, not on the LB.
+
+## Phase 6 — ⚠ Stage 2 is what ranks us, and a Mellum-4B transfer test
+**Read `HANDOFF_CONTEXT.md` — this changes strategy.** Per <https://poisoned-chalice.org/task/>, the
+Kaggle public LB is **Stage 1 only**. Final ranking comes from **Stage 2**: *"your selected notebook
+is re-executed unmodified against the same evaluation data but a target model that was never
+disclosed"* (re-execution window opens 4 Dec 2026). Same files, different model — so the *labels*
+change too, since "member" means "in that model's training data".
+
+**Transfer test (`extract_any.py` + `probe_mellum.py`), run on Sonic:**
+extract JetBrains/Mellum-4b-base activations (llama arch, 30 layers, hidden 3072, vocab 98304 →
+12,288-dim features) for validation + all 49k train, probe with our StarCoder2 labels.
+
+| result | value |
+|---|---|
+| Mellum-4B probe val AUC | **0.8501** (StarCoder2-15b = 0.870) |
+| full 54k extraction wall-clock | ~23 min (4B fp16 ≫ faster than 4-bit 15b) |
+| shape-agnostic extractor on foreign arch | works unmodified |
+
+**The membership signal is corpus-driven, not model-specific** — it survives a model-family swap for
+~0.02 AUC. Caveat: this cannot separate "shared training corpus" from "member/non-member files
+differ distributionally, so any code model separates them". Both readings are good for transfer.
+
+---
 
 ---
 
 ## Ensemble candidates (for later assembly)
 The winning pattern is **blend high-AUC signal + high-novelty signal**. Components saved in
 `models/submissions/` (and repo root `sub_*.csv`):
-- **AUC drivers:** `sub_full_pure.csv` (49k frozen probe, AUC 0.870); (soon) fine-tuned-backbone probe.
-- **Novelty driver:** `sub_probe_probe.csv` (2,500-row probe — high novelty).
-- **Current best:** `sub_full_w60.csv` (0.635).
-When the fine-tune finishes, add its probe/classifier as a 3rd component and re-tune blend weights
-against the metric (novelty proxy over-estimates — trust LB for the final weight, per Phase-3 lesson).
+- **AUC drivers:** `sub_ft2_pure.csv` (0.8943), `sub_fus_pure.csv` (0.8924), `sub_full_pure.csv` (0.870).
+- **Novelty driver:** `sub_probe_probe.csv` (2,500-row probe — high novelty, and **locally leaky**).
+- **Current best:** `sub_f_b68_m22.csv` (0.70119).
+The novelty half is now the untouched lever: 32% of the winning blend is still a probe trained on
+2,500 rows at AUC 0.738, and every gain in Phases 4–5 came from the AUC half.
 
 ## Saved artifacts (on the team machine, `models/` — gitignored, too large for git)
 - `probe_49k_15b.pt` — the trained probe behind 0.635 (weights + scaler + config).
 - `act_trainfull_15b.npy` / `act_train_15b.npy` / `act_15b.npy` — extracted activations (hours of GPU).
 - `ft_checkpoint-500/` — the fine-tune's LoRA adapter (step 500).
+- `ft/checkpoint-{2500,3000,3065}/` — full checkpoints (adapter+optimizer, resumable) + `ft/ft_adapter/`
+  (final, = 3065's weights by md5). Steps 1000/1500/2000 were rotated away by `save_total_limit=3`;
+  their eval AUCs survive in each `trainer_state.json`.
+- On Sonic `/scratch/25275311/`: `ftprobe2.pt` (0.8943), `probe_fusion.pt` (0.8924),
+  `probe_mellum.pt` (0.8501), `ftact2_*.npy`, `mel_*.npy`.
 - `submissions/` — every submission CSV.
+- **Not saved anywhere:** the high-novelty probe's weights (only its predictions CSV exists), despite
+  being a component of every top submission. Retrainable from `act_15b.npy` + the 2,500 val labels.
