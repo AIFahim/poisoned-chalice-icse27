@@ -1,7 +1,7 @@
 """Stage 2 driver: featurise, train both probes at runtime, blend, write submission.csv."""
 import os, sys, numpy as np, pandas as pd, torch
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from stage2_pipeline import resolve_model_path, load_target, featurize, fit_probe, BLEND_W
+from stage2_pipeline import resolve_model_path, load_target, featurize, fit_probe, gpu_sanity, BLEND_W
 from sklearn.metrics import roc_auc_score, roc_curve
 from scipy.stats import rankdata
 
@@ -18,7 +18,9 @@ def main(limit_train=None):
     val=pd.read_csv(os.path.join(D,"validation.csv"))
     if limit_train: train=train.iloc[:limit_train].reset_index(drop=True)
     print("[data] train",train.shape,"val",val.shape,flush=True)
-    path=resolve_model_path(); tok,model,layers,H=load_target(path)
+    dev,dt=gpu_sanity()
+    import stage2_pipeline as _sp; _sp.PROBE_DEV=dev
+    path=resolve_model_path(); tok,model,layers,H=load_target(path, dev, dt)
 
     Xtr=featurize(train["content"].tolist(),tok,model,layers,H,"train")
     Xv =featurize(val["content"].tolist(),  tok,model,layers,H,"val")

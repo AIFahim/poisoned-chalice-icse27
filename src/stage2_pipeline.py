@@ -28,6 +28,32 @@ MAXLEN=512                 # 512 beat 2048 in a controlled ablation (mean-poolin
 BLEND_W=0.65               # rank weight on the data-rich probe; LB-tuned, flat 0.60-0.68
 DEPTHS=(0.25,0.50,0.75,1.00)
 
+def gpu_sanity():
+    """Pick a device+dtype that this machine can actually execute.
+
+    Kaggle run 1 died mid-featurisation with "CUDA error: no kernel image is available for
+    execution on the device" -- the allocated GPU's compute capability had no compiled kernels in
+    that torch build. Detect it up front with a tiny matmul instead of crashing thousands of files
+    in, and degrade fp16 -> fp32 -> CPU rather than failing outright.
+    """
+    print(f"[env] torch {torch.__version__} cuda_available={torch.cuda.is_available()}", flush=True)
+    if not torch.cuda.is_available():
+        print("[env] no CUDA -> CPU (will be slow)", flush=True); return "cpu", torch.float32
+    try:
+        name=torch.cuda.get_device_name(0); cap=torch.cuda.get_device_capability(0)
+        print(f"[env] GPU={name} capability=sm_{cap[0]}{cap[1]}", flush=True)
+    except Exception as e:
+        print(f"[env] could not query GPU ({e}) -> CPU", flush=True); return "cpu", torch.float32
+    for dt in (torch.float16, torch.float32):
+        try:
+            a=torch.randn(64,64,device="cuda",dtype=dt); (a@a).sum().item()
+            torch.cuda.synchronize()
+            print(f"[env] GPU kernels OK with {dt}", flush=True); return "cuda", dt
+        except Exception as e:
+            print(f"[env] {dt} unusable on this GPU: {type(e).__name__}: {str(e)[:120]}", flush=True)
+    print("[env] GPU present but unusable -> CPU (will be slow)", flush=True)
+    return "cpu", torch.float32
+
 def resolve_model_path():
     for var in ("PC_MODEL_PATH","TARGET_MODEL_PATH","MODEL_PATH","TARGET_MODEL"):
         p=os.environ.get(var)
@@ -44,14 +70,17 @@ def resolve_model_path():
     print("[model] WARNING: no attached model found; falling back to the Stage 1 id",flush=True)
     return "bigcode/starcoder2-3b"
 
-def load_target(path):
+def load_target(path, device=None, dtype=None):
+    if device is None: device,dtype=gpu_sanity()
     tok=AutoTokenizer.from_pretrained(path)
     if tok.pad_token is None: tok.pad_token=tok.eos_token or tok.unk_token
-    kw={"device_map":"auto","output_hidden_states":True}
+    kw={"output_hidden_states":True}
+    kw["device_map"]="auto" if device=="cuda" else None
     try:
-        m=AutoModelForCausalLM.from_pretrained(path, dtype=torch.float16, **kw).eval()
+        m=AutoModelForCausalLM.from_pretrained(path, dtype=dtype, **kw).eval()
+        if device=="cpu": m=m.to("cpu")
     except Exception as e:                       # too big for this GPU -> 4-bit rather than CPU spill
-        print("[model] fp16 failed (%s); retrying in 4-bit"%type(e).__name__,flush=True)
+        print("[model] load failed (%s); retrying in 4-bit"%type(e).__name__,flush=True)
         from transformers import BitsAndBytesConfig
         q=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type="nf4",bnb_4bit_compute_dtype=torch.float16)
         m=AutoModelForCausalLM.from_pretrained(path, quantization_config=q, **kw).eval()
@@ -73,7 +102,7 @@ def featurize(texts, tok, model, layers, H, tag=""):
     return out
 
 def fit_probe(X,y,seed=0,hidden=1024,epochs=200,patience=15):
-    dev="cuda" if torch.cuda.is_available() else "cpu"
+    dev=PROBE_DEV if "PROBE_DEV" in globals() else ("cuda" if torch.cuda.is_available() else "cpu")
     mu=X.mean(0); sd=X.std(0)+1e-6; Xn=(X-mu)/sd
     idx=np.random.RandomState(seed).permutation(len(Xn)); cut=max(1,int(0.9*len(Xn)))
     tri,vai=idx[:cut],np.sort(idx[cut:])

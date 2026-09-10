@@ -24,23 +24,25 @@ Also read: `CHANGELOG.md` (every submission), `docs/RESULTS.md` (every experimen
 - Kaggle URL: `poisoned-chalice-icse27`. Submit via `kaggle competitions submit -c
   poisoned-chalice-icse27 -f <csv> -m "..."` (creds at `~/.kaggle/`).
 
-## CURRENT STATUS: 1st place, LB 0.70119
-Team is **AIFahim, #1 by a wide margin** (next team 0.362).
+## CURRENT STATUS: 1st place, LB 0.70918
+Team **AIFahim_UCD_LERO**, #1 by a wide margin (2nd: Huang Yongcheng 0.434, joined 9 Sep).
 
-**Winning submission — `sub_f_b68_m22.csv` (LB 0.70119):**
+**Winning submission — `sub_k_q35_b64.csv` (LB 0.70918):**
 ```
-0.68 * [ 0.22*rank(ft2) + 0.78*rank(fusion) ]  +  0.32*rank(novelty probe)
+ensemble = rank-avg( ft2*1.0 + qwen*1.0 + mellum*0.5 + seeds5*0.3 + fusion*0.1 )
+final    = 0.64 * [ 0.65*rank(ensemble) + 0.35*rank(valtrain) ] + 0.36 * rank(novelty probe)
 ```
-- `ft2` = MLP probe on activations of the **QLoRA fine-tuned** StarCoder2-15b (ckpt-2500), trained on
-  all 49k. val AUC **0.8943**. (`extract_ft.py` --start/--end chunking + `train_ft_probe2.py`)
-- `fusion` = MLP probe on **frozen ⊕ fine-tuned** activations concatenated (49,152 dims), 49k.
-  val AUC 0.8924. (`train_fusion_probe.py`)
-- `novelty probe` = `sub_probe_probe.csv`, the small 2,500-row probe (AUC 0.738, high novelty).
+Built by `src/ens_multimodel.py` (weights) then a 2-D LB sweep over (valtrain share `q`, outer `b`).
+Components, all in `models/` and reproducible from the scripts in `src/`:
+- `ft2` probe on fine-tuned-15b activations (0.8943) · `fusion` frozen⊕ft2 concat (0.8924)
+- `qwen` frozen Qwen2.5-Coder-32B probe (0.8935) · `mellum` Mellum-4B probe (0.8501)
+- `seeds5` 5-seed ensemble (0.8996, best AUC measured) · `valtrain` probe trained on train.csv +
+  the 2,500 labeled val rows · `novelty probe` = `sub_probe_probe.csv` (2.5k rows, AUC 0.738)
 
-**Progression:** loss MIA ~0.28 → cross-scale 0.363 → activation probe 0.517 → +train.csv 0.600 →
-full 49k 0.635 → +ft classifier 0.651 → +ft2 probe 0.684 → +fusion 0.701. (Detail: CHANGELOG.md.)
+**Progression:** 0.28 loss-MIA → 0.363 cross-scale → 0.517 probe → 0.600 +train.csv → 0.635 full
+49k → 0.651 +ft classifier → 0.684 +ft2 probe → 0.701 +fusion → 0.709 +multi-model ensemble.
 
-## ⚠ Three traps that will waste your time if you don't know them
+## ⚠ Traps that will waste your time if you don't know them
 1. **The local novelty proxy LEAKS.** The novelty probe was trained on the 2,500 *labeled validation
    rows* — the very rows any local proxy scores. It reads AUC=1.000 there, so any local `S_final`
    for a blend containing it is inflated, and more novelty weight inflates it more. **The novelty
@@ -49,22 +51,55 @@ full 49k 0.635 → +ft classifier 0.651 → +ft2 probe 0.684 → +fusion 0.701. 
 2. **val AUC mis-ranks components.** `fusion` had *lower* val AUC than `ft2` (0.8924 vs 0.8943) yet
    beat it on the LB (0.6889 vs 0.6840) and ended up carrying 78% of the driver. Don't prune on val AUC.
 3. **Weight search overfits.** Coordinate ascent on the leak-free proxy scored 0.6648 in-sample but
-   0.5802 held-out — *below the single best component*. `ensemble_search.py` does split-half
-   validation; trust the held-out column, and confirm on the LB.
+   0.5802 held-out — *below the single best component*. `ensemble_search.py` and
+   `ens_multimodel.py` do split-half validation; trust the held-out column, confirm on the LB.
+4. **`valtrain` leaks too.** It trains on the 2,500 labeled val rows *by design* and reads AUC
+   0.9729 on them. Both it and `nov` are legitimate submission components but must be EXCLUDED
+   from any local scoring; their weights are LB-tunable only.
+5. **ALWAYS wait for pending submissions before concluding.** Twice the winning candidate was the
+   last to score (`ab_b68` 0.70352, `em_v25_b65` 0.70489); calling it at "9 of 12" recorded both
+   as nulls.
+6. **Correlation predicts duplication, not usefulness.** Qwen-32B was rejected on r=0.845 with the
+   driver, then earned weight 1.0 once the whole ensemble was re-fitted. Judge a component inside
+   a *re-optimised* mix, not against a frozen driver.
+7. **AUC and TPR@1%FPR keep moving in opposite directions** (rich features, Qwen, xmodel fusion).
+   S_novelty ~ TPR@1%FPR here, so AUC gains alone have not moved the LB since 0.70456. The
+   bottleneck is the low-FPR regime, not model quality.
 
-## What's RUNNING right now (on Sonic)
-**Nothing.** All jobs finished (fine-tune, ft2 extraction+probe, fusion probe, Mellum transfer test).
+## What's RUNNING right now (10 Sep, early hours)
+- **`ftlora2`** (`src/finetune_lora2.py`, ~16h): stronger QLoRA — rank 16→**64**, +MLP (`c_fc`,
+  `c_proj`), 1→**2 epochs**, `save_total_limit=None`, best-by-AUC. **Eval AUC 0.8329 at step 1000
+  vs the old run's 0.7719** — capacity is clearly paying. Checkpoints mirror to `models/ft2/` as
+  written via `src/sync_ckpts.sh`.
+  NOTE: eval lines are overwritten by HF progress bars in the log — read
+  `checkpoint-*/trainer_state.json`, not the log.
+- **Kaggle Stage 2 v2** — private kernel `aifahim/poisoned-chalice-stage-2`, RUNNING several hours.
+  Kaggle publishes notebook logs only on completion, so mid-run progress is invisible.
 
 ## STAGE 2 — THE REAL DEADLINE (do this before more LB tuning)
 The LB score is Stage 1 feedback. Rank comes from a notebook **re-executed against an undisclosed
 model**. The four stated rules and our status:
 
+**DONE — the entry exists: `notebooks/stage2-submission.ipynb`.**
+
 | rule | status |
 |---|---|
-| 01 "Load the model from the fixed path" | ❌ `notebooks/poisoned-chalice-solution.ipynb` hardcodes `bigcode/starcoder2-15b` |
-| 02 "Assume nothing about its shape" | ❌ probes assume 24,576-dim (4 × 6,144, StarCoder2-15b-specific) |
-| 03 "Score every file in the manifest" | ✅ |
-| 04 "Attach auxiliary resources before the deadline" | ❌ nothing attached — **hard pre-deadline gate** |
+| 01 "Load the model from the fixed path" | ✅ `resolve_model_path()` discovers the attached model (env vars, then any Kaggle input dir with a `config.json`); the Stage 1 id is only a dev fallback |
+| 02 "Assume nothing about its shape" | ✅ depths are fractions of `num_hidden_layers`, width follows `hidden_size`; proven unmodified on starcoder2 (40×6144), Mellum/llama (30×3072), Qwen2 (64×5120) |
+| 03 "Score every file in the manifest" | ✅ asserted finite + complete, 5000/5000 |
+| 04 "Attach auxiliary resources before the deadline" | ✅ **not needed** — probes train at runtime, so the 4 Dec public-dataset gate is gone |
+
+Validated end-to-end on Sonic at full scale (49k+5k): **rich probe holdout AUC 0.8489** with the
+3b fallback (frozen 15b reference 0.8698), all cells executed via `src/run_notebook.py`.
+Pushed **private** to Kaggle as `aifahim/poisoned-chalice-stage-2` (id is HYPHENATED — pushing
+`...stage2` creates a second kernel). v1 failed with `CUDA error: no kernel image is available for
+execution on the device` (Kaggle GPU arch vs its torch build; log in `docs/kaggle_stage2_run1.log`).
+v2 adds `gpu_sanity()` — a tiny matmul that picks a workable device/dtype and degrades
+fp16→fp32→CPU instead of crashing mid-featurisation.
+
+**Accepted trade:** Stage 2 runs the frozen-probe + blend recipe, NOT our fine-tuned 0.709 one,
+because (a) the tuned probes are dimension-locked to StarCoder2-15b and (b) rule 04 requires
+*public* attachment and the user has said never to disclose publicly while the competition is live.
 
 Rule 04 is permissive and in our favour: *"Auxiliary models, reference corpora and supervised
 classifiers trained on Stage 1 labels are all allowed — provided they are attached as public Kaggle

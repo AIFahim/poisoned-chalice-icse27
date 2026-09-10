@@ -2,7 +2,7 @@
 
 A chronological log of **every submission**: what we did, the leaderboard score, and the code that
 produced it. Newest breakthroughs at the bottom. Metric: `S_final = ½(AUC-ROC + S_novelty)`.
-Current best: **0.70119 (1st place)**. Teammate joining? Read `README.md` → this file → the notebook.
+Current best: **0.70918 (1st place)**. Teammate joining? Read `README.md` → this file → the notebook.
 
 ## Legend
 - **LB** = public leaderboard score. **CV** = local validation AUC. `↑#1` = became 1st place.
@@ -133,12 +133,66 @@ differ distributionally, so any code model separates them". Both readings are go
 
 ---
 
+## Phase 7 — weighted multi-model ensemble → 0.70918  ⭐
+Three experiments, each a null *alone*, that only worked in combination.
+
+| exp | what | val AUC | TPR@1%FPR | LB alone |
+|---|---|---|---|---|
+| A `exp_valtrain.py` | probe trained on train.csv **+ the 2,500 labeled val rows** | 0.8842 | 0.2724 | 0.70146 |
+| B `exp_seeds.py` | 5-seed ensemble of the ft2 probe | **0.8996** | 0.3224 | 0.70111 |
+| C `exp_xmodel.py` | 15b ⊕ Mellum **feature** fusion | 0.8818 | 0.2220 | — |
+| — Qwen2.5-Coder-32B probe (`probe_qwen.py`) | 4-bit, 64 layers → 20,480-dim | 0.8935 | 0.2351 | — |
+
+**A caught our own bad baseline:** ft2's TPR@1%FPR of 0.3396 sits *above* the 5-seed mean of
+0.3033 from the identical recipe — i.e. the number we had been benchmarking every idea against was
+a lucky seed. Some earlier "failures" were closer than they looked.
+
+**Qwen finding:** a *frozen* 32B matches our *fine-tuned* 15b on AUC (0.8935 vs 0.8943) and beats
+the frozen 15b by +0.024 — scale substitutes for fine-tuning on average-case ranking. But it has
+the worst TPR@1%FPR of any strong component, so it loses on the metric (proxy 0.564 vs 0.617).
+**Third time AUC and TPR@1%FPR moved in opposite directions.** The bottleneck is the low-FPR
+regime, not model quality.
+
+**What actually won** (`src/ens_multimodel.py`): a weighted ensemble searched against a
+**leak-free** local proxy ½(AUC + TPR@1%FPR), split-half validated (fit-half 0.6611, held-out
+0.6351, vs ft2 alone 0.6249).
+
+```
+ensemble = ft2 1.0 + qwen 1.0 + mellum 0.5 + seeds5 0.3 + fusion 0.1     (rank-averaged)
+final    = 0.64 * [ 0.65*rank(ensemble) + 0.35*rank(valtrain) ] + 0.36 * rank(novelty probe)
+```
+
+| # | method | LB |
+|---|---|---|
+| 23 | ensemble + novelty only (no valtrain) | 0.69549 |
+| 24 | + valtrain @0.25, b0.65 | **0.70489 ↑#1** |
+| 25 | + valtrain @0.35, **b0.64** | **0.70918 ↑#1** |
+
+The `b=0.64` column is cleanly unimodal in the valtrain share — 0.32→0.70724, 0.33→0.70830,
+0.34→0.70901, **0.35→0.70918**, 0.36→0.70826, 0.37→0.70646 — so this is a resolved optimum, not a
+lucky draw, and `b=0.64` beats 0.63 and 0.65 at every `q`.
+
+**Lessons.**
+1. **Correlation predicts duplication, not usefulness.** Qwen was rejected on r=0.845 with the
+   driver (worse than Mellum's 0.814, which lost) yet earns weight 1.0 once the whole mix is
+   re-optimised. Judge a component inside a *re-fitted* ensemble, not against a fixed driver.
+2. **A component can be a null alone and decisive in a mix.** A and B were both level with baseline
+   solo; together at ~15% each they gave 0.70119→0.70456, and valtrain at 0.35 carried 0.70918.
+3. **Wait for pending submissions.** Twice the winner was the last to score (`ab_b68`, then
+   `em_v25_b65`); concluding at "9 of 12" would have recorded both as nulls.
+4. **A third leak, same shape as the first.** `valtrain` trains on the labeled val rows *by design*,
+   so it reads AUC 0.9729 there; the first ensemble search put weight 1.0 on it and was garbage.
+   Any component touching those rows (`nov`, `valtrain`) is LB-tunable only. `ens_multimodel.py`
+   now documents and excludes both.
+
+---
+
 ## Ensemble candidates (for later assembly)
 The winning pattern is **blend high-AUC signal + high-novelty signal**. Components saved in
 `models/submissions/` (and repo root `sub_*.csv`):
 - **AUC drivers:** `sub_ft2_pure.csv` (0.8943), `sub_fus_pure.csv` (0.8924), `sub_full_pure.csv` (0.870).
 - **Novelty driver:** `sub_probe_probe.csv` (2,500-row probe — high novelty, and **locally leaky**).
-- **Current best:** `sub_f_b68_m22.csv` (0.70119).
+- **Current best:** `sub_k_q35_b64.csv` (0.70918) — see Phase 7 for the exact recipe.
 The novelty half is now the untouched lever: 32% of the winning blend is still a probe trained on
 2,500 rows at AUC 0.738, and every gain in Phases 4–5 came from the AUC half.
 
