@@ -49,7 +49,8 @@ for r in csv.DictReader(open("data/validation.csv")):
 #   valtrain (sub_valtrain.csv)    - trained on train.csv PLUS those same rows, reads AUC 0.973
 # Both are legitimate submission components; they just cannot be scored on these rows.
 COMPS={"ft2":"sub_ft2_pure.csv","fusion":"sub_fus_pure.csv","qwen":"sub_qwen_pure.csv",
-       "mellum":"sub_mellum_pure.csv","p49k":"sub_full_pure.csv","seeds5":"sub_seeds5.csv"}
+       "mellum":"sub_mellum_pure.csv","p49k":"sub_full_pure.csv","seeds5":"sub_seeds5.csv",
+       "deepseek":"sub_deepseek_pure.csv","ft3":"sub_ft3_pure.csv"}
 raw={n:load(f) for n,f in COMPS.items()}
 ids=sorted(set.intersection(*[set(d) for d in raw.values()]))
 R={n:ranks(d,ids) for n,d in raw.items()}

@@ -24,7 +24,10 @@ def feats(text):
     enc=tok(str(text), return_tensors="pt", truncation=True, max_length=a.max_length).to(in_dev)
     hs=model(**enc, output_hidden_states=True).hidden_states
     return np.concatenate([hs[l][0].float().mean(0).cpu().numpy() for l in LAYERS])
-df=pd.read_csv(a.csv)
+# parquet when available: CSV round-trips of source code break the parser at scale
+# ("Buffer overflow caught - possible malformed input file") because files contain embedded
+# newlines/quotes. Parquet stores arbitrary strings natively.
+df=pd.read_parquet(a.csv) if str(a.csv).endswith(".parquet") else pd.read_csv(a.csv)
 if a.end>=0 or a.start>0:
     df=df.iloc[a.start:(None if a.end<0 else a.end)].reset_index(drop=True)
 print("rows",len(df),flush=True)

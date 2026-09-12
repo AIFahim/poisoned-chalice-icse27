@@ -90,15 +90,37 @@ def load_target(path, device=None, dtype=None):
     return tok,m,layers,H
 
 @torch.inference_mode()
-def featurize(texts, tok, model, layers, H, tag=""):
+def featurize(texts, tok, model, layers, H, tag="", batch_size=8):
+    """Mean-pool hidden states at `layers`, batched.
+
+    Batched because the per-file loop is far too slow to finish inside a notebook wall-clock
+    budget: on Kaggle's CPU fallback it managed 2,000 of 49,040 rows in 12 hours. Batching is a
+    large speedup on any device and is what makes this survivable when the hardware is not what
+    we hoped for.
+
+    Padding is handled explicitly: we mean-pool over REAL tokens only, using the attention mask,
+    so a padded batch gives exactly the same vector as the one-at-a-time version. Getting that
+    wrong would silently blend pad embeddings into every short file.
+    """
     dev=model.get_input_embeddings().weight.device
     out=np.zeros((len(texts),len(layers)*H),np.float16)
-    for i,t in enumerate(texts):
-        enc=tok(str(t),return_tensors="pt",truncation=True,max_length=MAXLEN).to(dev)
-        if enc["input_ids"].shape[1]<2: continue          # rule 03: leave zeros, still scored
+    order=sorted(range(len(texts)), key=lambda i: len(str(texts[i])))   # group similar lengths
+    for s0 in range(0,len(order),batch_size):
+        idxs=order[s0:s0+batch_size]
+        batch=[str(texts[i]) for i in idxs]
+        enc=tok(batch, return_tensors="pt", truncation=True, max_length=MAXLEN,
+                padding=True).to(dev)
+        mask=enc["attention_mask"]
+        if int(mask.sum())==0: continue
         hs=model(**enc).hidden_states
-        out[i]=np.concatenate([hs[l][0].float().mean(0).cpu().numpy() for l in layers])
-        if (i+1)%2000==0: print(f"  [{tag}] {i+1}/{len(texts)}",flush=True)
+        m=mask.unsqueeze(-1).to(hs[0].dtype)                 # (B,T,1)
+        denom=m.sum(1).clamp(min=1)                          # (B,1) real-token counts
+        feats=torch.cat([ (hs[l]*m).sum(1)/denom for l in layers ], dim=-1).float().cpu().numpy()
+        for k,i in enumerate(idxs):
+            if int(mask[k].sum())<2: continue                # rule 03: keep zeros, still scored
+            out[i]=feats[k]
+        done=s0+len(idxs)
+        if done % max(batch_size*50,1000) < batch_size: print(f"  [{tag}] {done}/{len(texts)}",flush=True)
     return out
 
 def fit_probe(X,y,seed=0,hidden=1024,epochs=200,patience=15):

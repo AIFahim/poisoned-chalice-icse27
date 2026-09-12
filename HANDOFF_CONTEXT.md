@@ -24,23 +24,29 @@ Also read: `CHANGELOG.md` (every submission), `docs/RESULTS.md` (every experimen
 - Kaggle URL: `poisoned-chalice-icse27`. Submit via `kaggle competitions submit -c
   poisoned-chalice-icse27 -f <csv> -m "..."` (creds at `~/.kaggle/`).
 
-## CURRENT STATUS: 1st place, LB 0.70918
-Team **AIFahim_UCD_LERO**, #1 by a wide margin (2nd: Huang Yongcheng 0.434, joined 9 Sep).
+## CURRENT STATUS: 1st place, LB 0.73741
+Team **AIFahim_UCD_LERO**. 2nd place 0.50316 ("Make LLM Great Again", climbing: 0.434 → 0.503).
 
-**Winning submission — `sub_k_q35_b64.csv` (LB 0.70918):**
+**Winning submission — `sub_y1_s35_q22.csv` (LB 0.73741):**
 ```
-ensemble = rank-avg( ft2*1.0 + qwen*1.0 + mellum*0.5 + seeds5*0.3 + fusion*0.1 )
-final    = 0.64 * [ 0.65*rank(ensemble) + 0.35*rank(valtrain) ] + 0.36 * rank(novelty probe)
+ens   = rank-avg( ft3*1.0 + sel*0.35 + qwen*1.0 + mellum*0.5 + seeds5*0.3 + fusion*0.1 )
+final = 0.66 * [ 0.78*ens + 0.22*rank(valtrain) ] + 0.34 * rank(novelty probe)
 ```
-Built by `src/ens_multimodel.py` (weights) then a 2-D LB sweep over (valtrain share `q`, outer `b`).
-Components, all in `models/` and reproducible from the scripts in `src/`:
-- `ft2` probe on fine-tuned-15b activations (0.8943) · `fusion` frozen⊕ft2 concat (0.8924)
-- `qwen` frozen Qwen2.5-Coder-32B probe (0.8935) · `mellum` Mellum-4B probe (0.8501)
-- `seeds5` 5-seed ensemble (0.8996, best AUC measured) · `valtrain` probe trained on train.csv +
-  the 2,500 labeled val rows · `novelty probe` = `sub_probe_probe.csv` (2.5k rows, AUC 0.738)
+- `ft3` = probe on the RETRAINED QLoRA backbone (rank 64 + MLP targets, ckpt-3000). val AUC 0.9094.
+  Built by `run_ft3.sh` → `train_ft3_probe.py`. **This swap alone was +0.023 LB.**
+- `sel` = selective pooling `mean+mink20` over 2048 tokens (val AUC 0.9120, TPR@1% 0.3339) —
+  `extract_select.py` → `ablate_select.py`. Pools over the lowest-confidence 20% of tokens.
+- `qwen`/`mellum`/`seeds5`/`fusion`/`valtrain`/`novelty probe` as in Phase 7.
 
-**Progression:** 0.28 loss-MIA → 0.363 cross-scale → 0.517 probe → 0.600 +train.csv → 0.635 full
-49k → 0.651 +ft classifier → 0.684 +ft2 probe → 0.701 +fusion → 0.709 +multi-model ensemble.
+Both knobs are bracketed on both sides: q=0.22 (0.20→.73712, 0.22→.73741, 0.25→.73620) and
+b=0.66. Sel weight is flat 0.10–0.35. **Further weight tuning is noise-fitting.**
+
+**Progression:** 0.283 loss-MIA → 0.363 cross-scale → 0.517 probe → 0.600 +train.csv → 0.635 full
+49k → 0.651 +ft classifier → 0.684 +ft2 → 0.701 +fusion → 0.709 +multi-model → 0.734 +ft3 backbone
+→ **0.737 +selective pooling**.
+
+**Report with charts:** `docs/submission_report.html` (self-contained; 200 submissions grouped by
+the decision each tested, CV-vs-LB scatter, what worked / what didn't with diagnoses).
 
 ## ⚠ Traps that will waste your time if you don't know them
 1. **The local novelty proxy LEAKS.** The novelty probe was trained on the 2,500 *labeled validation
@@ -65,16 +71,21 @@ Components, all in `models/` and reproducible from the scripts in `src/`:
 7. **AUC and TPR@1%FPR keep moving in opposite directions** (rich features, Qwen, xmodel fusion).
    S_novelty ~ TPR@1%FPR here, so AUC gains alone have not moved the LB since 0.70456. The
    bottleneck is the low-FPR regime, not model quality.
+8. **TPR@1%FPR has a ~0.05 seed-to-seed swing.** Two runs of the IDENTICAL recipe gave 0.2629 and
+   0.3118. Single-run TPR differences below ~0.05 are not evidence of anything.
+9. **The local proxy does not predict LB for driver selection.** `ft3` had the WORST proxy of the
+   fine-tuned probes (0.5861 vs ft2's 0.6141) and produced the biggest LB gain (+0.023).
+10. **Top-k post-processing is a dead family.** The AUC-optimal and novelty-heavy rankings select an
+   IDENTICAL top 1% (50/50 overlap), so region-specific weights / threshold tricks are all no-ops.
 
-## What's RUNNING right now (10 Sep, early hours)
-- **`ftlora2`** (`src/finetune_lora2.py`, ~16h): stronger QLoRA — rank 16→**64**, +MLP (`c_fc`,
-  `c_proj`), 1→**2 epochs**, `save_total_limit=None`, best-by-AUC. **Eval AUC 0.8329 at step 1000
-  vs the old run's 0.7719** — capacity is clearly paying. Checkpoints mirror to `models/ft2/` as
-  written via `src/sync_ckpts.sh`.
-  NOTE: eval lines are overwritten by HF progress bars in the log — read
-  `checkpoint-*/trainer_state.json`, not the log.
-- **Kaggle Stage 2 v2** — private kernel `aifahim/poisoned-chalice-stage-2`, RUNNING several hours.
-  Kaggle publishes notebook logs only on completion, so mid-run progress is invisible.
+## What's RUNNING right now (12 Sep)
+- **`qwft`** (`src/finetune_qwen.py`): QLoRA fine-tune of **Qwen2.5-Coder-32B** (rank 64, attn+MLP
+  `gate/up/down_proj`, 1 epoch, ~17h, checkpoints every 500 steps, none discarded). Queued — the
+  cluster was full. Rationale: fine-tuning beat size on the 15b, but frozen Qwen-32B (0.8935) also
+  beat the frozen 15b (0.8698) despite not sharing training data with the target, so scale
+  overcame the corpus advantage. Fine-tuning a 32B is the untested combination of both, and it is
+  the only lever that ever produced step changes. Risk: may OOM (18GB in 4-bit + ~500M adapter
+  params + optimiser on a 48GB card) — if so, drop to rank 32 or attention-only targets.
 
 ## STAGE 2 — THE REAL DEADLINE (do this before more LB tuning)
 The LB score is Stage 1 feedback. Rank comes from a notebook **re-executed against an undisclosed

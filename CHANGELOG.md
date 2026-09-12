@@ -2,7 +2,7 @@
 
 A chronological log of **every submission**: what we did, the leaderboard score, and the code that
 produced it. Newest breakthroughs at the bottom. Metric: `S_final = ½(AUC-ROC + S_novelty)`.
-Current best: **0.70918 (1st place)**. Teammate joining? Read `README.md` → this file → the notebook.
+Current best: **0.73741 (1st place)**. Teammate joining? Read `README.md` → this file → the notebook.
 
 ## Legend
 - **LB** = public leaderboard score. **CV** = local validation AUC. `↑#1` = became 1st place.
@@ -187,12 +187,64 @@ lucky draw, and `b=0.64` beats 0.63 and 0.65 at every `q`.
 
 ---
 
+## Phase 8 — retrained backbone + selective pooling → 0.73741  ⭐
+| # | method | LB |
+|---|---|---|
+| 26 | `ft3` = probe on a RETRAINED backbone (QLoRA r64 + MLP targets, ckpt-3000) swapped in for `ft2` | **0.73248 ↑#1** |
+| 27 | + valtrain share sweep (q=0.25, b=0.66) | **0.73440 ↑#1** |
+| 28 | + selective pooling `mean+mink20` at weight 0.35, q=0.22 | **0.73741 ↑#1** |
+
+**The big lever was LoRA CAPACITY, not epochs.** Re-running the fine-tune with rank 16→64 and MLP
+targets (`c_fc`,`c_proj`) added took eval AUC 0.8410 → **0.9133**:
+`1000: .8329 · 2000: .8726 · 3000: .8963 · 4000: .9041 · 5000: .9125 · 6000: .9131 · 6130: .9133`
+Epoch 1 reached ~0.896; epoch 2 added +0.017 then flattened (+0.0006 over the last 1,000 steps).
+Capacity was worth ~3x what epochs were.
+
+**Selective pooling (research-backed, `extract_select.py` + `ablate_select.py`).** Min-K% says
+membership signal concentrates in LOW-confidence tokens ("What Hard Tokens Reveal", arXiv
+2601.20885); it is our best pre-probe attack but had only ever been applied to LOSS. Applying the
+same selection to ACTIVATIONS over a 2048-token window, same backbone/rows/window, only pooling
+differing:
+
+| pooling | AUC | TPR@1%FPR |
+|---|---|---|
+| `mean` (the arm that lost to 512-tok) | 0.9079 | 0.2727 |
+| **`mink20`** lowest-confidence 20% | 0.9096 | **0.3069** |
+| `maxk20` highest-confidence 20% | 0.8826 | 0.2416 |
+| **`mean+mink20`** | **0.9120** | **0.3339** |
+
+`maxk20` (the converse) being *worst* is the asymmetry the hypothesis predicts — selection fixed
+what averaging destroyed, and the gain landed in TPR@1%FPR, our actual bottleneck.
+
+**Negatives this phase:**
+- **FSE-2026 extra data (652k labelled rows, ungated, labels verified 212/212 compatible):**
+  +300k rows cost **−0.099 AUC / −0.093 TPR**. Cross-edition distribution shift — FSE files average
+  3,195 chars vs our 6,588, member rate 0.316 vs 0.500, and at 300k vs 49k it was 86% of training.
+  More data only helps from the same data-generating process. **Data lever closed.**
+- **Better backbones stopped converting:** `ft4` (ckpt-4000, AUC .9113) and `ft6` (final, .9090)
+  both lost to `ft3` (ckpt-3000, .9094) on the LB. The later checkpoints improved the classifier
+  head, not the representations the probe reads.
+- **Qwen-32B / DeepSeek-33B as blend additions:** 0.724 / 0.696. DeepSeek also emits NaN activations
+  on ~0.5% of inputs in 4-bit (one layer block at a time) — no other model did.
+- **Probe hyper-parameter sweep** (24 configs): best config's LB 0.73306, no transfer.
+- **rank-128 + rsLoRA: AUC 0.58 — INVALID TEST, config error.** `lora_alpha=2*r` with rsLoRA gives
+  α/√r ≈ 22.6 instead of 2, ~11x too large. rsLoRA is untested, not disproven.
+- **Rank-region blending (post-processing):** decided the top slice with a novelty-heavy view and
+  the body with the AUC-optimal one, on the logic that TPR@1%FPR only reads the top 1%. Returned
+  *exactly* the baseline score — the two views select an **identical top 1%** (50/50 overlap), so
+  there is no slack to exploit. Closes the whole family of top-k post-processing tricks.
+
+**A report of all 200 recent submissions with charts is in `docs/submission_report.html`**
+(self-contained, inline SVG; grouped by the decision each submission tested, CV-vs-LB scatter).
+
+---
+
 ## Ensemble candidates (for later assembly)
 The winning pattern is **blend high-AUC signal + high-novelty signal**. Components saved in
 `models/submissions/` (and repo root `sub_*.csv`):
 - **AUC drivers:** `sub_ft2_pure.csv` (0.8943), `sub_fus_pure.csv` (0.8924), `sub_full_pure.csv` (0.870).
 - **Novelty driver:** `sub_probe_probe.csv` (2,500-row probe — high novelty, and **locally leaky**).
-- **Current best:** `sub_k_q35_b64.csv` (0.70918) — see Phase 7 for the exact recipe.
+- **Current best:** `sub_y1_s35_q22.csv` (0.73741) — see Phase 8 for the exact recipe.
 The novelty half is now the untouched lever: 32% of the winning blend is still a probe trained on
 2,500 rows at AUC 0.738, and every gain in Phases 4–5 came from the AUC half.
 
