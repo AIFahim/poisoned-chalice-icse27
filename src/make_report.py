@@ -25,6 +25,9 @@ COMP=[  # name, AUC, TPR@1%FPR, best LB reached with it as driver (None = never 
  ("sel mean+mink20",        0.9120,0.3339,0.73741),
  ("rich mean+max (2048)",   0.8711,None  ,None),
  ("combined 349k (FSE)",    0.8075,0.2188,None),
+ ("sel maxk20 (converse)",  0.8826,0.2416,None),
+ ("sel mean (2048 tok)",    0.9079,0.2727,None),
+ ("ours-49k control",       0.9068,0.3118,None),
 ]
 PAL=["#2563eb","#dc2626","#059669","#d97706","#7c3aed","#0891b2","#be185d","#4b5563"]
 groups=sorted({r['g'] for r in recs})
@@ -187,6 +190,8 @@ td.n{{text-align:right;font-variant-numeric:tabular-nums}} .b{{font-weight:700}}
 <tr><td>ft4 / ft6 (better backbones)</td><td class="n">0.7338 / —</td><td>later checkpoints improved the classifier head, not the representations the probe reads</td></tr>
 <tr><td>+300k FSE-2026 rows</td><td class="n b">−0.099 AUC</td><td>cross-edition distribution shift: FSE files average half the length, member rate 0.316 vs 0.500</td></tr>
 <tr><td>rank-128 + rsLoRA</td><td class="n">0.58</td><td>config error: α=2r with rsLoRA gives α/√r ≈ 11× intended scale — untested, not disproven</td></tr>
+<tr><td>Rank-region blending (top-slice by a novelty-heavy view)</td><td class="n">exactly baseline</td><td>the AUC-optimal and novelty-heavy rankings select an <b>identical top 1%</b> (50/50 overlap) — no slack to exploit. Closes all top-k post-processing tricks</td></tr>
+<tr><td>Extending the valtrain share below q=0.22</td><td class="n">0.73712 / 0.73658</td><td>q is now bracketed on both sides; 0.22 is a resolved optimum</td></tr>
 </table>
 </div>
 
@@ -196,6 +201,8 @@ td.n{{text-align:right;font-variant-numeric:tabular-nums}} .b{{font-weight:700}}
 <p><b>TPR@1%FPR is extremely noisy.</b> Two runs of the identical recipe gave 0.2629 and 0.3118 — a 0.049 swing from seed alone, larger than most effects we chased. Single-run TPR differences below ~0.05 are not evidence.</p>
 <p><b>Correlation predicts duplication, not usefulness.</b> Qwen-32B was rejected at r=0.845 and later earned weight 1.0 once the whole ensemble was re-fitted; selective pooling correlates 0.933 with ft3 and still helps.</p>
 <p><b>Always wait for pending submissions.</b> Twice the winning candidate was the last to score, and concluding early would have recorded both as nulls.</p>
+<p><b>The two halves of the metric agree where it matters.</b> TPR@1%FPR is decided entirely inside the top 1% of the ranking, and the AUC-optimal and novelty-heavy blends select an <i>identical</i> top 1%. A single global blend weight is therefore already optimal there — which rules out region-specific weights, threshold surgery and every other top-k post-processing idea in one measurement.</p>
+<p><b>Only fine-tuning ever produced step changes.</b> Frozen-model swaps, extra context, extra components, extra data and probe-architecture tuning all failed or washed out. LoRA capacity (rank 16→64 + MLP targets) moved the backbone 0.8410 → 0.9133 and the LB +0.023; everything else was ≤0.004.</p>
 </div>
 <p class="sub" style="margin-top:26px">Generated from the Kaggle submissions API. Charts are inline SVG — hover any point for its filename, date and score.</p>
 </div>

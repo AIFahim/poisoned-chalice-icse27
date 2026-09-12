@@ -1,22 +1,4 @@
 date,fileName,group,publicScore,description
-2026-09-07 18:58:07,sub_g_a20_10.csv,Other,0.70393,sweep around ab_b68=0.70352 [sub_g_a20_10.csv]
-2026-09-07 18:58:11,sub_g_b66.csv,Other,0.70374,sweep around ab_b68=0.70352 [sub_g_b66.csv]
-2026-09-07 18:58:14,sub_g_b67.csv,Other,0.70456,sweep around ab_b68=0.70352 [sub_g_b67.csv]
-2026-09-07 18:58:17,sub_g_b69.csv,Other,0.70343,sweep around ab_b68=0.70352 [sub_g_b69.csv]
-2026-09-07 18:58:21,sub_g_b70.csv,Other,0.69655,sweep around ab_b68=0.70352 [sub_g_b70.csv]
-2026-09-07 18:58:25,sub_g_b71.csv,Other,0.69424,sweep around ab_b68=0.70352 [sub_g_b71.csv]
-2026-09-07 18:58:28,sub_g_f10.csv,Other,0.70289,sweep around ab_b68=0.70352 [sub_g_f10.csv]
-2026-09-07 18:58:32,sub_g_f20.csv,Other,0.6938,sweep around ab_b68=0.70352 [sub_g_f20.csv]
-2026-09-07 18:58:35,sub_g_s10.csv,Other,0.70245,sweep around ab_b68=0.70352 [sub_g_s10.csv]
-2026-09-07 18:58:39,sub_g_s20.csv,Other,0.70382,sweep around ab_b68=0.70352 [sub_g_s20.csv]
-2026-09-07 18:58:42,sub_g_s25.csv,Other,0.70435,sweep around ab_b68=0.70352 [sub_g_s25.csv]
-2026-09-07 18:59:19,sub_j_b66_a18_12.csv,Other,0.70452,joint b x shares sweep [sub_j_b66_a18_12.csv] (best g_b67=0.70456)
-2026-09-07 18:59:23,sub_j_b66_a20_10.csv,Other,0.70265,joint b x shares sweep [sub_j_b66_a20_10.csv] (best g_b67=0.70456)
-2026-09-07 18:59:27,sub_j_b66_s20.csv,Other,0.70278,joint b x shares sweep [sub_j_b66_s20.csv] (best g_b67=0.70456)
-2026-09-07 18:59:30,sub_j_b66_s25.csv,Other,0.70423,joint b x shares sweep [sub_j_b66_s25.csv] (best g_b67=0.70456)
-2026-09-07 18:59:34,sub_j_b67_a18_12.csv,Other,0.70292,joint b x shares sweep [sub_j_b67_a18_12.csv] (best g_b67=0.70456)
-2026-09-07 18:59:38,sub_j_b67_a20_10.csv,Other,0.70181,joint b x shares sweep [sub_j_b67_a20_10.csv] (best g_b67=0.70456)
-2026-09-07 18:59:41,sub_j_b67_s20.csv,Other,0.70407,joint b x shares sweep [sub_j_b67_s20.csv] (best g_b67=0.70456)
 2026-09-07 18:59:44,sub_j_b67_s25.csv,Other,0.7016,joint b x shares sweep [sub_j_b67_s25.csv] (best g_b67=0.70456)
 2026-09-07 18:59:49,sub_j_b68_a18_12.csv,Other,0.70394,joint b x shares sweep [sub_j_b68_a18_12.csv] (best g_b67=0.70456)
 2026-09-07 18:59:53,sub_j_b68_a20_10.csv,Other,0.70393,joint b x shares sweep [sub_j_b68_a20_10.csv] (best g_b67=0.70456)
@@ -199,3 +181,21 @@ date,fileName,group,publicScore,description
 2026-09-12 16:59:01,sub_y2_s30_b68.csv,Selective pooling (Min-K% tokens),0.72964,sweep sel weight below 0.30 [sub_y2_s30_b68.csv] (best x1_s30_q25=0.73589)
 2026-09-12 16:59:04,sub_y2_s35_b64.csv,Selective pooling (Min-K% tokens),0.72954,sweep sel weight below 0.30 [sub_y2_s35_b64.csv] (best x1_s30_q25=0.73589)
 2026-09-12 16:59:08,sub_y2_s35_b68.csv,Selective pooling (Min-K% tokens),0.73082,sweep sel weight below 0.30 [sub_y2_s35_b68.csv] (best x1_s30_q25=0.73589)
+2026-09-12 17:26:09,sub_z1_q12.csv,Rank-region blending / q-extension,0.72926,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z1_q12.csv]"
+2026-09-12 17:26:12,sub_z1_q15.csv,Rank-region blending / q-extension,0.73414,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z1_q15.csv]"
+2026-09-12 17:26:16,sub_z1_q18.csv,Rank-region blending / q-extension,0.73658,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z1_q18.csv]"
+2026-09-12 17:26:20,sub_z1_q20.csv,Rank-region blending / q-extension,0.73712,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z1_q20.csv]"
+2026-09-12 17:26:24,sub_z2_k1_b10.csv,Rank-region blending / q-extension,0.73741,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z2_k1_b10.csv]"
+2026-09-12 17:26:27,sub_z2_k1_b5.csv,Rank-region blending / q-extension,0.73741,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z2_k1_b5.csv]"
+2026-09-12 17:26:30,sub_z2_k2_b10.csv,Rank-region blending / q-extension,0.73741,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z2_k2_b10.csv]"
+2026-09-12 17:26:34,sub_z2_k2_b5.csv,Rank-region blending / q-extension,0.73741,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z2_k2_b5.csv]"
+2026-09-12 17:26:38,sub_z2_k3_b10.csv,Rank-region blending / q-extension,0.73741,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z2_k3_b10.csv]"
+2026-09-12 17:26:41,sub_z2_k3_b5.csv,Rank-region blending / q-extension,0.73741,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z2_k3_b5.csv]"
+2026-09-12 17:26:44,sub_z2_k5_b10.csv,Rank-region blending / q-extension,0.7374,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z2_k5_b10.csv]"
+2026-09-12 17:26:48,sub_z2_k5_b5.csv,Rank-region blending / q-extension,0.7374,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z2_k5_b5.csv]"
+2026-09-12 17:26:51,sub_z3_k10_e3.csv,Rank-region blending / q-extension,0.68188,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z3_k10_e3.csv]"
+2026-09-12 17:26:55,sub_z3_k10_e6.csv,Rank-region blending / q-extension,0.63903,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z3_k10_e6.csv]"
+2026-09-12 17:26:58,sub_z3_k3_e3.csv,Rank-region blending / q-extension,0.70667,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z3_k3_e3.csv]"
+2026-09-12 17:27:01,sub_z3_k3_e6.csv,Rank-region blending / q-extension,0.7066,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z3_k3_e6.csv]"
+2026-09-12 17:27:05,sub_z3_k5_e3.csv,Rank-region blending / q-extension,0.70149,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z3_k5_e3.csv]"
+2026-09-12 17:27:08,sub_z3_k5_e6.csv,Rank-region blending / q-extension,0.69697,"rank-region blending: top-slice decided by novelty-heavy view, body by AUC-optimal [sub_z3_k5_e6.csv]"
