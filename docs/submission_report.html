@@ -20,6 +20,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums} .b{font-weight:700}
 .kpi b{display:block;font-size:22px} .kpi span{color:var(--mut);font-size:12px}
 .lg{display:inline-flex;align-items:center;gap:6px;margin:0 12px 6px 0;font-size:12px;color:var(--mut)}
 .lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+td.sec{background:var(--bg);font-weight:700;font-size:12px;letter-spacing:.04em}
+.pt{cursor:crosshair} .pt:hover{opacity:1}
+.lg{cursor:pointer;user-select:none;opacity:.34;transition:opacity .12s} .lg.on{opacity:1}
+#tip{position:fixed;pointer-events:none;background:#111827;color:#f9fafb;font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:99;max-width:340px}
 .note{border-left:3px solid var(--accent);padding-left:12px;color:var(--mut);font-size:14px;margin:10px 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}}
@@ -35,867 +39,19 @@ td.n{text-align:right;font-variant-numeric:tabular-nums} .b{font-weight:700}
 </div>
 
 <h2>1. Leaderboard progression</h2>
-<div class="card"><svg viewBox="0 0 980 380" class="chart"><rect x="0" y="0" width="980" height="380" fill="var(--card)"/><line x1="58" y1="322.0" x2="922" y2="322.0" stroke="var(--grid)"/><text x="50" y="326.0" text-anchor="end" class="ax">0.634</text><line x1="58" y1="269.2" x2="922" y2="269.2" stroke="var(--grid)"/><text x="50" y="273.2" text-anchor="end" class="ax">0.656</text><line x1="58" y1="216.4" x2="922" y2="216.4" stroke="var(--grid)"/><text x="50" y="220.4" text-anchor="end" class="ax">0.677</text><line x1="58" y1="163.6" x2="922" y2="163.6" stroke="var(--grid)"/><text x="50" y="167.6" text-anchor="end" class="ax">0.699</text><line x1="58" y1="110.8" x2="922" y2="110.8" stroke="var(--grid)"/><text x="50" y="114.8" text-anchor="end" class="ax">0.721</text><line x1="58" y1="58.0" x2="922" y2="58.0" stroke="var(--grid)"/><text x="50" y="62.0" text-anchor="end" class="ax">0.742</text><polyline points="58.0,157.4 62.3,151.7 66.7,151.7 71.0,151.7 75.4,150.7 79.7,150.7 84.1,150.7 88.4,150.7 92.7,150.7 97.1,150.7 101.4,150.7 105.8,150.7 110.1,150.7 114.4,150.7 118.8,149.4 123.1,149.4 127.5,149.4 131.8,149.4 136.2,149.4 140.5,149.4 144.8,149.4 149.2,149.4 153.5,149.4 157.9,149.4 162.2,149.4 166.5,149.4 170.9,145.5 175.2,145.5 179.6,145.5 183.9,138.9 188.3,138.9 192.6,138.9 196.9,138.9 201.3,138.9 205.6,138.9 210.0,138.9 214.3,138.9 218.6,138.9 223.0,138.9 227.3,138.9 231.7,138.9 236.0,138.9 240.4,138.9 244.7,138.9 249.0,138.9 253.4,138.9 257.7,138.9 262.1,138.9 266.4,138.9 270.7,138.9 275.1,138.9 279.4,138.9 283.8,138.9 288.1,138.9 292.5,138.9 296.8,138.9 301.1,138.9 305.5,138.9 309.8,138.9 314.2,138.9 318.5,138.9 322.8,138.9 327.2,138.9 331.5,138.9 335.9,138.9 340.2,138.9 344.6,138.9 348.9,138.9 353.2,138.9 357.6,138.9 361.9,138.9 366.3,138.9 370.6,138.9 374.9,110.9 379.3,96.0 383.6,82.2 388.0,82.2 392.3,82.2 396.7,82.2 401.0,82.2 405.3,82.2 409.7,82.2 414.0,82.2 418.4,82.2 422.7,82.2 427.0,82.2 431.4,82.2 435.7,82.2 440.1,82.2 444.4,82.2 448.8,82.2 453.1,77.5 457.4,77.5 461.8,77.5 466.1,77.5 470.5,77.5 474.8,77.5 479.1,77.5 483.5,77.5 487.8,77.5 492.2,77.5 496.5,77.5 500.9,77.5 505.2,77.5 509.5,77.5 513.9,77.5 518.2,77.5 522.6,77.5 526.9,77.5 531.2,77.5 535.6,77.5 539.9,77.5 544.3,77.5 548.6,77.5 553.0,77.5 557.3,77.5 561.6,77.5 566.0,77.5 570.3,77.5 574.7,77.5 579.0,77.5 583.3,77.5 587.7,77.5 592.0,77.5 596.4,77.5 600.7,77.5 605.1,77.5 609.4,77.5 613.7,77.5 618.1,77.5 622.4,77.5 626.8,77.5 631.1,77.5 635.4,77.5 639.8,77.5 644.1,77.5 648.5,77.5 652.8,77.5 657.2,77.5 661.5,77.5 665.8,77.5 670.2,77.5 674.5,77.5 678.9,77.5 683.2,73.9 687.5,73.9 691.9,73.9 696.2,73.9 700.6,73.9 704.9,73.9 709.3,73.9 713.6,73.9 717.9,73.9 722.3,73.9 726.6,73.9 731.0,73.9 735.3,73.9 739.6,73.9 744.0,73.9 748.3,73.9 752.7,73.9 757.0,73.0 761.4,73.0 765.7,73.0 770.0,72.2 774.4,72.2 778.7,72.2 783.1,71.7 787.4,71.7 791.7,71.7 796.1,70.2 800.4,70.2 804.8,70.2 809.1,70.2 813.5,70.2 817.8,70.2 822.1,70.2 826.5,70.2 830.8,70.2 835.2,70.2 839.5,70.2 843.8,70.2 848.2,70.2 852.5,70.2 856.9,70.2 861.2,70.2 865.6,70.2 869.9,70.2 874.2,70.2 878.6,70.2 882.9,70.2 887.3,70.2 891.6,70.2 895.9,70.2 900.3,70.2 904.6,70.2 909.0,70.2 913.3,70.2 917.7,70.2 922.0,70.2" fill="none" stroke="#111827" stroke-width="2.5" opacity=".85"/><circle cx="58.0" cy="157.4" r="3" fill="#059669" opacity=".8"><title>sub_j_b67_s25.csv
-2026-09-07 18:59:44
-0.70160
-Other</title></circle><circle cx="62.3" cy="151.7" r="3" fill="#059669" opacity=".8"><title>sub_j_b68_a18_12.csv
-2026-09-07 18:59:49
-0.70394
-Other</title></circle><circle cx="66.7" cy="151.7" r="3" fill="#059669" opacity=".8"><title>sub_j_b68_a20_10.csv
-2026-09-07 18:59:53
-0.70393
-Other</title></circle><circle cx="71.0" cy="152.0" r="3" fill="#059669" opacity=".8"><title>sub_j_b68_s20.csv
-2026-09-07 18:59:56
-0.70382
-Other</title></circle><circle cx="75.4" cy="150.7" r="3" fill="#059669" opacity=".8"><title>sub_j_b68_s25.csv
-2026-09-07 19:00:00
-0.70435
-Other</title></circle><circle cx="79.7" cy="219.7" r="3" fill="#dc2626" opacity=".8"><title>sub_em_b60.csv
-2026-09-10 02:19:49
-0.67603
-Multi-model weighted ensemble</title></circle><circle cx="84.1" cy="222.3" r="3" fill="#dc2626" opacity=".8"><title>sub_em_b63.csv
-2026-09-10 02:19:53
-0.67498
-Multi-model weighted ensemble</title></circle><circle cx="88.4" cy="199.7" r="3" fill="#dc2626" opacity=".8"><title>sub_em_b65.csv
-2026-09-10 02:19:57
-0.68423
-Multi-model weighted ensemble</title></circle><circle cx="92.7" cy="182.9" r="3" fill="#dc2626" opacity=".8"><title>sub_em_b67.csv
-2026-09-10 02:20:01
-0.69113
-Multi-model weighted ensemble</title></circle><circle cx="97.1" cy="172.3" r="3" fill="#dc2626" opacity=".8"><title>sub_em_b70.csv
-2026-09-10 02:20:05
-0.69549
-Multi-model weighted ensemble</title></circle><circle cx="101.4" cy="173.5" r="3" fill="#dc2626" opacity=".8"><title>sub_em_mix30.csv
-2026-09-10 02:20:08
-0.69501
-Multi-model weighted ensemble</title></circle><circle cx="105.8" cy="177.0" r="3" fill="#dc2626" opacity=".8"><title>sub_em_mix50.csv
-2026-09-10 02:20:12
-0.69355
-Multi-model weighted ensemble</title></circle><circle cx="110.1" cy="181.4" r="3" fill="#dc2626" opacity=".8"><title>sub_em_v15_b65.csv
-2026-09-10 02:20:16
-0.69175
-Multi-model weighted ensemble</title></circle><circle cx="114.4" cy="168.1" r="3" fill="#dc2626" opacity=".8"><title>sub_em_v15_b67.csv
-2026-09-10 02:20:19
-0.69722
-Multi-model weighted ensemble</title></circle><circle cx="118.8" cy="149.4" r="3" fill="#dc2626" opacity=".8"><title>sub_em_v25_b65.csv
-2026-09-10 02:20:23
-0.70489
-Multi-model weighted ensemble</title></circle><circle cx="123.1" cy="158.6" r="3" fill="#dc2626" opacity=".8"><title>sub_em_v25_b67.csv
-2026-09-10 02:20:27
-0.70111
-Multi-model weighted ensemble</title></circle><circle cx="127.5" cy="169.3" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q20_b62.csv
-2026-09-10 02:21:19
-0.69671
-Multi-model weighted ensemble</title></circle><circle cx="131.8" cy="170.1" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q20_b64.csv
-2026-09-10 02:21:22
-0.69639
-Multi-model weighted ensemble</title></circle><circle cx="136.2" cy="158.1" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q20_b65.csv
-2026-09-10 02:21:26
-0.70130
-Multi-model weighted ensemble</title></circle><circle cx="140.5" cy="169.2" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q20_b66.csv
-2026-09-10 02:21:29
-0.69677
-Multi-model weighted ensemble</title></circle><circle cx="144.8" cy="170.1" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q25_b62.csv
-2026-09-10 02:21:32
-0.69641
-Multi-model weighted ensemble</title></circle><circle cx="149.2" cy="158.5" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q25_b64.csv
-2026-09-10 02:21:36
-0.70116
-Multi-model weighted ensemble</title></circle><circle cx="153.5" cy="149.4" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q25_b65.csv
-2026-09-10 02:21:39
-0.70489
-Multi-model weighted ensemble</title></circle><circle cx="157.9" cy="153.4" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q25_b66.csv
-2026-09-10 02:21:43
-0.70323
-Multi-model weighted ensemble</title></circle><circle cx="162.2" cy="155.6" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q30_b62.csv
-2026-09-10 02:21:47
-0.70233
-Multi-model weighted ensemble</title></circle><circle cx="166.5" cy="151.0" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q30_b64.csv
-2026-09-10 02:21:50
-0.70425
-Multi-model weighted ensemble</title></circle><circle cx="170.9" cy="145.5" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q30_b65.csv
-2026-09-10 02:21:54
-0.70647
-Multi-model weighted ensemble</title></circle><circle cx="175.2" cy="149.5" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q30_b66.csv
-2026-09-10 02:21:58
-0.70484
-Multi-model weighted ensemble</title></circle><circle cx="179.6" cy="152.0" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q35_b62.csv
-2026-09-10 02:22:02
-0.70382
-Multi-model weighted ensemble</title></circle><circle cx="183.9" cy="138.9" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q35_b64.csv
-2026-09-10 02:22:05
-0.70918
-Multi-model weighted ensemble</title></circle><circle cx="188.3" cy="147.7" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q35_b65.csv
-2026-09-10 02:22:09
-0.70559
-Multi-model weighted ensemble</title></circle><circle cx="192.6" cy="148.4" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q35_b66.csv
-2026-09-10 02:22:13
-0.70529
-Multi-model weighted ensemble</title></circle><circle cx="196.9" cy="154.2" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q40_b62.csv
-2026-09-10 02:22:17
-0.70290
-Multi-model weighted ensemble</title></circle><circle cx="201.3" cy="155.6" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q40_b64.csv
-2026-09-10 02:22:21
-0.70235
-Multi-model weighted ensemble</title></circle><circle cx="205.6" cy="147.5" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q40_b65.csv
-2026-09-10 02:22:25
-0.70567
-Multi-model weighted ensemble</title></circle><circle cx="210.0" cy="143.9" r="3" fill="#dc2626" opacity=".8"><title>sub_k_q40_b66.csv
-2026-09-10 02:22:28
-0.70713
-Multi-model weighted ensemble</title></circle><circle cx="214.3" cy="140.1" r="3" fill="#dc2626" opacity=".8"><title>sub_k_s_q25.csv
-2026-09-10 02:22:32
-0.70872
-Multi-model weighted ensemble</title></circle><circle cx="218.6" cy="147.6" r="3" fill="#dc2626" opacity=".8"><title>sub_k_s_q30.csv
-2026-09-10 02:22:36
-0.70562
-Multi-model weighted ensemble</title></circle><circle cx="223.0" cy="145.4" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q32_b63.csv
-2026-09-10 02:27:13
-0.70655
-Multi-model weighted ensemble</title></circle><circle cx="227.3" cy="143.7" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q32_b64.csv
-2026-09-10 02:27:17
-0.70724
-Multi-model weighted ensemble</title></circle><circle cx="231.7" cy="146.0" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q32_b65.csv
-2026-09-10 02:27:21
-0.70627
-Multi-model weighted ensemble</title></circle><circle cx="236.0" cy="144.9" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q33_b63.csv
-2026-09-10 02:27:24
-0.70672
-Multi-model weighted ensemble</title></circle><circle cx="240.4" cy="141.1" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q33_b64.csv
-2026-09-10 02:27:27
-0.70830
-Multi-model weighted ensemble</title></circle><circle cx="244.7" cy="146.4" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q33_b65.csv
-2026-09-10 02:27:31
-0.70612
-Multi-model weighted ensemble</title></circle><circle cx="249.0" cy="146.9" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q34_b63.csv
-2026-09-10 02:27:35
-0.70590
-Multi-model weighted ensemble</title></circle><circle cx="253.4" cy="139.4" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q34_b64.csv
-2026-09-10 02:27:38
-0.70901
-Multi-model weighted ensemble</title></circle><circle cx="257.7" cy="147.8" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q34_b65.csv
-2026-09-10 02:27:42
-0.70553
-Multi-model weighted ensemble</title></circle><circle cx="262.1" cy="148.9" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q35_b63.csv
-2026-09-10 02:27:45
-0.70508
-Multi-model weighted ensemble</title></circle><circle cx="266.4" cy="147.7" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q35_b65.csv
-2026-09-10 02:27:49
-0.70559
-Multi-model weighted ensemble</title></circle><circle cx="270.7" cy="149.3" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q36_b63.csv
-2026-09-10 02:27:53
-0.70493
-Multi-model weighted ensemble</title></circle><circle cx="275.1" cy="141.2" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q36_b64.csv
-2026-09-10 02:27:56
-0.70826
-Multi-model weighted ensemble</title></circle><circle cx="279.4" cy="148.6" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q36_b65.csv
-2026-09-10 02:28:00
-0.70521
-Multi-model weighted ensemble</title></circle><circle cx="283.8" cy="150.8" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q37_b63.csv
-2026-09-10 02:28:04
-0.70432
-Multi-model weighted ensemble</title></circle><circle cx="288.1" cy="145.6" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q37_b64.csv
-2026-09-10 02:28:08
-0.70646
-Multi-model weighted ensemble</title></circle><circle cx="292.5" cy="147.9" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q37_b65.csv
-2026-09-10 02:28:12
-0.70550
-Multi-model weighted ensemble</title></circle><circle cx="296.8" cy="153.0" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q38_b63.csv
-2026-09-10 02:28:16
-0.70339
-Multi-model weighted ensemble</title></circle><circle cx="301.1" cy="147.8" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q38_b64.csv
-2026-09-10 02:28:20
-0.70553
-Multi-model weighted ensemble</title></circle><circle cx="305.5" cy="147.8" r="3" fill="#dc2626" opacity=".8"><title>sub_p_q38_b65.csv
-2026-09-10 02:28:24
-0.70556
-Multi-model weighted ensemble</title></circle><circle cx="309.8" cy="162.9" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q30_b62.csv
-2026-09-10 07:17:23
-0.69933
-Fusion probe (frozen+ft concat)</title></circle><circle cx="314.2" cy="149.7" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q30_b64.csv
-2026-09-10 07:17:27
-0.70475
-Fusion probe (frozen+ft concat)</title></circle><circle cx="318.5" cy="144.1" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q30_b66.csv
-2026-09-10 07:17:30
-0.70705
-Fusion probe (frozen+ft concat)</title></circle><circle cx="322.8" cy="165.7" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q33_b62.csv
-2026-09-10 07:17:34
-0.69821
-Fusion probe (frozen+ft concat)</title></circle><circle cx="327.2" cy="158.6" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q33_b64.csv
-2026-09-10 07:17:37
-0.70112
-Fusion probe (frozen+ft concat)</title></circle><circle cx="331.5" cy="146.8" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q33_b66.csv
-2026-09-10 07:17:41
-0.70594
-Fusion probe (frozen+ft concat)</title></circle><circle cx="335.9" cy="157.4" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q35_b62.csv
-2026-09-10 07:17:44
-0.70161
-Fusion probe (frozen+ft concat)</title></circle><circle cx="340.2" cy="146.5" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q35_b64.csv
-2026-09-10 07:17:47
-0.70608
-Fusion probe (frozen+ft concat)</title></circle><circle cx="344.6" cy="145.9" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q35_b66.csv
-2026-09-10 07:17:51
-0.70631
-Fusion probe (frozen+ft concat)</title></circle><circle cx="348.9" cy="159.8" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q37_b62.csv
-2026-09-10 07:17:54
-0.70063
-Fusion probe (frozen+ft concat)</title></circle><circle cx="353.2" cy="149.2" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q37_b64.csv
-2026-09-10 07:17:57
-0.70499
-Fusion probe (frozen+ft concat)</title></circle><circle cx="357.6" cy="153.6" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q37_b66.csv
-2026-09-10 07:18:01
-0.70316
-Fusion probe (frozen+ft concat)</title></circle><circle cx="361.9" cy="161.8" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q40_b62.csv
-2026-09-10 07:18:05
-0.69980
-Fusion probe (frozen+ft concat)</title></circle><circle cx="366.3" cy="154.3" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q40_b64.csv
-2026-09-10 07:18:09
-0.70287
-Fusion probe (frozen+ft concat)</title></circle><circle cx="370.6" cy="157.4" r="3" fill="#2563eb" opacity=".8"><title>sub_d_q40_b66.csv
-2026-09-10 07:18:13
-0.70161
-Fusion probe (frozen+ft concat)</title></circle><circle cx="374.9" cy="110.9" r="3" fill="#0891b2" opacity=".8"><title>sub_f3sw_q30_b62.csv
-2026-09-10 10:01:26
-0.72068
-ft3 backbone (retrained 15b)</title></circle><circle cx="379.3" cy="96.0" r="3" fill="#0891b2" opacity=".8"><title>sub_f3sw_q30_b64.csv
-2026-09-10 10:01:30
-0.72682
-ft3 backbone (retrained 15b)</title></circle><circle cx="383.6" cy="82.2" r="3" fill="#0891b2" opacity=".8"><title>sub_f3sw_q30_b66.csv
-2026-09-10 10:01:33
-0.73248
-ft3 backbone (retrained 15b)</title></circle><circle cx="388.0" cy="113.9" r="3" fill="#0891b2" opacity=".8"><title>sub_f3sw_q35_b62.csv
-2026-09-10 10:01:37
-0.71946
-ft3 backbone (retrained 15b)</title></circle><circle cx="392.3" cy="97.5" r="3" fill="#0891b2" opacity=".8"><title>sub_f3sw_q35_b64.csv
-2026-09-10 10:01:40
-0.72619
-ft3 backbone (retrained 15b)</title></circle><circle cx="396.7" cy="87.7" r="3" fill="#0891b2" opacity=".8"><title>sub_f3sw_q35_b66.csv
-2026-09-10 10:01:44
-0.73021
-ft3 backbone (retrained 15b)</title></circle><circle cx="401.0" cy="112.7" r="3" fill="#0891b2" opacity=".8"><title>sub_f3sw_q40_b62.csv
-2026-09-10 10:01:48
-0.71997
-ft3 backbone (retrained 15b)</title></circle><circle cx="405.3" cy="94.1" r="3" fill="#0891b2" opacity=".8"><title>sub_f3sw_q40_b64.csv
-2026-09-10 10:01:52
-0.72758
-ft3 backbone (retrained 15b)</title></circle><circle cx="409.7" cy="83.0" r="3" fill="#0891b2" opacity=".8"><title>sub_f3sw_q40_b66.csv
-2026-09-10 10:01:55
-0.73216
-ft3 backbone (retrained 15b)</title></circle><circle cx="414.0" cy="103.5" r="3" fill="#0891b2" opacity=".8"><title>sub_f3bo_q30_b62.csv
-2026-09-10 10:01:59
-0.72373
-ft3 backbone (retrained 15b)</title></circle><circle cx="418.4" cy="91.0" r="3" fill="#0891b2" opacity=".8"><title>sub_f3bo_q30_b64.csv
-2026-09-10 10:02:02
-0.72886
-ft3 backbone (retrained 15b)</title></circle><circle cx="422.7" cy="96.0" r="3" fill="#0891b2" opacity=".8"><title>sub_f3bo_q30_b66.csv
-2026-09-10 10:02:06
-0.72681
-ft3 backbone (retrained 15b)</title></circle><circle cx="427.0" cy="110.5" r="3" fill="#0891b2" opacity=".8"><title>sub_f3bo_q35_b62.csv
-2026-09-10 10:02:09
-0.72087
-ft3 backbone (retrained 15b)</title></circle><circle cx="431.4" cy="94.2" r="3" fill="#0891b2" opacity=".8"><title>sub_f3bo_q35_b64.csv
-2026-09-10 10:02:13
-0.72756
-ft3 backbone (retrained 15b)</title></circle><circle cx="435.7" cy="101.3" r="3" fill="#0891b2" opacity=".8"><title>sub_f3bo_q35_b66.csv
-2026-09-10 10:02:17
-0.72464
-ft3 backbone (retrained 15b)</title></circle><circle cx="440.1" cy="122.3" r="3" fill="#0891b2" opacity=".8"><title>sub_f3bo_q40_b62.csv
-2026-09-10 10:02:21
-0.71600
-ft3 backbone (retrained 15b)</title></circle><circle cx="444.4" cy="101.2" r="3" fill="#0891b2" opacity=".8"><title>sub_f3bo_q40_b64.csv
-2026-09-10 10:02:24
-0.72467
-ft3 backbone (retrained 15b)</title></circle><circle cx="448.8" cy="102.1" r="3" fill="#0891b2" opacity=".8"><title>sub_f3bo_q40_b66.csv
-2026-09-10 10:02:27
-0.72430
-ft3 backbone (retrained 15b)</title></circle><circle cx="453.1" cy="77.5" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q25_b66.csv
-2026-09-10 10:08:45
-0.73440
-ft3 backbone (retrained 15b)</title></circle><circle cx="457.4" cy="109.1" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q25_b68.csv
-2026-09-10 10:08:49
-0.72142
-ft3 backbone (retrained 15b)</title></circle><circle cx="461.8" cy="111.7" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q25_b70.csv
-2026-09-10 10:08:52
-0.72036
-ft3 backbone (retrained 15b)</title></circle><circle cx="466.1" cy="121.1" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q25_b72.csv
-2026-09-10 10:08:56
-0.71652
-ft3 backbone (retrained 15b)</title></circle><circle cx="470.5" cy="82.2" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q30_b66.csv
-2026-09-10 10:09:00
-0.73248
-ft3 backbone (retrained 15b)</title></circle><circle cx="474.8" cy="97.4" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q30_b68.csv
-2026-09-10 10:09:04
-0.72625
-ft3 backbone (retrained 15b)</title></circle><circle cx="479.1" cy="119.9" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q30_b70.csv
-2026-09-10 10:09:07
-0.71698
-ft3 backbone (retrained 15b)</title></circle><circle cx="483.5" cy="114.6" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q30_b72.csv
-2026-09-10 10:09:11
-0.71919
-ft3 backbone (retrained 15b)</title></circle><circle cx="487.8" cy="87.7" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q35_b66.csv
-2026-09-10 10:09:14
-0.73021
-ft3 backbone (retrained 15b)</title></circle><circle cx="492.2" cy="85.2" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q35_b68.csv
-2026-09-10 10:09:17
-0.73124
-ft3 backbone (retrained 15b)</title></circle><circle cx="496.5" cy="82.1" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q35_b70.csv
-2026-09-10 10:09:21
-0.73252
-ft3 backbone (retrained 15b)</title></circle><circle cx="500.9" cy="113.3" r="3" fill="#0891b2" opacity=".8"><title>sub_g3_q35_b72.csv
-2026-09-10 10:09:24
-0.71972
-ft3 backbone (retrained 15b)</title></circle><circle cx="505.2" cy="103.8" r="3" fill="#0891b2" opacity=".8"><title>sub_g3ds_q30_b66.csv
-2026-09-10 10:09:28
-0.72360
-ft3 backbone (retrained 15b)</title></circle><circle cx="509.5" cy="109.3" r="3" fill="#0891b2" opacity=".8"><title>sub_g3ds_q30_b68.csv
-2026-09-10 10:09:32
-0.72133
-ft3 backbone (retrained 15b)</title></circle><circle cx="513.9" cy="78.6" r="3" fill="#be185d" opacity=".8"><title>sub_n_both30.csv
-2026-09-11 00:01:41
-0.73394
-ft4 / tuned-probe swap</title></circle><circle cx="518.2" cy="80.5" r="3" fill="#be185d" opacity=".8"><title>sub_n_both50.csv
-2026-09-11 00:01:46
-0.73318
-ft4 / tuned-probe swap</title></circle><circle cx="522.6" cy="109.1" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft3tuned_q20_b64.csv
-2026-09-11 00:01:52
-0.72145
-ft4 / tuned-probe swap</title></circle><circle cx="526.9" cy="110.1" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft3tuned_q20_b66.csv
-2026-09-11 00:01:58
-0.72103
-ft4 / tuned-probe swap</title></circle><circle cx="531.2" cy="113.7" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft3tuned_q20_b68.csv
-2026-09-11 00:02:03
-0.71956
-ft4 / tuned-probe swap</title></circle><circle cx="535.6" cy="89.6" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft3tuned_q25_b64.csv
-2026-09-11 00:02:09
-0.72942
-ft4 / tuned-probe swap</title></circle><circle cx="539.9" cy="87.6" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft3tuned_q25_b66.csv
-2026-09-11 00:02:15
-0.73025
-ft4 / tuned-probe swap</title></circle><circle cx="544.3" cy="113.8" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft3tuned_q25_b68.csv
-2026-09-11 00:02:21
-0.71949
-ft4 / tuned-probe swap</title></circle><circle cx="548.6" cy="91.9" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft3tuned_q30_b64.csv
-2026-09-11 00:02:27
-0.72849
-ft4 / tuned-probe swap</title></circle><circle cx="553.0" cy="80.8" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft3tuned_q30_b66.csv
-2026-09-11 00:02:33
-0.73306
-ft4 / tuned-probe swap</title></circle><circle cx="557.3" cy="106.4" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft3tuned_q30_b68.csv
-2026-09-11 00:02:39
-0.72254
-ft4 / tuned-probe swap</title></circle><circle cx="561.6" cy="94.7" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft4_q20_b64.csv
-2026-09-11 00:02:45
-0.72735
-ft4 / tuned-probe swap</title></circle><circle cx="566.0" cy="82.0" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft4_q20_b66.csv
-2026-09-11 00:02:51
-0.73255
-ft4 / tuned-probe swap</title></circle><circle cx="570.3" cy="91.9" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft4_q20_b68.csv
-2026-09-11 00:02:57
-0.72848
-ft4 / tuned-probe swap</title></circle><circle cx="574.7" cy="92.1" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft4_q25_b64.csv
-2026-09-11 00:03:03
-0.72840
-ft4 / tuned-probe swap</title></circle><circle cx="579.0" cy="83.9" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft4_q25_b66.csv
-2026-09-11 00:03:08
-0.73177
-ft4 / tuned-probe swap</title></circle><circle cx="583.3" cy="93.2" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft4_q25_b68.csv
-2026-09-11 00:03:14
-0.72794
-ft4 / tuned-probe swap</title></circle><circle cx="587.7" cy="97.4" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft4_q30_b64.csv
-2026-09-11 00:03:20
-0.72623
-ft4 / tuned-probe swap</title></circle><circle cx="592.0" cy="82.5" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft4_q30_b66.csv
-2026-09-11 00:03:26
-0.73235
-ft4 / tuned-probe swap</title></circle><circle cx="596.4" cy="78.9" r="3" fill="#be185d" opacity=".8"><title>sub_n_ft4_q30_b68.csv
-2026-09-11 00:03:31
-0.73383
-ft4 / tuned-probe swap</title></circle><circle cx="600.7" cy="124.5" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q0_b64.csv
-2026-09-11 00:03:37
-0.71512
-ft4 / tuned-probe swap</title></circle><circle cx="605.1" cy="126.9" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q0_b66.csv
-2026-09-11 00:03:43
-0.71413
-ft4 / tuned-probe swap</title></circle><circle cx="609.4" cy="130.4" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q0_b67.csv
-2026-09-11 00:03:49
-0.71268
-ft4 / tuned-probe swap</title></circle><circle cx="613.7" cy="119.1" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q10_b64.csv
-2026-09-11 00:03:55
-0.71732
-ft4 / tuned-probe swap</title></circle><circle cx="618.1" cy="116.8" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q10_b66.csv
-2026-09-11 00:04:01
-0.71826
-ft4 / tuned-probe swap</title></circle><circle cx="622.4" cy="115.5" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q10_b67.csv
-2026-09-11 00:04:07
-0.71882
-ft4 / tuned-probe swap</title></circle><circle cx="626.8" cy="97.0" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q15_b64.csv
-2026-09-11 00:04:12
-0.72640
-ft4 / tuned-probe swap</title></circle><circle cx="631.1" cy="99.5" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q15_b66.csv
-2026-09-11 00:04:18
-0.72539
-ft4 / tuned-probe swap</title></circle><circle cx="635.4" cy="101.8" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q15_b67.csv
-2026-09-11 00:04:24
-0.72444
-ft4 / tuned-probe swap</title></circle><circle cx="639.8" cy="93.2" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q20_b64.csv
-2026-09-11 00:04:30
-0.72797
-ft4 / tuned-probe swap</title></circle><circle cx="644.1" cy="88.3" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q20_b66.csv
-2026-09-11 00:04:35
-0.72997
-ft4 / tuned-probe swap</title></circle><circle cx="648.5" cy="95.1" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q20_b67.csv
-2026-09-11 00:04:41
-0.72716
-ft4 / tuned-probe swap</title></circle><circle cx="652.8" cy="91.5" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q25_b64.csv
-2026-09-11 00:04:47
-0.72864
-ft4 / tuned-probe swap</title></circle><circle cx="657.2" cy="77.5" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q25_b66.csv
-2026-09-11 00:04:53
-0.73440
-ft4 / tuned-probe swap</title></circle><circle cx="661.5" cy="96.1" r="3" fill="#be185d" opacity=".8"><title>sub_h3_q25_b67.csv
-2026-09-11 00:04:58
-0.72676
-ft4 / tuned-probe swap</title></circle><circle cx="665.8" cy="88.4" r="3" fill="#be185d" opacity=".8"><title>sub_h3_w13.csv
-2026-09-11 00:05:04
-0.72995
-ft4 / tuned-probe swap</title></circle><circle cx="670.2" cy="101.0" r="3" fill="#be185d" opacity=".8"><title>sub_h3_w16.csv
-2026-09-11 00:05:10
-0.72477
-ft4 / tuned-probe swap</title></circle><circle cx="674.5" cy="96.6" r="3" fill="#7c3aed" opacity=".8"><title>sub_x1_s120_q25.csv
-2026-09-12 16:56:11
-0.72656
-Selective pooling (Min-K% tokens)</title></circle><circle cx="678.9" cy="97.2" r="3" fill="#7c3aed" opacity=".8"><title>sub_x1_s120_q30.csv
-2026-09-12 16:56:15
-0.72633
-Selective pooling (Min-K% tokens)</title></circle><circle cx="683.2" cy="73.9" r="3" fill="#7c3aed" opacity=".8"><title>sub_x1_s30_q25.csv
-2026-09-12 16:56:19
-0.73589
-Selective pooling (Min-K% tokens)</title></circle><circle cx="687.5" cy="78.4" r="3" fill="#7c3aed" opacity=".8"><title>sub_x1_s30_q30.csv
-2026-09-12 16:56:22
-0.73405
-Selective pooling (Min-K% tokens)</title></circle><circle cx="691.9" cy="84.4" r="3" fill="#7c3aed" opacity=".8"><title>sub_x1_s50_q25.csv
-2026-09-12 16:56:26
-0.73159
-Selective pooling (Min-K% tokens)</title></circle><circle cx="696.2" cy="81.7" r="3" fill="#7c3aed" opacity=".8"><title>sub_x1_s50_q30.csv
-2026-09-12 16:56:30
-0.73270
-Selective pooling (Min-K% tokens)</title></circle><circle cx="700.6" cy="104.4" r="3" fill="#7c3aed" opacity=".8"><title>sub_x1_s80_q25.csv
-2026-09-12 16:56:33
-0.72338
-Selective pooling (Min-K% tokens)</title></circle><circle cx="704.9" cy="89.1" r="3" fill="#7c3aed" opacity=".8"><title>sub_x1_s80_q30.csv
-2026-09-12 16:56:38
-0.72963
-Selective pooling (Min-K% tokens)</title></circle><circle cx="709.3" cy="135.3" r="3" fill="#7c3aed" opacity=".8"><title>sub_x2_q25_b64.csv
-2026-09-12 16:56:41
-0.71067
-Selective pooling (Min-K% tokens)</title></circle><circle cx="713.6" cy="118.6" r="3" fill="#7c3aed" opacity=".8"><title>sub_x2_q25_b66.csv
-2026-09-12 16:56:44
-0.71753
-Selective pooling (Min-K% tokens)</title></circle><circle cx="717.9" cy="127.4" r="3" fill="#7c3aed" opacity=".8"><title>sub_x2_q25_b68.csv
-2026-09-12 16:56:48
-0.71392
-Selective pooling (Min-K% tokens)</title></circle><circle cx="722.3" cy="124.0" r="3" fill="#7c3aed" opacity=".8"><title>sub_x2_q30_b64.csv
-2026-09-12 16:56:52
-0.71532
-Selective pooling (Min-K% tokens)</title></circle><circle cx="726.6" cy="117.1" r="3" fill="#7c3aed" opacity=".8"><title>sub_x2_q30_b66.csv
-2026-09-12 16:56:56
-0.71814
-Selective pooling (Min-K% tokens)</title></circle><circle cx="731.0" cy="122.9" r="3" fill="#7c3aed" opacity=".8"><title>sub_x2_q30_b68.csv
-2026-09-12 16:56:59
-0.71575
-Selective pooling (Min-K% tokens)</title></circle><circle cx="735.3" cy="100.6" r="3" fill="#7c3aed" opacity=".8"><title>sub_x3_s50.csv
-2026-09-12 16:57:02
-0.72493
-Selective pooling (Min-K% tokens)</title></circle><circle cx="739.6" cy="100.3" r="3" fill="#7c3aed" opacity=".8"><title>sub_x3_s80.csv
-2026-09-12 16:57:06
-0.72503
-Selective pooling (Min-K% tokens)</title></circle><circle cx="744.0" cy="74.3" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s10_q22.csv
-2026-09-12 16:57:40
-0.73571
-Selective pooling (Min-K% tokens)</title></circle><circle cx="748.3" cy="74.6" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s10_q25.csv
-2026-09-12 16:57:43
-0.73561
-Selective pooling (Min-K% tokens)</title></circle><circle cx="752.7" cy="77.0" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s10_q28.csv
-2026-09-12 16:57:48
-0.73462
-Selective pooling (Min-K% tokens)</title></circle><circle cx="757.0" cy="73.0" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s15_q22.csv
-2026-09-12 16:57:52
-0.73625
-Selective pooling (Min-K% tokens)</title></circle><circle cx="761.4" cy="74.8" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s15_q25.csv
-2026-09-12 16:57:55
-0.73550
-Selective pooling (Min-K% tokens)</title></circle><circle cx="765.7" cy="78.1" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s15_q28.csv
-2026-09-12 16:57:59
-0.73417
-Selective pooling (Min-K% tokens)</title></circle><circle cx="770.0" cy="72.2" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s20_q22.csv
-2026-09-12 16:58:03
-0.73658
-Selective pooling (Min-K% tokens)</title></circle><circle cx="774.4" cy="76.0" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s20_q25.csv
-2026-09-12 16:58:07
-0.73504
-Selective pooling (Min-K% tokens)</title></circle><circle cx="778.7" cy="79.4" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s20_q28.csv
-2026-09-12 16:58:10
-0.73361
-Selective pooling (Min-K% tokens)</title></circle><circle cx="783.1" cy="71.7" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s25_q22.csv
-2026-09-12 16:58:13
-0.73679
-Selective pooling (Min-K% tokens)</title></circle><circle cx="787.4" cy="75.7" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s25_q25.csv
-2026-09-12 16:58:18
-0.73514
-Selective pooling (Min-K% tokens)</title></circle><circle cx="791.7" cy="78.1" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s25_q28.csv
-2026-09-12 16:58:21
-0.73414
-Selective pooling (Min-K% tokens)</title></circle><circle cx="796.1" cy="70.2" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s35_q22.csv
-2026-09-12 16:58:25
-0.73741
-Selective pooling (Min-K% tokens)</title></circle><circle cx="800.4" cy="73.1" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s35_q25.csv
-2026-09-12 16:58:31
-0.73620
-Selective pooling (Min-K% tokens)</title></circle><circle cx="804.8" cy="77.5" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s35_q28.csv
-2026-09-12 16:58:35
-0.73442
-Selective pooling (Min-K% tokens)</title></circle><circle cx="809.1" cy="76.1" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s40_q22.csv
-2026-09-12 16:58:39
-0.73497
-Selective pooling (Min-K% tokens)</title></circle><circle cx="813.5" cy="75.3" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s40_q25.csv
-2026-09-12 16:58:43
-0.73529
-Selective pooling (Min-K% tokens)</title></circle><circle cx="817.8" cy="77.8" r="3" fill="#7c3aed" opacity=".8"><title>sub_y1_s40_q28.csv
-2026-09-12 16:58:46
-0.73428
-Selective pooling (Min-K% tokens)</title></circle><circle cx="822.1" cy="90.8" r="3" fill="#7c3aed" opacity=".8"><title>sub_y2_s25_b64.csv
-2026-09-12 16:58:50
-0.72894
-Selective pooling (Min-K% tokens)</title></circle><circle cx="826.5" cy="90.4" r="3" fill="#7c3aed" opacity=".8"><title>sub_y2_s25_b68.csv
-2026-09-12 16:58:53
-0.72911
-Selective pooling (Min-K% tokens)</title></circle><circle cx="830.8" cy="90.1" r="3" fill="#7c3aed" opacity=".8"><title>sub_y2_s30_b64.csv
-2026-09-12 16:58:57
-0.72924
-Selective pooling (Min-K% tokens)</title></circle><circle cx="835.2" cy="89.1" r="3" fill="#7c3aed" opacity=".8"><title>sub_y2_s30_b68.csv
-2026-09-12 16:59:01
-0.72964
-Selective pooling (Min-K% tokens)</title></circle><circle cx="839.5" cy="89.3" r="3" fill="#7c3aed" opacity=".8"><title>sub_y2_s35_b64.csv
-2026-09-12 16:59:04
-0.72954
-Selective pooling (Min-K% tokens)</title></circle><circle cx="843.8" cy="86.2" r="3" fill="#7c3aed" opacity=".8"><title>sub_y2_s35_b68.csv
-2026-09-12 16:59:08
-0.73082
-Selective pooling (Min-K% tokens)</title></circle><circle cx="848.2" cy="90.0" r="3" fill="#d97706" opacity=".8"><title>sub_z1_q12.csv
-2026-09-12 17:26:09
-0.72926
-Rank-region blending / q-extension</title></circle><circle cx="852.5" cy="78.1" r="3" fill="#d97706" opacity=".8"><title>sub_z1_q15.csv
-2026-09-12 17:26:12
-0.73414
-Rank-region blending / q-extension</title></circle><circle cx="856.9" cy="72.2" r="3" fill="#d97706" opacity=".8"><title>sub_z1_q18.csv
-2026-09-12 17:26:16
-0.73658
-Rank-region blending / q-extension</title></circle><circle cx="861.2" cy="70.9" r="3" fill="#d97706" opacity=".8"><title>sub_z1_q20.csv
-2026-09-12 17:26:20
-0.73712
-Rank-region blending / q-extension</title></circle><circle cx="865.6" cy="70.2" r="3" fill="#d97706" opacity=".8"><title>sub_z2_k1_b10.csv
-2026-09-12 17:26:24
-0.73741
-Rank-region blending / q-extension</title></circle><circle cx="869.9" cy="70.2" r="3" fill="#d97706" opacity=".8"><title>sub_z2_k1_b5.csv
-2026-09-12 17:26:27
-0.73741
-Rank-region blending / q-extension</title></circle><circle cx="874.2" cy="70.2" r="3" fill="#d97706" opacity=".8"><title>sub_z2_k2_b10.csv
-2026-09-12 17:26:30
-0.73741
-Rank-region blending / q-extension</title></circle><circle cx="878.6" cy="70.2" r="3" fill="#d97706" opacity=".8"><title>sub_z2_k2_b5.csv
-2026-09-12 17:26:34
-0.73741
-Rank-region blending / q-extension</title></circle><circle cx="882.9" cy="70.2" r="3" fill="#d97706" opacity=".8"><title>sub_z2_k3_b10.csv
-2026-09-12 17:26:38
-0.73741
-Rank-region blending / q-extension</title></circle><circle cx="887.3" cy="70.2" r="3" fill="#d97706" opacity=".8"><title>sub_z2_k3_b5.csv
-2026-09-12 17:26:41
-0.73741
-Rank-region blending / q-extension</title></circle><circle cx="891.6" cy="70.2" r="3" fill="#d97706" opacity=".8"><title>sub_z2_k5_b10.csv
-2026-09-12 17:26:44
-0.73740
-Rank-region blending / q-extension</title></circle><circle cx="895.9" cy="70.2" r="3" fill="#d97706" opacity=".8"><title>sub_z2_k5_b5.csv
-2026-09-12 17:26:48
-0.73740
-Rank-region blending / q-extension</title></circle><circle cx="900.3" cy="205.4" r="3" fill="#d97706" opacity=".8"><title>sub_z3_k10_e3.csv
-2026-09-12 17:26:51
-0.68188
-Rank-region blending / q-extension</title></circle><circle cx="904.6" cy="309.8" r="3" fill="#d97706" opacity=".8"><title>sub_z3_k10_e6.csv
-2026-09-12 17:26:55
-0.63903
-Rank-region blending / q-extension</title></circle><circle cx="909.0" cy="145.1" r="3" fill="#d97706" opacity=".8"><title>sub_z3_k3_e3.csv
-2026-09-12 17:26:58
-0.70667
-Rank-region blending / q-extension</title></circle><circle cx="913.3" cy="145.2" r="3" fill="#d97706" opacity=".8"><title>sub_z3_k3_e6.csv
-2026-09-12 17:27:01
-0.70660
-Rank-region blending / q-extension</title></circle><circle cx="917.7" cy="157.7" r="3" fill="#d97706" opacity=".8"><title>sub_z3_k5_e3.csv
-2026-09-12 17:27:05
-0.70149
-Rank-region blending / q-extension</title></circle><circle cx="922.0" cy="168.7" r="3" fill="#d97706" opacity=".8"><title>sub_z3_k5_e6.csv
-2026-09-12 17:27:08
-0.69697
-Rank-region blending / q-extension</title></circle><text x="490.0" y="368" text-anchor="middle" class="ax">submission # (chronological, 2026-09-07 -> 2026-09-12)</text><text x="16" y="190.0" transform="rotate(-90 16 190.0)" text-anchor="middle" class="ax">public LB</text></svg><div style="margin-top:10px"><span class="lg"><i style="background:#2563eb"></i>Fusion probe (frozen+ft concat)</span><span class="lg"><i style="background:#dc2626"></i>Multi-model weighted ensemble</span><span class="lg"><i style="background:#059669"></i>Other</span><span class="lg"><i style="background:#d97706"></i>Rank-region blending / q-extension</span><span class="lg"><i style="background:#7c3aed"></i>Selective pooling (Min-K% tokens)</span><span class="lg"><i style="background:#0891b2"></i>ft3 backbone (retrained 15b)</span><span class="lg"><i style="background:#be185d"></i>ft4 / tuned-probe swap</span></div>
+<div class="card"><svg viewBox="0 0 980 380" class="chart"><rect x="0" y="0" width="980" height="380" fill="var(--card)"/><line x1="58" y1="322.0" x2="922" y2="322.0" stroke="var(--grid)"/><text x="50" y="326.0" text-anchor="end" class="ax">0.634</text><line x1="58" y1="269.2" x2="922" y2="269.2" stroke="var(--grid)"/><text x="50" y="273.2" text-anchor="end" class="ax">0.656</text><line x1="58" y1="216.4" x2="922" y2="216.4" stroke="var(--grid)"/><text x="50" y="220.4" text-anchor="end" class="ax">0.677</text><line x1="58" y1="163.6" x2="922" y2="163.6" stroke="var(--grid)"/><text x="50" y="167.6" text-anchor="end" class="ax">0.699</text><line x1="58" y1="110.8" x2="922" y2="110.8" stroke="var(--grid)"/><text x="50" y="114.8" text-anchor="end" class="ax">0.721</text><line x1="58" y1="58.0" x2="922" y2="58.0" stroke="var(--grid)"/><text x="50" y="62.0" text-anchor="end" class="ax">0.742</text><polyline points="58.0,157.4 62.3,151.7 66.7,151.7 71.0,151.7 75.4,150.7 79.7,150.7 84.1,150.7 88.4,150.7 92.7,150.7 97.1,150.7 101.4,150.7 105.8,150.7 110.1,150.7 114.4,150.7 118.8,149.4 123.1,149.4 127.5,149.4 131.8,149.4 136.2,149.4 140.5,149.4 144.8,149.4 149.2,149.4 153.5,149.4 157.9,149.4 162.2,149.4 166.5,149.4 170.9,145.5 175.2,145.5 179.6,145.5 183.9,138.9 188.3,138.9 192.6,138.9 196.9,138.9 201.3,138.9 205.6,138.9 210.0,138.9 214.3,138.9 218.6,138.9 223.0,138.9 227.3,138.9 231.7,138.9 236.0,138.9 240.4,138.9 244.7,138.9 249.0,138.9 253.4,138.9 257.7,138.9 262.1,138.9 266.4,138.9 270.7,138.9 275.1,138.9 279.4,138.9 283.8,138.9 288.1,138.9 292.5,138.9 296.8,138.9 301.1,138.9 305.5,138.9 309.8,138.9 314.2,138.9 318.5,138.9 322.8,138.9 327.2,138.9 331.5,138.9 335.9,138.9 340.2,138.9 344.6,138.9 348.9,138.9 353.2,138.9 357.6,138.9 361.9,138.9 366.3,138.9 370.6,138.9 374.9,110.9 379.3,96.0 383.6,82.2 388.0,82.2 392.3,82.2 396.7,82.2 401.0,82.2 405.3,82.2 409.7,82.2 414.0,82.2 418.4,82.2 422.7,82.2 427.0,82.2 431.4,82.2 435.7,82.2 440.1,82.2 444.4,82.2 448.8,82.2 453.1,77.5 457.4,77.5 461.8,77.5 466.1,77.5 470.5,77.5 474.8,77.5 479.1,77.5 483.5,77.5 487.8,77.5 492.2,77.5 496.5,77.5 500.9,77.5 505.2,77.5 509.5,77.5 513.9,77.5 518.2,77.5 522.6,77.5 526.9,77.5 531.2,77.5 535.6,77.5 539.9,77.5 544.3,77.5 548.6,77.5 553.0,77.5 557.3,77.5 561.6,77.5 566.0,77.5 570.3,77.5 574.7,77.5 579.0,77.5 583.3,77.5 587.7,77.5 592.0,77.5 596.4,77.5 600.7,77.5 605.1,77.5 609.4,77.5 613.7,77.5 618.1,77.5 622.4,77.5 626.8,77.5 631.1,77.5 635.4,77.5 639.8,77.5 644.1,77.5 648.5,77.5 652.8,77.5 657.2,77.5 661.5,77.5 665.8,77.5 670.2,77.5 674.5,77.5 678.9,77.5 683.2,73.9 687.5,73.9 691.9,73.9 696.2,73.9 700.6,73.9 704.9,73.9 709.3,73.9 713.6,73.9 717.9,73.9 722.3,73.9 726.6,73.9 731.0,73.9 735.3,73.9 739.6,73.9 744.0,73.9 748.3,73.9 752.7,73.9 757.0,73.0 761.4,73.0 765.7,73.0 770.0,72.2 774.4,72.2 778.7,72.2 783.1,71.7 787.4,71.7 791.7,71.7 796.1,70.2 800.4,70.2 804.8,70.2 809.1,70.2 813.5,70.2 817.8,70.2 822.1,70.2 826.5,70.2 830.8,70.2 835.2,70.2 839.5,70.2 843.8,70.2 848.2,70.2 852.5,70.2 856.9,70.2 861.2,70.2 865.6,70.2 869.9,70.2 874.2,70.2 878.6,70.2 882.9,70.2 887.3,70.2 891.6,70.2 895.9,70.2 900.3,70.2 904.6,70.2 909.0,70.2 913.3,70.2 917.7,70.2 922.0,70.2" fill="none" stroke="#111827" stroke-width="2.5" opacity=".85"/><circle class="pt" data-g="Other" data-t="sub_j_b67_s25.csv | 2026-09-07 18:59:44 | LB 0.70160" cx="58.0" cy="157.4" r="3.2" fill="#059669" opacity=".8"/><circle class="pt" data-g="Other" data-t="sub_j_b68_a18_12.csv | 2026-09-07 18:59:49 | LB 0.70394" cx="62.3" cy="151.7" r="3.2" fill="#059669" opacity=".8"/><circle class="pt" data-g="Other" data-t="sub_j_b68_a20_10.csv | 2026-09-07 18:59:53 | LB 0.70393" cx="66.7" cy="151.7" r="3.2" fill="#059669" opacity=".8"/><circle class="pt" data-g="Other" data-t="sub_j_b68_s20.csv | 2026-09-07 18:59:56 | LB 0.70382" cx="71.0" cy="152.0" r="3.2" fill="#059669" opacity=".8"/><circle class="pt" data-g="Other" data-t="sub_j_b68_s25.csv | 2026-09-07 19:00:00 | LB 0.70435" cx="75.4" cy="150.7" r="3.2" fill="#059669" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_b60.csv | 2026-09-10 02:19:49 | LB 0.67603" cx="79.7" cy="219.7" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_b63.csv | 2026-09-10 02:19:53 | LB 0.67498" cx="84.1" cy="222.3" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_b65.csv | 2026-09-10 02:19:57 | LB 0.68423" cx="88.4" cy="199.7" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_b67.csv | 2026-09-10 02:20:01 | LB 0.69113" cx="92.7" cy="182.9" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_b70.csv | 2026-09-10 02:20:05 | LB 0.69549" cx="97.1" cy="172.3" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_mix30.csv | 2026-09-10 02:20:08 | LB 0.69501" cx="101.4" cy="173.5" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_mix50.csv | 2026-09-10 02:20:12 | LB 0.69355" cx="105.8" cy="177.0" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_v15_b65.csv | 2026-09-10 02:20:16 | LB 0.69175" cx="110.1" cy="181.4" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_v15_b67.csv | 2026-09-10 02:20:19 | LB 0.69722" cx="114.4" cy="168.1" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_v25_b65.csv | 2026-09-10 02:20:23 | LB 0.70489" cx="118.8" cy="149.4" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_v25_b67.csv | 2026-09-10 02:20:27 | LB 0.70111" cx="123.1" cy="158.6" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q20_b62.csv | 2026-09-10 02:21:19 | LB 0.69671" cx="127.5" cy="169.3" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q20_b64.csv | 2026-09-10 02:21:22 | LB 0.69639" cx="131.8" cy="170.1" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q20_b65.csv | 2026-09-10 02:21:26 | LB 0.70130" cx="136.2" cy="158.1" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q20_b66.csv | 2026-09-10 02:21:29 | LB 0.69677" cx="140.5" cy="169.2" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q25_b62.csv | 2026-09-10 02:21:32 | LB 0.69641" cx="144.8" cy="170.1" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q25_b64.csv | 2026-09-10 02:21:36 | LB 0.70116" cx="149.2" cy="158.5" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q25_b65.csv | 2026-09-10 02:21:39 | LB 0.70489" cx="153.5" cy="149.4" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q25_b66.csv | 2026-09-10 02:21:43 | LB 0.70323" cx="157.9" cy="153.4" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q30_b62.csv | 2026-09-10 02:21:47 | LB 0.70233" cx="162.2" cy="155.6" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q30_b64.csv | 2026-09-10 02:21:50 | LB 0.70425" cx="166.5" cy="151.0" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q30_b65.csv | 2026-09-10 02:21:54 | LB 0.70647" cx="170.9" cy="145.5" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q30_b66.csv | 2026-09-10 02:21:58 | LB 0.70484" cx="175.2" cy="149.5" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q35_b62.csv | 2026-09-10 02:22:02 | LB 0.70382" cx="179.6" cy="152.0" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q35_b64.csv | 2026-09-10 02:22:05 | LB 0.70918" cx="183.9" cy="138.9" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q35_b65.csv | 2026-09-10 02:22:09 | LB 0.70559" cx="188.3" cy="147.7" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q35_b66.csv | 2026-09-10 02:22:13 | LB 0.70529" cx="192.6" cy="148.4" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q40_b62.csv | 2026-09-10 02:22:17 | LB 0.70290" cx="196.9" cy="154.2" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q40_b64.csv | 2026-09-10 02:22:21 | LB 0.70235" cx="201.3" cy="155.6" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q40_b65.csv | 2026-09-10 02:22:25 | LB 0.70567" cx="205.6" cy="147.5" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q40_b66.csv | 2026-09-10 02:22:28 | LB 0.70713" cx="210.0" cy="143.9" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_s_q25.csv | 2026-09-10 02:22:32 | LB 0.70872" cx="214.3" cy="140.1" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_s_q30.csv | 2026-09-10 02:22:36 | LB 0.70562" cx="218.6" cy="147.6" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q32_b63.csv | 2026-09-10 02:27:13 | LB 0.70655" cx="223.0" cy="145.4" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q32_b64.csv | 2026-09-10 02:27:17 | LB 0.70724" cx="227.3" cy="143.7" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q32_b65.csv | 2026-09-10 02:27:21 | LB 0.70627" cx="231.7" cy="146.0" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q33_b63.csv | 2026-09-10 02:27:24 | LB 0.70672" cx="236.0" cy="144.9" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q33_b64.csv | 2026-09-10 02:27:27 | LB 0.70830" cx="240.4" cy="141.1" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q33_b65.csv | 2026-09-10 02:27:31 | LB 0.70612" cx="244.7" cy="146.4" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q34_b63.csv | 2026-09-10 02:27:35 | LB 0.70590" cx="249.0" cy="146.9" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q34_b64.csv | 2026-09-10 02:27:38 | LB 0.70901" cx="253.4" cy="139.4" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q34_b65.csv | 2026-09-10 02:27:42 | LB 0.70553" cx="257.7" cy="147.8" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q35_b63.csv | 2026-09-10 02:27:45 | LB 0.70508" cx="262.1" cy="148.9" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q35_b65.csv | 2026-09-10 02:27:49 | LB 0.70559" cx="266.4" cy="147.7" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q36_b63.csv | 2026-09-10 02:27:53 | LB 0.70493" cx="270.7" cy="149.3" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q36_b64.csv | 2026-09-10 02:27:56 | LB 0.70826" cx="275.1" cy="141.2" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q36_b65.csv | 2026-09-10 02:28:00 | LB 0.70521" cx="279.4" cy="148.6" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q37_b63.csv | 2026-09-10 02:28:04 | LB 0.70432" cx="283.8" cy="150.8" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q37_b64.csv | 2026-09-10 02:28:08 | LB 0.70646" cx="288.1" cy="145.6" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q37_b65.csv | 2026-09-10 02:28:12 | LB 0.70550" cx="292.5" cy="147.9" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q38_b63.csv | 2026-09-10 02:28:16 | LB 0.70339" cx="296.8" cy="153.0" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q38_b64.csv | 2026-09-10 02:28:20 | LB 0.70553" cx="301.1" cy="147.8" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q38_b65.csv | 2026-09-10 02:28:24 | LB 0.70556" cx="305.5" cy="147.8" r="3.2" fill="#dc2626" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q30_b62.csv | 2026-09-10 07:17:23 | LB 0.69933" cx="309.8" cy="162.9" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q30_b64.csv | 2026-09-10 07:17:27 | LB 0.70475" cx="314.2" cy="149.7" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q30_b66.csv | 2026-09-10 07:17:30 | LB 0.70705" cx="318.5" cy="144.1" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q33_b62.csv | 2026-09-10 07:17:34 | LB 0.69821" cx="322.8" cy="165.7" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q33_b64.csv | 2026-09-10 07:17:37 | LB 0.70112" cx="327.2" cy="158.6" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q33_b66.csv | 2026-09-10 07:17:41 | LB 0.70594" cx="331.5" cy="146.8" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q35_b62.csv | 2026-09-10 07:17:44 | LB 0.70161" cx="335.9" cy="157.4" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q35_b64.csv | 2026-09-10 07:17:47 | LB 0.70608" cx="340.2" cy="146.5" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q35_b66.csv | 2026-09-10 07:17:51 | LB 0.70631" cx="344.6" cy="145.9" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q37_b62.csv | 2026-09-10 07:17:54 | LB 0.70063" cx="348.9" cy="159.8" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q37_b64.csv | 2026-09-10 07:17:57 | LB 0.70499" cx="353.2" cy="149.2" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q37_b66.csv | 2026-09-10 07:18:01 | LB 0.70316" cx="357.6" cy="153.6" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q40_b62.csv | 2026-09-10 07:18:05 | LB 0.69980" cx="361.9" cy="161.8" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q40_b64.csv | 2026-09-10 07:18:09 | LB 0.70287" cx="366.3" cy="154.3" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q40_b66.csv | 2026-09-10 07:18:13 | LB 0.70161" cx="370.6" cy="157.4" r="3.2" fill="#2563eb" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q30_b62.csv | 2026-09-10 10:01:26 | LB 0.72068" cx="374.9" cy="110.9" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q30_b64.csv | 2026-09-10 10:01:30 | LB 0.72682" cx="379.3" cy="96.0" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q30_b66.csv | 2026-09-10 10:01:33 | LB 0.73248" cx="383.6" cy="82.2" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q35_b62.csv | 2026-09-10 10:01:37 | LB 0.71946" cx="388.0" cy="113.9" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q35_b64.csv | 2026-09-10 10:01:40 | LB 0.72619" cx="392.3" cy="97.5" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q35_b66.csv | 2026-09-10 10:01:44 | LB 0.73021" cx="396.7" cy="87.7" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q40_b62.csv | 2026-09-10 10:01:48 | LB 0.71997" cx="401.0" cy="112.7" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q40_b64.csv | 2026-09-10 10:01:52 | LB 0.72758" cx="405.3" cy="94.1" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q40_b66.csv | 2026-09-10 10:01:55 | LB 0.73216" cx="409.7" cy="83.0" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q30_b62.csv | 2026-09-10 10:01:59 | LB 0.72373" cx="414.0" cy="103.5" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q30_b64.csv | 2026-09-10 10:02:02 | LB 0.72886" cx="418.4" cy="91.0" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q30_b66.csv | 2026-09-10 10:02:06 | LB 0.72681" cx="422.7" cy="96.0" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q35_b62.csv | 2026-09-10 10:02:09 | LB 0.72087" cx="427.0" cy="110.5" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q35_b64.csv | 2026-09-10 10:02:13 | LB 0.72756" cx="431.4" cy="94.2" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q35_b66.csv | 2026-09-10 10:02:17 | LB 0.72464" cx="435.7" cy="101.3" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q40_b62.csv | 2026-09-10 10:02:21 | LB 0.71600" cx="440.1" cy="122.3" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q40_b64.csv | 2026-09-10 10:02:24 | LB 0.72467" cx="444.4" cy="101.2" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q40_b66.csv | 2026-09-10 10:02:27 | LB 0.72430" cx="448.8" cy="102.1" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q25_b66.csv | 2026-09-10 10:08:45 | LB 0.73440" cx="453.1" cy="77.5" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q25_b68.csv | 2026-09-10 10:08:49 | LB 0.72142" cx="457.4" cy="109.1" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q25_b70.csv | 2026-09-10 10:08:52 | LB 0.72036" cx="461.8" cy="111.7" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q25_b72.csv | 2026-09-10 10:08:56 | LB 0.71652" cx="466.1" cy="121.1" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q30_b66.csv | 2026-09-10 10:09:00 | LB 0.73248" cx="470.5" cy="82.2" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q30_b68.csv | 2026-09-10 10:09:04 | LB 0.72625" cx="474.8" cy="97.4" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q30_b70.csv | 2026-09-10 10:09:07 | LB 0.71698" cx="479.1" cy="119.9" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q30_b72.csv | 2026-09-10 10:09:11 | LB 0.71919" cx="483.5" cy="114.6" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q35_b66.csv | 2026-09-10 10:09:14 | LB 0.73021" cx="487.8" cy="87.7" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q35_b68.csv | 2026-09-10 10:09:17 | LB 0.73124" cx="492.2" cy="85.2" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q35_b70.csv | 2026-09-10 10:09:21 | LB 0.73252" cx="496.5" cy="82.1" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q35_b72.csv | 2026-09-10 10:09:24 | LB 0.71972" cx="500.9" cy="113.3" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3ds_q30_b66.csv | 2026-09-10 10:09:28 | LB 0.72360" cx="505.2" cy="103.8" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3ds_q30_b68.csv | 2026-09-10 10:09:32 | LB 0.72133" cx="509.5" cy="109.3" r="3.2" fill="#0891b2" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_both30.csv | 2026-09-11 00:01:41 | LB 0.73394" cx="513.9" cy="78.6" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_both50.csv | 2026-09-11 00:01:46 | LB 0.73318" cx="518.2" cy="80.5" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q20_b64.csv | 2026-09-11 00:01:52 | LB 0.72145" cx="522.6" cy="109.1" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q20_b66.csv | 2026-09-11 00:01:58 | LB 0.72103" cx="526.9" cy="110.1" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q20_b68.csv | 2026-09-11 00:02:03 | LB 0.71956" cx="531.2" cy="113.7" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q25_b64.csv | 2026-09-11 00:02:09 | LB 0.72942" cx="535.6" cy="89.6" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q25_b66.csv | 2026-09-11 00:02:15 | LB 0.73025" cx="539.9" cy="87.6" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q25_b68.csv | 2026-09-11 00:02:21 | LB 0.71949" cx="544.3" cy="113.8" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q30_b64.csv | 2026-09-11 00:02:27 | LB 0.72849" cx="548.6" cy="91.9" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q30_b66.csv | 2026-09-11 00:02:33 | LB 0.73306" cx="553.0" cy="80.8" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q30_b68.csv | 2026-09-11 00:02:39 | LB 0.72254" cx="557.3" cy="106.4" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q20_b64.csv | 2026-09-11 00:02:45 | LB 0.72735" cx="561.6" cy="94.7" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q20_b66.csv | 2026-09-11 00:02:51 | LB 0.73255" cx="566.0" cy="82.0" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q20_b68.csv | 2026-09-11 00:02:57 | LB 0.72848" cx="570.3" cy="91.9" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q25_b64.csv | 2026-09-11 00:03:03 | LB 0.72840" cx="574.7" cy="92.1" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q25_b66.csv | 2026-09-11 00:03:08 | LB 0.73177" cx="579.0" cy="83.9" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q25_b68.csv | 2026-09-11 00:03:14 | LB 0.72794" cx="583.3" cy="93.2" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q30_b64.csv | 2026-09-11 00:03:20 | LB 0.72623" cx="587.7" cy="97.4" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q30_b66.csv | 2026-09-11 00:03:26 | LB 0.73235" cx="592.0" cy="82.5" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q30_b68.csv | 2026-09-11 00:03:31 | LB 0.73383" cx="596.4" cy="78.9" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q0_b64.csv | 2026-09-11 00:03:37 | LB 0.71512" cx="600.7" cy="124.5" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q0_b66.csv | 2026-09-11 00:03:43 | LB 0.71413" cx="605.1" cy="126.9" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q0_b67.csv | 2026-09-11 00:03:49 | LB 0.71268" cx="609.4" cy="130.4" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q10_b64.csv | 2026-09-11 00:03:55 | LB 0.71732" cx="613.7" cy="119.1" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q10_b66.csv | 2026-09-11 00:04:01 | LB 0.71826" cx="618.1" cy="116.8" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q10_b67.csv | 2026-09-11 00:04:07 | LB 0.71882" cx="622.4" cy="115.5" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q15_b64.csv | 2026-09-11 00:04:12 | LB 0.72640" cx="626.8" cy="97.0" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q15_b66.csv | 2026-09-11 00:04:18 | LB 0.72539" cx="631.1" cy="99.5" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q15_b67.csv | 2026-09-11 00:04:24 | LB 0.72444" cx="635.4" cy="101.8" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q20_b64.csv | 2026-09-11 00:04:30 | LB 0.72797" cx="639.8" cy="93.2" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q20_b66.csv | 2026-09-11 00:04:35 | LB 0.72997" cx="644.1" cy="88.3" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q20_b67.csv | 2026-09-11 00:04:41 | LB 0.72716" cx="648.5" cy="95.1" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q25_b64.csv | 2026-09-11 00:04:47 | LB 0.72864" cx="652.8" cy="91.5" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q25_b66.csv | 2026-09-11 00:04:53 | LB 0.73440" cx="657.2" cy="77.5" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q25_b67.csv | 2026-09-11 00:04:58 | LB 0.72676" cx="661.5" cy="96.1" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_w13.csv | 2026-09-11 00:05:04 | LB 0.72995" cx="665.8" cy="88.4" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_w16.csv | 2026-09-11 00:05:10 | LB 0.72477" cx="670.2" cy="101.0" r="3.2" fill="#be185d" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s120_q25.csv | 2026-09-12 16:56:11 | LB 0.72656" cx="674.5" cy="96.6" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s120_q30.csv | 2026-09-12 16:56:15 | LB 0.72633" cx="678.9" cy="97.2" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s30_q25.csv | 2026-09-12 16:56:19 | LB 0.73589" cx="683.2" cy="73.9" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s30_q30.csv | 2026-09-12 16:56:22 | LB 0.73405" cx="687.5" cy="78.4" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s50_q25.csv | 2026-09-12 16:56:26 | LB 0.73159" cx="691.9" cy="84.4" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s50_q30.csv | 2026-09-12 16:56:30 | LB 0.73270" cx="696.2" cy="81.7" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s80_q25.csv | 2026-09-12 16:56:33 | LB 0.72338" cx="700.6" cy="104.4" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s80_q30.csv | 2026-09-12 16:56:38 | LB 0.72963" cx="704.9" cy="89.1" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q25_b64.csv | 2026-09-12 16:56:41 | LB 0.71067" cx="709.3" cy="135.3" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q25_b66.csv | 2026-09-12 16:56:44 | LB 0.71753" cx="713.6" cy="118.6" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q25_b68.csv | 2026-09-12 16:56:48 | LB 0.71392" cx="717.9" cy="127.4" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q30_b64.csv | 2026-09-12 16:56:52 | LB 0.71532" cx="722.3" cy="124.0" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q30_b66.csv | 2026-09-12 16:56:56 | LB 0.71814" cx="726.6" cy="117.1" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q30_b68.csv | 2026-09-12 16:56:59 | LB 0.71575" cx="731.0" cy="122.9" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x3_s50.csv | 2026-09-12 16:57:02 | LB 0.72493" cx="735.3" cy="100.6" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x3_s80.csv | 2026-09-12 16:57:06 | LB 0.72503" cx="739.6" cy="100.3" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s10_q22.csv | 2026-09-12 16:57:40 | LB 0.73571" cx="744.0" cy="74.3" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s10_q25.csv | 2026-09-12 16:57:43 | LB 0.73561" cx="748.3" cy="74.6" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s10_q28.csv | 2026-09-12 16:57:48 | LB 0.73462" cx="752.7" cy="77.0" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s15_q22.csv | 2026-09-12 16:57:52 | LB 0.73625" cx="757.0" cy="73.0" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s15_q25.csv | 2026-09-12 16:57:55 | LB 0.73550" cx="761.4" cy="74.8" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s15_q28.csv | 2026-09-12 16:57:59 | LB 0.73417" cx="765.7" cy="78.1" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s20_q22.csv | 2026-09-12 16:58:03 | LB 0.73658" cx="770.0" cy="72.2" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s20_q25.csv | 2026-09-12 16:58:07 | LB 0.73504" cx="774.4" cy="76.0" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s20_q28.csv | 2026-09-12 16:58:10 | LB 0.73361" cx="778.7" cy="79.4" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s25_q22.csv | 2026-09-12 16:58:13 | LB 0.73679" cx="783.1" cy="71.7" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s25_q25.csv | 2026-09-12 16:58:18 | LB 0.73514" cx="787.4" cy="75.7" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s25_q28.csv | 2026-09-12 16:58:21 | LB 0.73414" cx="791.7" cy="78.1" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s35_q22.csv | 2026-09-12 16:58:25 | LB 0.73741" cx="796.1" cy="70.2" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s35_q25.csv | 2026-09-12 16:58:31 | LB 0.73620" cx="800.4" cy="73.1" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s35_q28.csv | 2026-09-12 16:58:35 | LB 0.73442" cx="804.8" cy="77.5" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s40_q22.csv | 2026-09-12 16:58:39 | LB 0.73497" cx="809.1" cy="76.1" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s40_q25.csv | 2026-09-12 16:58:43 | LB 0.73529" cx="813.5" cy="75.3" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s40_q28.csv | 2026-09-12 16:58:46 | LB 0.73428" cx="817.8" cy="77.8" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s25_b64.csv | 2026-09-12 16:58:50 | LB 0.72894" cx="822.1" cy="90.8" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s25_b68.csv | 2026-09-12 16:58:53 | LB 0.72911" cx="826.5" cy="90.4" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s30_b64.csv | 2026-09-12 16:58:57 | LB 0.72924" cx="830.8" cy="90.1" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s30_b68.csv | 2026-09-12 16:59:01 | LB 0.72964" cx="835.2" cy="89.1" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s35_b64.csv | 2026-09-12 16:59:04 | LB 0.72954" cx="839.5" cy="89.3" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s35_b68.csv | 2026-09-12 16:59:08 | LB 0.73082" cx="843.8" cy="86.2" r="3.2" fill="#7c3aed" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z1_q12.csv | 2026-09-12 17:26:09 | LB 0.72926" cx="848.2" cy="90.0" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z1_q15.csv | 2026-09-12 17:26:12 | LB 0.73414" cx="852.5" cy="78.1" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z1_q18.csv | 2026-09-12 17:26:16 | LB 0.73658" cx="856.9" cy="72.2" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z1_q20.csv | 2026-09-12 17:26:20 | LB 0.73712" cx="861.2" cy="70.9" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k1_b10.csv | 2026-09-12 17:26:24 | LB 0.73741" cx="865.6" cy="70.2" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k1_b5.csv | 2026-09-12 17:26:27 | LB 0.73741" cx="869.9" cy="70.2" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k2_b10.csv | 2026-09-12 17:26:30 | LB 0.73741" cx="874.2" cy="70.2" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k2_b5.csv | 2026-09-12 17:26:34 | LB 0.73741" cx="878.6" cy="70.2" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k3_b10.csv | 2026-09-12 17:26:38 | LB 0.73741" cx="882.9" cy="70.2" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k3_b5.csv | 2026-09-12 17:26:41 | LB 0.73741" cx="887.3" cy="70.2" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k5_b10.csv | 2026-09-12 17:26:44 | LB 0.73740" cx="891.6" cy="70.2" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k5_b5.csv | 2026-09-12 17:26:48 | LB 0.73740" cx="895.9" cy="70.2" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k10_e3.csv | 2026-09-12 17:26:51 | LB 0.68188" cx="900.3" cy="205.4" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k10_e6.csv | 2026-09-12 17:26:55 | LB 0.63903" cx="904.6" cy="309.8" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k3_e3.csv | 2026-09-12 17:26:58 | LB 0.70667" cx="909.0" cy="145.1" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k3_e6.csv | 2026-09-12 17:27:01 | LB 0.70660" cx="913.3" cy="145.2" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k5_e3.csv | 2026-09-12 17:27:05 | LB 0.70149" cx="917.7" cy="157.7" r="3.2" fill="#d97706" opacity=".8"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k5_e6.csv | 2026-09-12 17:27:08 | LB 0.69697" cx="922.0" cy="168.7" r="3.2" fill="#d97706" opacity=".8"/><text x="490.0" y="368" text-anchor="middle" class="ax">submission # (chronological, 2026-09-07 -> 2026-09-12)</text><text x="16" y="190.0" transform="rotate(-90 16 190.0)" text-anchor="middle" class="ax">public LB</text></svg><div style="margin-top:10px"><span class="lg on" data-g="Fusion probe (frozen+ft concat)"><i style="background:#2563eb"></i>Fusion probe (frozen+ft concat)</span><span class="lg on" data-g="Multi-model weighted ensemble"><i style="background:#dc2626"></i>Multi-model weighted ensemble</span><span class="lg on" data-g="Other"><i style="background:#059669"></i>Other</span><span class="lg on" data-g="Rank-region blending / q-extension"><i style="background:#d97706"></i>Rank-region blending / q-extension</span><span class="lg on" data-g="Selective pooling (Min-K% tokens)"><i style="background:#7c3aed"></i>Selective pooling (Min-K% tokens)</span><span class="lg on" data-g="ft3 backbone (retrained 15b)"><i style="background:#0891b2"></i>ft3 backbone (retrained 15b)</span><span class="lg on" data-g="ft4 / tuned-probe swap"><i style="background:#be185d"></i>ft4 / tuned-probe swap</span></div>
 <div class="note">Black line is the running best. Progress is a staircase: long flat stretches of weight tuning punctuated by step changes, and <b>every step change came from a new component</b>, never from re-tuning existing ones.</div></div>
 
 <h2>2. Where each decision landed</h2>
-<div class="card"><svg viewBox="0 0 980 330" class="chart"><rect x="0" y="0" width="980" height="330" fill="var(--card)"/><line x1="58" y1="272.0" x2="922" y2="272.0" stroke="var(--grid)"/><text x="50" y="276.0" text-anchor="end" class="ax">0.635</text><line x1="58" y1="229.2" x2="922" y2="229.2" stroke="var(--grid)"/><text x="50" y="233.2" text-anchor="end" class="ax">0.656</text><line x1="58" y1="186.4" x2="922" y2="186.4" stroke="var(--grid)"/><text x="50" y="190.4" text-anchor="end" class="ax">0.678</text><line x1="58" y1="143.6" x2="922" y2="143.6" stroke="var(--grid)"/><text x="50" y="147.6" text-anchor="end" class="ax">0.699</text><line x1="58" y1="100.8" x2="922" y2="100.8" stroke="var(--grid)"/><text x="50" y="104.8" text-anchor="end" class="ax">0.720</text><line x1="58" y1="58.0" x2="922" y2="58.0" stroke="var(--grid)"/><text x="50" y="62.0" text-anchor="end" class="ax">0.741</text><circle cx="143.1" cy="82.4" r="3" fill="#d97706" opacity=".65"><title>sub_z1_q12.csv
-0.72926</title></circle><circle cx="137.2" cy="72.6" r="3" fill="#d97706" opacity=".65"><title>sub_z1_q15.csv
-0.73414</title></circle><circle cx="114.3" cy="67.7" r="3" fill="#d97706" opacity=".65"><title>sub_z1_q18.csv
-0.73658</title></circle><circle cx="103.3" cy="66.6" r="3" fill="#d97706" opacity=".65"><title>sub_z1_q20.csv
-0.73712</title></circle><circle cx="120.5" cy="66.0" r="3" fill="#d97706" opacity=".65"><title>sub_z2_k1_b10.csv
-0.73741</title></circle><circle cx="113.3" cy="66.0" r="3" fill="#d97706" opacity=".65"><title>sub_z2_k1_b5.csv
-0.73741</title></circle><circle cx="139.0" cy="66.0" r="3" fill="#d97706" opacity=".65"><title>sub_z2_k2_b10.csv
-0.73741</title></circle><circle cx="106.4" cy="66.0" r="3" fill="#d97706" opacity=".65"><title>sub_z2_k2_b5.csv
-0.73741</title></circle><circle cx="118.1" cy="66.0" r="3" fill="#d97706" opacity=".65"><title>sub_z2_k3_b10.csv
-0.73741</title></circle><circle cx="125.4" cy="66.0" r="3" fill="#d97706" opacity=".65"><title>sub_z2_k3_b5.csv
-0.73741</title></circle><circle cx="147.4" cy="66.1" r="3" fill="#d97706" opacity=".65"><title>sub_z2_k5_b10.csv
-0.73740</title></circle><circle cx="120.0" cy="66.1" r="3" fill="#d97706" opacity=".65"><title>sub_z2_k5_b5.csv
-0.73740</title></circle><circle cx="104.9" cy="177.8" r="3" fill="#d97706" opacity=".65"><title>sub_z3_k10_e3.csv
-0.68188</title></circle><circle cx="137.1" cy="264.0" r="3" fill="#d97706" opacity=".65"><title>sub_z3_k10_e6.csv
-0.63903</title></circle><circle cx="127.7" cy="127.9" r="3" fill="#d97706" opacity=".65"><title>sub_z3_k3_e3.csv
-0.70667</title></circle><circle cx="102.8" cy="128.0" r="3" fill="#d97706" opacity=".65"><title>sub_z3_k3_e6.csv
-0.70660</title></circle><circle cx="147.5" cy="138.3" r="3" fill="#d97706" opacity=".65"><title>sub_z3_k5_e3.csv
-0.70149</title></circle><circle cx="152.5" cy="147.4" r="3" fill="#d97706" opacity=".65"><title>sub_z3_k5_e6.csv
-0.69697</title></circle><line x1="80.2" y1="66.0" x2="159.2" y2="66.0" stroke="#d97706" stroke-width="3"/><text x="119.7" y="288" text-anchor="middle" class="lbl">Rank-region blending</text><text x="119.7" y="300" text-anchor="middle" class="lbl">/ q-extension</text><text x="119.7" y="58.0" text-anchor="middle" class="lbl b">0.7374</text><circle cx="264.2" cy="87.9" r="3" fill="#7c3aed" opacity=".65"><title>sub_x1_s120_q25.csv
-0.72656</title></circle><circle cx="270.4" cy="88.3" r="3" fill="#7c3aed" opacity=".65"><title>sub_x1_s120_q30.csv
-0.72633</title></circle><circle cx="230.3" cy="69.1" r="3" fill="#7c3aed" opacity=".65"><title>sub_x1_s30_q25.csv
-0.73589</title></circle><circle cx="258.7" cy="72.8" r="3" fill="#7c3aed" opacity=".65"><title>sub_x1_s30_q30.csv
-0.73405</title></circle><circle cx="270.2" cy="77.8" r="3" fill="#7c3aed" opacity=".65"><title>sub_x1_s50_q25.csv
-0.73159</title></circle><circle cx="255.6" cy="75.5" r="3" fill="#7c3aed" opacity=".65"><title>sub_x1_s50_q30.csv
-0.73270</title></circle><circle cx="241.3" cy="94.3" r="3" fill="#7c3aed" opacity=".65"><title>sub_x1_s80_q25.csv
-0.72338</title></circle><circle cx="216.0" cy="81.7" r="3" fill="#7c3aed" opacity=".65"><title>sub_x1_s80_q30.csv
-0.72963</title></circle><circle cx="238.7" cy="119.8" r="3" fill="#7c3aed" opacity=".65"><title>sub_x2_q25_b64.csv
-0.71067</title></circle><circle cx="250.7" cy="106.0" r="3" fill="#7c3aed" opacity=".65"><title>sub_x2_q25_b66.csv
-0.71753</title></circle><circle cx="271.2" cy="113.3" r="3" fill="#7c3aed" opacity=".65"><title>sub_x2_q25_b68.csv
-0.71392</title></circle><circle cx="274.8" cy="110.5" r="3" fill="#7c3aed" opacity=".65"><title>sub_x2_q30_b64.csv
-0.71532</title></circle><circle cx="241.6" cy="104.8" r="3" fill="#7c3aed" opacity=".65"><title>sub_x2_q30_b66.csv
-0.71814</title></circle><circle cx="267.9" cy="109.6" r="3" fill="#7c3aed" opacity=".65"><title>sub_x2_q30_b68.csv
-0.71575</title></circle><circle cx="226.9" cy="91.2" r="3" fill="#7c3aed" opacity=".65"><title>sub_x3_s50.csv
-0.72493</title></circle><circle cx="263.8" cy="91.0" r="3" fill="#7c3aed" opacity=".65"><title>sub_x3_s80.csv
-0.72503</title></circle><circle cx="246.4" cy="69.5" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s10_q22.csv
-0.73571</title></circle><circle cx="210.2" cy="69.7" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s10_q25.csv
-0.73561</title></circle><circle cx="258.1" cy="71.7" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s10_q28.csv
-0.73462</title></circle><circle cx="236.3" cy="68.4" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s15_q22.csv
-0.73625</title></circle><circle cx="265.2" cy="69.9" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s15_q25.csv
-0.73550</title></circle><circle cx="254.6" cy="72.6" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s15_q28.csv
-0.73417</title></circle><circle cx="209.3" cy="67.7" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s20_q22.csv
-0.73658</title></circle><circle cx="242.7" cy="70.8" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s20_q25.csv
-0.73504</title></circle><circle cx="268.1" cy="73.7" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s20_q28.csv
-0.73361</title></circle><circle cx="225.8" cy="67.3" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s25_q22.csv
-0.73679</title></circle><circle cx="231.3" cy="70.6" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s25_q25.csv
-0.73514</title></circle><circle cx="268.3" cy="72.6" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s25_q28.csv
-0.73414</title></circle><circle cx="222.2" cy="66.0" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s35_q22.csv
-0.73741</title></circle><circle cx="247.7" cy="68.5" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s35_q25.csv
-0.73620</title></circle><circle cx="225.4" cy="72.1" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s35_q28.csv
-0.73442</title></circle><circle cx="274.9" cy="71.0" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s40_q22.csv
-0.73497</title></circle><circle cx="263.7" cy="70.3" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s40_q25.csv
-0.73529</title></circle><circle cx="239.6" cy="72.3" r="3" fill="#7c3aed" opacity=".65"><title>sub_y1_s40_q28.csv
-0.73428</title></circle><circle cx="214.7" cy="83.1" r="3" fill="#7c3aed" opacity=".65"><title>sub_y2_s25_b64.csv
-0.72894</title></circle><circle cx="230.9" cy="82.7" r="3" fill="#7c3aed" opacity=".65"><title>sub_y2_s25_b68.csv
-0.72911</title></circle><circle cx="243.7" cy="82.5" r="3" fill="#7c3aed" opacity=".65"><title>sub_y2_s30_b64.csv
-0.72924</title></circle><circle cx="272.5" cy="81.7" r="3" fill="#7c3aed" opacity=".65"><title>sub_y2_s30_b68.csv
-0.72964</title></circle><circle cx="216.6" cy="81.9" r="3" fill="#7c3aed" opacity=".65"><title>sub_y2_s35_b64.csv
-0.72954</title></circle><circle cx="246.6" cy="79.3" r="3" fill="#7c3aed" opacity=".65"><title>sub_y2_s35_b68.csv
-0.73082</title></circle><line x1="203.6" y1="66.0" x2="282.6" y2="66.0" stroke="#7c3aed" stroke-width="3"/><text x="243.1" y="288" text-anchor="middle" class="lbl">Selective pooling</text><text x="243.1" y="300" text-anchor="middle" class="lbl">(Min-K% tokens)</text><text x="243.1" y="58.0" text-anchor="middle" class="lbl b">0.7374</text><circle cx="380.6" cy="99.7" r="3" fill="#0891b2" opacity=".65"><title>sub_f3sw_q30_b62.csv
-0.72068</title></circle><circle cx="369.8" cy="87.4" r="3" fill="#0891b2" opacity=".65"><title>sub_f3sw_q30_b64.csv
-0.72682</title></circle><circle cx="387.9" cy="76.0" r="3" fill="#0891b2" opacity=".65"><title>sub_f3sw_q30_b66.csv
-0.73248</title></circle><circle cx="369.3" cy="102.2" r="3" fill="#0891b2" opacity=".65"><title>sub_f3sw_q35_b62.csv
-0.71946</title></circle><circle cx="398.1" cy="88.6" r="3" fill="#0891b2" opacity=".65"><title>sub_f3sw_q35_b64.csv
-0.72619</title></circle><circle cx="373.6" cy="80.5" r="3" fill="#0891b2" opacity=".65"><title>sub_f3sw_q35_b66.csv
-0.73021</title></circle><circle cx="372.5" cy="101.1" r="3" fill="#0891b2" opacity=".65"><title>sub_f3sw_q40_b62.csv
-0.71997</title></circle><circle cx="362.8" cy="85.8" r="3" fill="#0891b2" opacity=".65"><title>sub_f3sw_q40_b64.csv
-0.72758</title></circle><circle cx="373.1" cy="76.6" r="3" fill="#0891b2" opacity=".65"><title>sub_f3sw_q40_b66.csv
-0.73216</title></circle><circle cx="358.8" cy="93.6" r="3" fill="#0891b2" opacity=".65"><title>sub_f3bo_q30_b62.csv
-0.72373</title></circle><circle cx="371.7" cy="83.2" r="3" fill="#0891b2" opacity=".65"><title>sub_f3bo_q30_b64.csv
-0.72886</title></circle><circle cx="352.3" cy="87.4" r="3" fill="#0891b2" opacity=".65"><title>sub_f3bo_q30_b66.csv
-0.72681</title></circle><circle cx="345.5" cy="99.3" r="3" fill="#0891b2" opacity=".65"><title>sub_f3bo_q35_b62.csv
-0.72087</title></circle><circle cx="345.3" cy="85.9" r="3" fill="#0891b2" opacity=".65"><title>sub_f3bo_q35_b64.csv
-0.72756</title></circle><circle cx="374.2" cy="91.7" r="3" fill="#0891b2" opacity=".65"><title>sub_f3bo_q35_b66.csv
-0.72464</title></circle><circle cx="377.2" cy="109.1" r="3" fill="#0891b2" opacity=".65"><title>sub_f3bo_q40_b62.csv
-0.71600</title></circle><circle cx="365.0" cy="91.7" r="3" fill="#0891b2" opacity=".65"><title>sub_f3bo_q40_b64.csv
-0.72467</title></circle><circle cx="338.7" cy="92.4" r="3" fill="#0891b2" opacity=".65"><title>sub_f3bo_q40_b66.csv
-0.72430</title></circle><circle cx="384.1" cy="72.1" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q25_b66.csv
-0.73440</title></circle><circle cx="392.1" cy="98.2" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q25_b68.csv
-0.72142</title></circle><circle cx="395.3" cy="100.3" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q25_b70.csv
-0.72036</title></circle><circle cx="389.8" cy="108.1" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q25_b72.csv
-0.71652</title></circle><circle cx="393.6" cy="76.0" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q30_b66.csv
-0.73248</title></circle><circle cx="395.3" cy="88.5" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q30_b68.csv
-0.72625</title></circle><circle cx="369.3" cy="107.1" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q30_b70.csv
-0.71698</title></circle><circle cx="359.2" cy="102.7" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q30_b72.csv
-0.71919</title></circle><circle cx="380.5" cy="80.5" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q35_b66.csv
-0.73021</title></circle><circle cx="351.3" cy="78.5" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q35_b68.csv
-0.73124</title></circle><circle cx="387.7" cy="75.9" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q35_b70.csv
-0.73252</title></circle><circle cx="390.3" cy="101.6" r="3" fill="#0891b2" opacity=".65"><title>sub_g3_q35_b72.csv
-0.71972</title></circle><circle cx="393.4" cy="93.8" r="3" fill="#0891b2" opacity=".65"><title>sub_g3ds_q30_b66.csv
-0.72360</title></circle><circle cx="372.7" cy="98.4" r="3" fill="#0891b2" opacity=".65"><title>sub_g3ds_q30_b68.csv
-0.72133</title></circle><line x1="327.1" y1="72.1" x2="406.1" y2="72.1" stroke="#0891b2" stroke-width="3"/><text x="366.6" y="288" text-anchor="middle" class="lbl">ft3 backbone</text><text x="366.6" y="300" text-anchor="middle" class="lbl">(retrained 15b)</text><text x="366.6" y="64.1" text-anchor="middle" class="lbl b">0.7344</text><circle cx="520.5" cy="73.0" r="3" fill="#be185d" opacity=".65"><title>sub_n_both30.csv
-0.73394</title></circle><circle cx="495.4" cy="74.6" r="3" fill="#be185d" opacity=".65"><title>sub_n_both50.csv
-0.73318</title></circle><circle cx="486.6" cy="98.2" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft3tuned_q20_b64.csv
-0.72145</title></circle><circle cx="500.9" cy="99.0" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft3tuned_q20_b66.csv
-0.72103</title></circle><circle cx="523.7" cy="102.0" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft3tuned_q20_b68.csv
-0.71956</title></circle><circle cx="518.3" cy="82.1" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft3tuned_q25_b64.csv
-0.72942</title></circle><circle cx="509.9" cy="80.5" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft3tuned_q25_b66.csv
-0.73025</title></circle><circle cx="461.6" cy="102.1" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft3tuned_q25_b68.csv
-0.71949</title></circle><circle cx="497.7" cy="84.0" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft3tuned_q30_b64.csv
-0.72849</title></circle><circle cx="489.1" cy="74.8" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft3tuned_q30_b66.csv
-0.73306</title></circle><circle cx="498.8" cy="96.0" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft3tuned_q30_b68.csv
-0.72254</title></circle><circle cx="513.4" cy="86.3" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft4_q20_b64.csv
-0.72735</title></circle><circle cx="472.6" cy="75.8" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft4_q20_b66.csv
-0.73255</title></circle><circle cx="505.7" cy="84.0" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft4_q20_b68.csv
-0.72848</title></circle><circle cx="464.0" cy="84.2" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft4_q25_b64.csv
-0.72840</title></circle><circle cx="471.0" cy="77.4" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft4_q25_b66.csv
-0.73177</title></circle><circle cx="510.0" cy="85.1" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft4_q25_b68.csv
-0.72794</title></circle><circle cx="478.6" cy="88.5" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft4_q30_b64.csv
-0.72623</title></circle><circle cx="511.4" cy="76.2" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft4_q30_b66.csv
-0.73235</title></circle><circle cx="462.9" cy="73.2" r="3" fill="#be185d" opacity=".65"><title>sub_n_ft4_q30_b68.csv
-0.73383</title></circle><circle cx="466.0" cy="110.9" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q0_b64.csv
-0.71512</title></circle><circle cx="503.4" cy="112.9" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q0_b66.csv
-0.71413</title></circle><circle cx="459.1" cy="115.8" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q0_b67.csv
-0.71268</title></circle><circle cx="495.0" cy="106.5" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q10_b64.csv
-0.71732</title></circle><circle cx="517.8" cy="104.6" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q10_b66.csv
-0.71826</title></circle><circle cx="492.3" cy="103.4" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q10_b67.csv
-0.71882</title></circle><circle cx="502.3" cy="88.2" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q15_b64.csv
-0.72640</title></circle><circle cx="457.9" cy="90.2" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q15_b66.csv
-0.72539</title></circle><circle cx="499.2" cy="92.1" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q15_b67.csv
-0.72444</title></circle><circle cx="497.2" cy="85.0" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q20_b64.csv
-0.72797</title></circle><circle cx="495.2" cy="81.0" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q20_b66.csv
-0.72997</title></circle><circle cx="482.6" cy="86.7" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q20_b67.csv
-0.72716</title></circle><circle cx="481.2" cy="83.7" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q25_b64.csv
-0.72864</title></circle><circle cx="522.6" cy="72.1" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q25_b66.csv
-0.73440</title></circle><circle cx="458.5" cy="87.5" r="3" fill="#be185d" opacity=".65"><title>sub_h3_q25_b67.csv
-0.72676</title></circle><circle cx="457.5" cy="81.1" r="3" fill="#be185d" opacity=".65"><title>sub_h3_w13.csv
-0.72995</title></circle><circle cx="521.3" cy="91.5" r="3" fill="#be185d" opacity=".65"><title>sub_h3_w16.csv
-0.72477</title></circle><line x1="450.5" y1="72.1" x2="529.5" y2="72.1" stroke="#be185d" stroke-width="3"/><text x="490.0" y="288" text-anchor="middle" class="lbl">ft4 /</text><text x="490.0" y="300" text-anchor="middle" class="lbl">tuned-probe swap</text><text x="490.0" y="64.1" text-anchor="middle" class="lbl b">0.7344</text><circle cx="592.0" cy="189.5" r="3" fill="#dc2626" opacity=".65"><title>sub_em_b60.csv
-0.67603</title></circle><circle cx="587.9" cy="191.6" r="3" fill="#dc2626" opacity=".65"><title>sub_em_b63.csv
-0.67498</title></circle><circle cx="593.8" cy="173.0" r="3" fill="#dc2626" opacity=".65"><title>sub_em_b65.csv
-0.68423</title></circle><circle cx="633.8" cy="159.1" r="3" fill="#dc2626" opacity=".65"><title>sub_em_b67.csv
-0.69113</title></circle><circle cx="643.1" cy="150.4" r="3" fill="#dc2626" opacity=".65"><title>sub_em_b70.csv
-0.69549</title></circle><circle cx="581.0" cy="151.3" r="3" fill="#dc2626" opacity=".65"><title>sub_em_mix30.csv
-0.69501</title></circle><circle cx="608.4" cy="154.3" r="3" fill="#dc2626" opacity=".65"><title>sub_em_mix50.csv
-0.69355</title></circle><circle cx="586.4" cy="157.9" r="3" fill="#dc2626" opacity=".65"><title>sub_em_v15_b65.csv
-0.69175</title></circle><circle cx="597.1" cy="146.9" r="3" fill="#dc2626" opacity=".65"><title>sub_em_v15_b67.csv
-0.69722</title></circle><circle cx="594.5" cy="131.5" r="3" fill="#dc2626" opacity=".65"><title>sub_em_v25_b65.csv
-0.70489</title></circle><circle cx="623.4" cy="139.1" r="3" fill="#dc2626" opacity=".65"><title>sub_em_v25_b67.csv
-0.70111</title></circle><circle cx="603.3" cy="147.9" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q20_b62.csv
-0.69671</title></circle><circle cx="591.7" cy="148.6" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q20_b64.csv
-0.69639</title></circle><circle cx="613.7" cy="138.7" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q20_b65.csv
-0.70130</title></circle><circle cx="582.2" cy="147.8" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q20_b66.csv
-0.69677</title></circle><circle cx="586.3" cy="148.5" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q25_b62.csv
-0.69641</title></circle><circle cx="646.6" cy="139.0" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q25_b64.csv
-0.70116</title></circle><circle cx="593.0" cy="131.5" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q25_b65.csv
-0.70489</title></circle><circle cx="603.8" cy="134.8" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q25_b66.csv
-0.70323</title></circle><circle cx="629.2" cy="136.6" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q30_b62.csv
-0.70233</title></circle><circle cx="636.4" cy="132.8" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q30_b64.csv
-0.70425</title></circle><circle cx="641.8" cy="128.3" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q30_b65.csv
-0.70647</title></circle><circle cx="591.0" cy="131.6" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q30_b66.csv
-0.70484</title></circle><circle cx="625.1" cy="133.6" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q35_b62.csv
-0.70382</title></circle><circle cx="645.1" cy="122.8" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q35_b64.csv
-0.70918</title></circle><circle cx="583.4" cy="130.1" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q35_b65.csv
-0.70559</title></circle><circle cx="625.4" cy="130.7" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q35_b66.csv
-0.70529</title></circle><circle cx="636.9" cy="135.5" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q40_b62.csv
-0.70290</title></circle><circle cx="602.7" cy="136.6" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q40_b64.csv
-0.70235</title></circle><circle cx="596.5" cy="129.9" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q40_b65.csv
-0.70567</title></circle><circle cx="620.0" cy="127.0" r="3" fill="#dc2626" opacity=".65"><title>sub_k_q40_b66.csv
-0.70713</title></circle><circle cx="609.5" cy="123.8" r="3" fill="#dc2626" opacity=".65"><title>sub_k_s_q25.csv
-0.70872</title></circle><circle cx="591.4" cy="130.0" r="3" fill="#dc2626" opacity=".65"><title>sub_k_s_q30.csv
-0.70562</title></circle><circle cx="611.5" cy="128.1" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q32_b63.csv
-0.70655</title></circle><circle cx="607.3" cy="126.7" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q32_b64.csv
-0.70724</title></circle><circle cx="618.1" cy="128.7" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q32_b65.csv
-0.70627</title></circle><circle cx="614.0" cy="127.8" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q33_b63.csv
-0.70672</title></circle><circle cx="600.6" cy="124.6" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q33_b64.csv
-0.70830</title></circle><circle cx="603.7" cy="129.0" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q33_b65.csv
-0.70612</title></circle><circle cx="636.4" cy="129.4" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q34_b63.csv
-0.70590</title></circle><circle cx="596.5" cy="123.2" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q34_b64.csv
-0.70901</title></circle><circle cx="617.5" cy="130.2" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q34_b65.csv
-0.70553</title></circle><circle cx="580.3" cy="131.1" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q35_b63.csv
-0.70508</title></circle><circle cx="629.8" cy="130.1" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q35_b65.csv
-0.70559</title></circle><circle cx="602.3" cy="131.4" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q36_b63.csv
-0.70493</title></circle><circle cx="582.6" cy="124.7" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q36_b64.csv
-0.70826</title></circle><circle cx="598.6" cy="130.8" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q36_b65.csv
-0.70521</title></circle><circle cx="595.8" cy="132.6" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q37_b63.csv
-0.70432</title></circle><circle cx="644.2" cy="128.3" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q37_b64.csv
-0.70646</title></circle><circle cx="603.4" cy="130.2" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q37_b65.csv
-0.70550</title></circle><circle cx="599.0" cy="134.5" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q38_b63.csv
-0.70339</title></circle><circle cx="603.9" cy="130.2" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q38_b64.csv
-0.70553</title></circle><circle cx="643.8" cy="130.1" r="3" fill="#dc2626" opacity=".65"><title>sub_p_q38_b65.csv
-0.70556</title></circle><line x1="573.9" y1="122.8" x2="652.9" y2="122.8" stroke="#dc2626" stroke-width="3"/><text x="613.4" y="288" text-anchor="middle" class="lbl">Multi-model</text><text x="613.4" y="300" text-anchor="middle" class="lbl">weighted ensemble</text><text x="613.4" y="114.8" text-anchor="middle" class="lbl b">0.7092</text><circle cx="745.9" cy="142.7" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q30_b62.csv
-0.69933</title></circle><circle cx="745.1" cy="131.7" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q30_b64.csv
-0.70475</title></circle><circle cx="751.5" cy="127.1" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q30_b66.csv
-0.70705</title></circle><circle cx="729.3" cy="144.9" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q33_b62.csv
-0.69821</title></circle><circle cx="731.0" cy="139.0" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q33_b64.csv
-0.70112</title></circle><circle cx="747.1" cy="129.4" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q33_b66.csv
-0.70594</title></circle><circle cx="703.0" cy="138.1" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q35_b62.csv
-0.70161</title></circle><circle cx="716.0" cy="129.1" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q35_b64.csv
-0.70608</title></circle><circle cx="725.6" cy="128.6" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q35_b66.csv
-0.70631</title></circle><circle cx="719.2" cy="140.0" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q37_b62.csv
-0.70063</title></circle><circle cx="746.2" cy="131.3" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q37_b64.csv
-0.70499</title></circle><circle cx="728.6" cy="134.9" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q37_b66.csv
-0.70316</title></circle><circle cx="762.3" cy="141.7" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q40_b62.csv
-0.69980</title></circle><circle cx="741.5" cy="135.5" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q40_b64.csv
-0.70287</title></circle><circle cx="731.0" cy="138.1" r="3" fill="#2563eb" opacity=".65"><title>sub_d_q40_b66.csv
-0.70161</title></circle><line x1="697.4" y1="127.1" x2="776.4" y2="127.1" stroke="#2563eb" stroke-width="3"/><text x="736.9" y="288" text-anchor="middle" class="lbl">Fusion probe</text><text x="736.9" y="300" text-anchor="middle" class="lbl">(frozen+ft concat)</text><text x="736.9" y="119.1" text-anchor="middle" class="lbl b">0.7070</text><circle cx="853.7" cy="138.1" r="3" fill="#059669" opacity=".65"><title>sub_j_b67_s25.csv
-0.70160</title></circle><circle cx="874.0" cy="133.4" r="3" fill="#059669" opacity=".65"><title>sub_j_b68_a18_12.csv
-0.70394</title></circle><circle cx="854.7" cy="133.4" r="3" fill="#059669" opacity=".65"><title>sub_j_b68_a20_10.csv
-0.70393</title></circle><circle cx="871.3" cy="133.6" r="3" fill="#059669" opacity=".65"><title>sub_j_b68_s20.csv
-0.70382</title></circle><circle cx="829.5" cy="132.6" r="3" fill="#059669" opacity=".65"><title>sub_j_b68_s25.csv
-0.70435</title></circle><line x1="820.8" y1="132.6" x2="899.8" y2="132.6" stroke="#059669" stroke-width="3"/><text x="860.3" y="288" text-anchor="middle" class="lbl">Other</text><text x="860.3" y="300" text-anchor="middle" class="lbl"></text><text x="860.3" y="124.6" text-anchor="middle" class="lbl b">0.7044</text></svg>
+<div class="card"><svg viewBox="0 0 980 330" class="chart"><rect x="0" y="0" width="980" height="330" fill="var(--card)"/><line x1="58" y1="272.0" x2="922" y2="272.0" stroke="var(--grid)"/><text x="50" y="276.0" text-anchor="end" class="ax">0.635</text><line x1="58" y1="229.2" x2="922" y2="229.2" stroke="var(--grid)"/><text x="50" y="233.2" text-anchor="end" class="ax">0.656</text><line x1="58" y1="186.4" x2="922" y2="186.4" stroke="var(--grid)"/><text x="50" y="190.4" text-anchor="end" class="ax">0.678</text><line x1="58" y1="143.6" x2="922" y2="143.6" stroke="var(--grid)"/><text x="50" y="147.6" text-anchor="end" class="ax">0.699</text><line x1="58" y1="100.8" x2="922" y2="100.8" stroke="var(--grid)"/><text x="50" y="104.8" text-anchor="end" class="ax">0.720</text><line x1="58" y1="58.0" x2="922" y2="58.0" stroke="var(--grid)"/><text x="50" y="62.0" text-anchor="end" class="ax">0.741</text><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s120_q25.csv | LB 0.72656" cx="143.1" cy="87.9" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s120_q30.csv | LB 0.72633" cx="137.2" cy="88.3" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s30_q25.csv | LB 0.73589" cx="114.3" cy="69.1" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s30_q30.csv | LB 0.73405" cx="103.3" cy="72.8" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s50_q25.csv | LB 0.73159" cx="120.5" cy="77.8" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s50_q30.csv | LB 0.73270" cx="113.3" cy="75.5" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s80_q25.csv | LB 0.72338" cx="139.0" cy="94.3" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x1_s80_q30.csv | LB 0.72963" cx="106.4" cy="81.7" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q25_b64.csv | LB 0.71067" cx="118.1" cy="119.8" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q25_b66.csv | LB 0.71753" cx="125.4" cy="106.0" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q25_b68.csv | LB 0.71392" cx="147.4" cy="113.3" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q30_b64.csv | LB 0.71532" cx="120.0" cy="110.5" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q30_b66.csv | LB 0.71814" cx="104.9" cy="104.8" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x2_q30_b68.csv | LB 0.71575" cx="137.1" cy="109.6" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x3_s50.csv | LB 0.72493" cx="127.7" cy="91.2" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_x3_s80.csv | LB 0.72503" cx="102.8" cy="91.0" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s10_q22.csv | LB 0.73571" cx="147.5" cy="69.5" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s10_q25.csv | LB 0.73561" cx="152.5" cy="69.7" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s10_q28.csv | LB 0.73462" cx="140.8" cy="71.7" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s15_q22.csv | LB 0.73625" cx="147.0" cy="68.4" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s15_q25.csv | LB 0.73550" cx="106.8" cy="69.9" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s15_q28.csv | LB 0.73417" cx="135.3" cy="72.6" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s20_q22.csv | LB 0.73658" cx="146.8" cy="67.7" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s20_q25.csv | LB 0.73504" cx="132.2" cy="70.8" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s20_q28.csv | LB 0.73361" cx="117.8" cy="73.7" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s25_q22.csv | LB 0.73679" cx="92.6" cy="67.3" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s25_q25.csv | LB 0.73514" cx="115.2" cy="70.6" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s25_q28.csv | LB 0.73414" cx="127.2" cy="72.6" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s35_q22.csv | LB 0.73741" cx="147.8" cy="66.0" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s35_q25.csv | LB 0.73620" cx="151.4" cy="68.5" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s35_q28.csv | LB 0.73442" cx="118.2" cy="72.1" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s40_q22.csv | LB 0.73497" cx="144.5" cy="71.0" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s40_q25.csv | LB 0.73529" cx="103.5" cy="70.3" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y1_s40_q28.csv | LB 0.73428" cx="140.4" cy="72.3" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s25_b64.csv | LB 0.72894" cx="123.0" cy="83.1" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s25_b68.csv | LB 0.72911" cx="86.7" cy="82.7" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s30_b64.csv | LB 0.72924" cx="134.6" cy="82.5" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s30_b68.csv | LB 0.72964" cx="112.8" cy="81.7" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s35_b64.csv | LB 0.72954" cx="141.8" cy="81.9" r="3.2" fill="#7c3aed" opacity=".65"/><circle class="pt" data-g="Selective pooling (Min-K% tokens)" data-t="sub_y2_s35_b68.csv | LB 0.73082" cx="131.1" cy="79.3" r="3.2" fill="#7c3aed" opacity=".65"/><line x1="80.2" y1="66.0" x2="159.2" y2="66.0" stroke="#7c3aed" stroke-width="3"/><text x="119.7" y="288" text-anchor="middle" class="lbl">Selective pooling</text><text x="119.7" y="300" text-anchor="middle" class="lbl">(Min-K% tokens)</text><text x="119.7" y="58.0" text-anchor="middle" class="lbl b">0.7374</text><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z1_q12.csv | LB 0.72926" cx="209.3" cy="82.4" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z1_q15.csv | LB 0.73414" cx="242.7" cy="72.6" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z1_q18.csv | LB 0.73658" cx="268.1" cy="67.7" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z1_q20.csv | LB 0.73712" cx="225.8" cy="66.6" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k1_b10.csv | LB 0.73741" cx="231.3" cy="66.0" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k1_b5.csv | LB 0.73741" cx="268.3" cy="66.0" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k2_b10.csv | LB 0.73741" cx="222.2" cy="66.0" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k2_b5.csv | LB 0.73741" cx="247.7" cy="66.0" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k3_b10.csv | LB 0.73741" cx="225.4" cy="66.0" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k3_b5.csv | LB 0.73741" cx="274.9" cy="66.0" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k5_b10.csv | LB 0.73740" cx="263.7" cy="66.1" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z2_k5_b5.csv | LB 0.73740" cx="239.6" cy="66.1" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k10_e3.csv | LB 0.68188" cx="214.7" cy="177.8" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k10_e6.csv | LB 0.63903" cx="230.9" cy="264.0" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k3_e3.csv | LB 0.70667" cx="243.7" cy="127.9" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k3_e6.csv | LB 0.70660" cx="272.5" cy="128.0" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k5_e3.csv | LB 0.70149" cx="216.6" cy="138.3" r="3.2" fill="#d97706" opacity=".65"/><circle class="pt" data-g="Rank-region blending / q-extension" data-t="sub_z3_k5_e6.csv | LB 0.69697" cx="246.6" cy="147.4" r="3.2" fill="#d97706" opacity=".65"/><line x1="203.6" y1="66.0" x2="282.6" y2="66.0" stroke="#d97706" stroke-width="3"/><text x="243.1" y="288" text-anchor="middle" class="lbl">Rank-region blending</text><text x="243.1" y="300" text-anchor="middle" class="lbl">/ q-extension</text><text x="243.1" y="58.0" text-anchor="middle" class="lbl b">0.7374</text><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q30_b62.csv | LB 0.72068" cx="380.6" cy="99.7" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q30_b64.csv | LB 0.72682" cx="369.8" cy="87.4" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q30_b66.csv | LB 0.73248" cx="387.9" cy="76.0" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q35_b62.csv | LB 0.71946" cx="369.3" cy="102.2" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q35_b64.csv | LB 0.72619" cx="398.1" cy="88.6" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q35_b66.csv | LB 0.73021" cx="373.6" cy="80.5" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q40_b62.csv | LB 0.71997" cx="372.5" cy="101.1" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q40_b64.csv | LB 0.72758" cx="362.8" cy="85.8" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3sw_q40_b66.csv | LB 0.73216" cx="373.1" cy="76.6" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q30_b62.csv | LB 0.72373" cx="358.8" cy="93.6" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q30_b64.csv | LB 0.72886" cx="371.7" cy="83.2" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q30_b66.csv | LB 0.72681" cx="352.3" cy="87.4" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q35_b62.csv | LB 0.72087" cx="345.5" cy="99.3" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q35_b64.csv | LB 0.72756" cx="345.3" cy="85.9" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q35_b66.csv | LB 0.72464" cx="374.2" cy="91.7" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q40_b62.csv | LB 0.71600" cx="377.2" cy="109.1" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q40_b64.csv | LB 0.72467" cx="365.0" cy="91.7" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_f3bo_q40_b66.csv | LB 0.72430" cx="338.7" cy="92.4" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q25_b66.csv | LB 0.73440" cx="384.1" cy="72.1" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q25_b68.csv | LB 0.72142" cx="392.1" cy="98.2" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q25_b70.csv | LB 0.72036" cx="395.3" cy="100.3" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q25_b72.csv | LB 0.71652" cx="389.8" cy="108.1" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q30_b66.csv | LB 0.73248" cx="393.6" cy="76.0" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q30_b68.csv | LB 0.72625" cx="395.3" cy="88.5" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q30_b70.csv | LB 0.71698" cx="369.3" cy="107.1" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q30_b72.csv | LB 0.71919" cx="359.2" cy="102.7" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q35_b66.csv | LB 0.73021" cx="380.5" cy="80.5" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q35_b68.csv | LB 0.73124" cx="351.3" cy="78.5" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q35_b70.csv | LB 0.73252" cx="387.7" cy="75.9" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3_q35_b72.csv | LB 0.71972" cx="390.3" cy="101.6" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3ds_q30_b66.csv | LB 0.72360" cx="393.4" cy="93.8" r="3.2" fill="#0891b2" opacity=".65"/><circle class="pt" data-g="ft3 backbone (retrained 15b)" data-t="sub_g3ds_q30_b68.csv | LB 0.72133" cx="372.7" cy="98.4" r="3.2" fill="#0891b2" opacity=".65"/><line x1="327.1" y1="72.1" x2="406.1" y2="72.1" stroke="#0891b2" stroke-width="3"/><text x="366.6" y="288" text-anchor="middle" class="lbl">ft3 backbone</text><text x="366.6" y="300" text-anchor="middle" class="lbl">(retrained 15b)</text><text x="366.6" y="64.1" text-anchor="middle" class="lbl b">0.7344</text><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_both30.csv | LB 0.73394" cx="520.5" cy="73.0" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_both50.csv | LB 0.73318" cx="495.4" cy="74.6" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q20_b64.csv | LB 0.72145" cx="486.6" cy="98.2" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q20_b66.csv | LB 0.72103" cx="500.9" cy="99.0" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q20_b68.csv | LB 0.71956" cx="523.7" cy="102.0" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q25_b64.csv | LB 0.72942" cx="518.3" cy="82.1" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q25_b66.csv | LB 0.73025" cx="509.9" cy="80.5" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q25_b68.csv | LB 0.71949" cx="461.6" cy="102.1" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q30_b64.csv | LB 0.72849" cx="497.7" cy="84.0" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q30_b66.csv | LB 0.73306" cx="489.1" cy="74.8" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft3tuned_q30_b68.csv | LB 0.72254" cx="498.8" cy="96.0" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q20_b64.csv | LB 0.72735" cx="513.4" cy="86.3" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q20_b66.csv | LB 0.73255" cx="472.6" cy="75.8" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q20_b68.csv | LB 0.72848" cx="505.7" cy="84.0" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q25_b64.csv | LB 0.72840" cx="464.0" cy="84.2" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q25_b66.csv | LB 0.73177" cx="471.0" cy="77.4" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q25_b68.csv | LB 0.72794" cx="510.0" cy="85.1" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q30_b64.csv | LB 0.72623" cx="478.6" cy="88.5" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q30_b66.csv | LB 0.73235" cx="511.4" cy="76.2" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_n_ft4_q30_b68.csv | LB 0.73383" cx="462.9" cy="73.2" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q0_b64.csv | LB 0.71512" cx="466.0" cy="110.9" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q0_b66.csv | LB 0.71413" cx="503.4" cy="112.9" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q0_b67.csv | LB 0.71268" cx="459.1" cy="115.8" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q10_b64.csv | LB 0.71732" cx="495.0" cy="106.5" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q10_b66.csv | LB 0.71826" cx="517.8" cy="104.6" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q10_b67.csv | LB 0.71882" cx="492.3" cy="103.4" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q15_b64.csv | LB 0.72640" cx="502.3" cy="88.2" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q15_b66.csv | LB 0.72539" cx="457.9" cy="90.2" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q15_b67.csv | LB 0.72444" cx="499.2" cy="92.1" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q20_b64.csv | LB 0.72797" cx="497.2" cy="85.0" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q20_b66.csv | LB 0.72997" cx="495.2" cy="81.0" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q20_b67.csv | LB 0.72716" cx="482.6" cy="86.7" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q25_b64.csv | LB 0.72864" cx="481.2" cy="83.7" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q25_b66.csv | LB 0.73440" cx="522.6" cy="72.1" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_q25_b67.csv | LB 0.72676" cx="458.5" cy="87.5" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_w13.csv | LB 0.72995" cx="457.5" cy="81.1" r="3.2" fill="#be185d" opacity=".65"/><circle class="pt" data-g="ft4 / tuned-probe swap" data-t="sub_h3_w16.csv | LB 0.72477" cx="521.3" cy="91.5" r="3.2" fill="#be185d" opacity=".65"/><line x1="450.5" y1="72.1" x2="529.5" y2="72.1" stroke="#be185d" stroke-width="3"/><text x="490.0" y="288" text-anchor="middle" class="lbl">ft4 /</text><text x="490.0" y="300" text-anchor="middle" class="lbl">tuned-probe swap</text><text x="490.0" y="64.1" text-anchor="middle" class="lbl b">0.7344</text><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_b60.csv | LB 0.67603" cx="592.0" cy="189.5" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_b63.csv | LB 0.67498" cx="587.9" cy="191.6" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_b65.csv | LB 0.68423" cx="593.8" cy="173.0" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_b67.csv | LB 0.69113" cx="633.8" cy="159.1" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_b70.csv | LB 0.69549" cx="643.1" cy="150.4" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_mix30.csv | LB 0.69501" cx="581.0" cy="151.3" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_mix50.csv | LB 0.69355" cx="608.4" cy="154.3" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_v15_b65.csv | LB 0.69175" cx="586.4" cy="157.9" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_v15_b67.csv | LB 0.69722" cx="597.1" cy="146.9" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_v25_b65.csv | LB 0.70489" cx="594.5" cy="131.5" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_em_v25_b67.csv | LB 0.70111" cx="623.4" cy="139.1" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q20_b62.csv | LB 0.69671" cx="603.3" cy="147.9" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q20_b64.csv | LB 0.69639" cx="591.7" cy="148.6" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q20_b65.csv | LB 0.70130" cx="613.7" cy="138.7" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q20_b66.csv | LB 0.69677" cx="582.2" cy="147.8" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q25_b62.csv | LB 0.69641" cx="586.3" cy="148.5" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q25_b64.csv | LB 0.70116" cx="646.6" cy="139.0" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q25_b65.csv | LB 0.70489" cx="593.0" cy="131.5" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q25_b66.csv | LB 0.70323" cx="603.8" cy="134.8" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q30_b62.csv | LB 0.70233" cx="629.2" cy="136.6" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q30_b64.csv | LB 0.70425" cx="636.4" cy="132.8" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q30_b65.csv | LB 0.70647" cx="641.8" cy="128.3" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q30_b66.csv | LB 0.70484" cx="591.0" cy="131.6" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q35_b62.csv | LB 0.70382" cx="625.1" cy="133.6" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q35_b64.csv | LB 0.70918" cx="645.1" cy="122.8" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q35_b65.csv | LB 0.70559" cx="583.4" cy="130.1" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q35_b66.csv | LB 0.70529" cx="625.4" cy="130.7" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q40_b62.csv | LB 0.70290" cx="636.9" cy="135.5" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q40_b64.csv | LB 0.70235" cx="602.7" cy="136.6" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q40_b65.csv | LB 0.70567" cx="596.5" cy="129.9" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_q40_b66.csv | LB 0.70713" cx="620.0" cy="127.0" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_s_q25.csv | LB 0.70872" cx="609.5" cy="123.8" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_k_s_q30.csv | LB 0.70562" cx="591.4" cy="130.0" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q32_b63.csv | LB 0.70655" cx="611.5" cy="128.1" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q32_b64.csv | LB 0.70724" cx="607.3" cy="126.7" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q32_b65.csv | LB 0.70627" cx="618.1" cy="128.7" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q33_b63.csv | LB 0.70672" cx="614.0" cy="127.8" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q33_b64.csv | LB 0.70830" cx="600.6" cy="124.6" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q33_b65.csv | LB 0.70612" cx="603.7" cy="129.0" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q34_b63.csv | LB 0.70590" cx="636.4" cy="129.4" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q34_b64.csv | LB 0.70901" cx="596.5" cy="123.2" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q34_b65.csv | LB 0.70553" cx="617.5" cy="130.2" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q35_b63.csv | LB 0.70508" cx="580.3" cy="131.1" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q35_b65.csv | LB 0.70559" cx="629.8" cy="130.1" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q36_b63.csv | LB 0.70493" cx="602.3" cy="131.4" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q36_b64.csv | LB 0.70826" cx="582.6" cy="124.7" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q36_b65.csv | LB 0.70521" cx="598.6" cy="130.8" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q37_b63.csv | LB 0.70432" cx="595.8" cy="132.6" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q37_b64.csv | LB 0.70646" cx="644.2" cy="128.3" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q37_b65.csv | LB 0.70550" cx="603.4" cy="130.2" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q38_b63.csv | LB 0.70339" cx="599.0" cy="134.5" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q38_b64.csv | LB 0.70553" cx="603.9" cy="130.2" r="3.2" fill="#dc2626" opacity=".65"/><circle class="pt" data-g="Multi-model weighted ensemble" data-t="sub_p_q38_b65.csv | LB 0.70556" cx="643.8" cy="130.1" r="3.2" fill="#dc2626" opacity=".65"/><line x1="573.9" y1="122.8" x2="652.9" y2="122.8" stroke="#dc2626" stroke-width="3"/><text x="613.4" y="288" text-anchor="middle" class="lbl">Multi-model</text><text x="613.4" y="300" text-anchor="middle" class="lbl">weighted ensemble</text><text x="613.4" y="114.8" text-anchor="middle" class="lbl b">0.7092</text><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q30_b62.csv | LB 0.69933" cx="745.9" cy="142.7" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q30_b64.csv | LB 0.70475" cx="745.1" cy="131.7" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q30_b66.csv | LB 0.70705" cx="751.5" cy="127.1" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q33_b62.csv | LB 0.69821" cx="729.3" cy="144.9" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q33_b64.csv | LB 0.70112" cx="731.0" cy="139.0" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q33_b66.csv | LB 0.70594" cx="747.1" cy="129.4" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q35_b62.csv | LB 0.70161" cx="703.0" cy="138.1" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q35_b64.csv | LB 0.70608" cx="716.0" cy="129.1" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q35_b66.csv | LB 0.70631" cx="725.6" cy="128.6" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q37_b62.csv | LB 0.70063" cx="719.2" cy="140.0" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q37_b64.csv | LB 0.70499" cx="746.2" cy="131.3" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q37_b66.csv | LB 0.70316" cx="728.6" cy="134.9" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q40_b62.csv | LB 0.69980" cx="762.3" cy="141.7" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q40_b64.csv | LB 0.70287" cx="741.5" cy="135.5" r="3.2" fill="#2563eb" opacity=".65"/><circle class="pt" data-g="Fusion probe (frozen+ft concat)" data-t="sub_d_q40_b66.csv | LB 0.70161" cx="731.0" cy="138.1" r="3.2" fill="#2563eb" opacity=".65"/><line x1="697.4" y1="127.1" x2="776.4" y2="127.1" stroke="#2563eb" stroke-width="3"/><text x="736.9" y="288" text-anchor="middle" class="lbl">Fusion probe</text><text x="736.9" y="300" text-anchor="middle" class="lbl">(frozen+ft concat)</text><text x="736.9" y="119.1" text-anchor="middle" class="lbl b">0.7070</text><circle class="pt" data-g="Other" data-t="sub_j_b67_s25.csv | LB 0.70160" cx="853.7" cy="138.1" r="3.2" fill="#059669" opacity=".65"/><circle class="pt" data-g="Other" data-t="sub_j_b68_a18_12.csv | LB 0.70394" cx="874.0" cy="133.4" r="3.2" fill="#059669" opacity=".65"/><circle class="pt" data-g="Other" data-t="sub_j_b68_a20_10.csv | LB 0.70393" cx="854.7" cy="133.4" r="3.2" fill="#059669" opacity=".65"/><circle class="pt" data-g="Other" data-t="sub_j_b68_s20.csv | LB 0.70382" cx="871.3" cy="133.6" r="3.2" fill="#059669" opacity=".65"/><circle class="pt" data-g="Other" data-t="sub_j_b68_s25.csv | LB 0.70435" cx="829.5" cy="132.6" r="3.2" fill="#059669" opacity=".65"/><line x1="820.8" y1="132.6" x2="899.8" y2="132.6" stroke="#059669" stroke-width="3"/><text x="860.3" y="288" text-anchor="middle" class="lbl">Other</text><text x="860.3" y="300" text-anchor="middle" class="lbl"></text><text x="860.3" y="124.6" text-anchor="middle" class="lbl b">0.7044</text></svg>
 <div class="note">Bars mark each group's best. Note the spread <i>within</i> groups (~0.01-0.03) is often larger than the gap <i>between</i> the top groups - which is why single submissions were never trusted as evidence.</div></div>
 <div class="card"><table><tr><th>Experiment group</th><th>n</th><th>best</th><th>median</th><th>worst</th></tr><tr><td>Rank-region blending / q-extension</td><td class=n>18</td><td class='n b'>0.73741</td><td class=n>0.73712</td><td class=n>0.63903</td></tr><tr><td>Selective pooling (Min-K% tokens)</td><td class=n>40</td><td class='n b'>0.73741</td><td class=n>0.73361</td><td class=n>0.71067</td></tr><tr><td>ft3 backbone (retrained 15b)</td><td class=n>32</td><td class='n b'>0.73440</td><td class=n>0.72467</td><td class=n>0.71600</td></tr><tr><td>ft4 / tuned-probe swap</td><td class=n>37</td><td class='n b'>0.73440</td><td class=n>0.72735</td><td class=n>0.71268</td></tr><tr><td>Multi-model weighted ensemble</td><td class=n>53</td><td class='n b'>0.70918</td><td class=n>0.70489</td><td class=n>0.67498</td></tr><tr><td>Fusion probe (frozen+ft concat)</td><td class=n>15</td><td class='n b'>0.70705</td><td class=n>0.70287</td><td class=n>0.69821</td></tr><tr><td>Other</td><td class=n>5</td><td class='n b'>0.70435</td><td class=n>0.70393</td><td class=n>0.70160</td></tr></table></div>
 
 <h2>3. Local CV vs leaderboard - the core problem</h2>
 <div class="grid2">
-  <div class="card"><svg viewBox="0 0 470 360" class="chart"><rect x="0" y="0" width="470" height="360" fill="var(--card)"/><line x1="62" y1="298.0" x2="408" y2="298.0" stroke="var(--grid)"/><text x="54" y="302.0" text-anchor="end" class="ax">0.623</text><text x="62.0" y="316" text-anchor="middle" class="ax">0.865</text><line x1="62" y1="239.0" x2="408" y2="239.0" stroke="var(--grid)"/><text x="54" y="243.0" text-anchor="end" class="ax">0.654</text><text x="148.5" y="316" text-anchor="middle" class="ax">0.878</text><line x1="62" y1="180.0" x2="408" y2="180.0" stroke="var(--grid)"/><text x="54" y="184.0" text-anchor="end" class="ax">0.686</text><text x="235.0" y="316" text-anchor="middle" class="ax">0.891</text><line x1="62" y1="121.0" x2="408" y2="121.0" stroke="var(--grid)"/><text x="54" y="125.0" text-anchor="end" class="ax">0.718</text><text x="321.5" y="316" text-anchor="middle" class="ax">0.904</text><line x1="62" y1="62.0" x2="408" y2="62.0" stroke="var(--grid)"/><text x="54" y="66.0" text-anchor="end" class="ax">0.750</text><text x="408.0" y="316" text-anchor="middle" class="ax">0.917</text><circle cx="95.5" cy="275.2" r="5.5" fill="#2563eb" opacity=".8"><title>p49k frozen 15b
-component val AUC (CV)=0.8698
-best LB with it as driver=0.6350</title></circle><text x="103.5" y="268.2" class="lbl">p49k frozen 15b</text><circle cx="257.5" cy="137.3" r="5.5" fill="#2563eb" opacity=".8"><title>ft2 (QLoRA r16)
-component val AUC (CV)=0.8943
-best LB with it as driver=0.7092</title></circle><text x="265.5" y="130.3" class="lbl">ft2 (QLoRA r16)</text><circle cx="357.3" cy="90.4" r="5.5" fill="#2563eb" opacity=".8"><title>ft3 (QLoRA r64+MLP)
-component val AUC (CV)=0.9094
-best LB with it as driver=0.7344</title></circle><text x="365.3" y="83.4" class="lbl">ft3 (QLoRA r64+MLP)</text><circle cx="369.9" cy="91.5" r="5.5" fill="#2563eb" opacity=".8"><title>ft4 (ckpt-4000)
-component val AUC (CV)=0.9113
-best LB with it as driver=0.7338</title></circle><text x="377.9" y="84.5" class="lbl">ft4 (ckpt-4000)</text><circle cx="367.9" cy="92.9" r="5.5" fill="#2563eb" opacity=".8"><title>ft3tuned (hp-swept)
-component val AUC (CV)=0.9110
-best LB with it as driver=0.7331</title></circle><text x="375.9" y="85.9" class="lbl">ft3tuned (hp-swept)</text><circle cx="292.5" cy="152.3" r="5.5" fill="#2563eb" opacity=".8"><title>seeds5 (5-seed ens)
-component val AUC (CV)=0.8996
-best LB with it as driver=0.7011</title></circle><text x="300.5" y="145.3" class="lbl">seeds5 (5-seed ens)</text><circle cx="244.9" cy="141.2" r="5.5" fill="#2563eb" opacity=".8"><title>fusion (frozen(+)ft)
-component val AUC (CV)=0.8924
-best LB with it as driver=0.7070</title></circle><text x="252.9" y="134.2" class="lbl">fusion (frozen(+)ft)</text><circle cx="374.5" cy="84.8" r="5.5" fill="#2563eb" opacity=".8"><title>sel mean+mink20
-component val AUC (CV)=0.9120
-best LB with it as driver=0.7374</title></circle><text x="382.5" y="77.8" class="lbl">sel mean+mink20</text><text x="235.0" y="350" text-anchor="middle" class="ax">component val AUC (CV)</text><text x="14" y="180.0" transform="rotate(-90 14 180.0)" text-anchor="middle" class="ax">best LB with it as driver</text></svg>
+  <div class="card"><svg viewBox="0 0 470 360" class="chart"><rect x="0" y="0" width="470" height="360" fill="var(--card)"/><line x1="62" y1="298.0" x2="408" y2="298.0" stroke="var(--grid)"/><text x="54" y="302.0" text-anchor="end" class="ax">0.623</text><text x="62.0" y="316" text-anchor="middle" class="ax">0.865</text><line x1="62" y1="239.0" x2="408" y2="239.0" stroke="var(--grid)"/><text x="54" y="243.0" text-anchor="end" class="ax">0.654</text><text x="148.5" y="316" text-anchor="middle" class="ax">0.878</text><line x1="62" y1="180.0" x2="408" y2="180.0" stroke="var(--grid)"/><text x="54" y="184.0" text-anchor="end" class="ax">0.686</text><text x="235.0" y="316" text-anchor="middle" class="ax">0.891</text><line x1="62" y1="121.0" x2="408" y2="121.0" stroke="var(--grid)"/><text x="54" y="125.0" text-anchor="end" class="ax">0.718</text><text x="321.5" y="316" text-anchor="middle" class="ax">0.904</text><line x1="62" y1="62.0" x2="408" y2="62.0" stroke="var(--grid)"/><text x="54" y="66.0" text-anchor="end" class="ax">0.750</text><text x="408.0" y="316" text-anchor="middle" class="ax">0.917</text><circle class="pt" data-t="p49k frozen 15b | component val AUC (CV)=0.8698 | best LB with it as driver=0.6350" cx="95.5" cy="275.2" r="5.5" fill="#2563eb" opacity=".8"/><text x="103.5" y="268.2" class="lbl">p49k frozen 15b</text><circle class="pt" data-t="ft2 (QLoRA r16) | component val AUC (CV)=0.8943 | best LB with it as driver=0.7092" cx="257.5" cy="137.3" r="5.5" fill="#2563eb" opacity=".8"/><text x="265.5" y="130.3" class="lbl">ft2 (QLoRA r16)</text><circle class="pt" data-t="ft3 (QLoRA r64+MLP) | component val AUC (CV)=0.9094 | best LB with it as driver=0.7344" cx="357.3" cy="90.4" r="5.5" fill="#2563eb" opacity=".8"/><text x="365.3" y="83.4" class="lbl">ft3 (QLoRA r64+MLP)</text><circle class="pt" data-t="ft4 (ckpt-4000) | component val AUC (CV)=0.9113 | best LB with it as driver=0.7338" cx="369.9" cy="91.5" r="5.5" fill="#2563eb" opacity=".8"/><text x="377.9" y="84.5" class="lbl">ft4 (ckpt-4000)</text><circle class="pt" data-t="ft3tuned (hp-swept) | component val AUC (CV)=0.9110 | best LB with it as driver=0.7331" cx="367.9" cy="92.9" r="5.5" fill="#2563eb" opacity=".8"/><text x="375.9" y="85.9" class="lbl">ft3tuned (hp-swept)</text><circle class="pt" data-t="seeds5 (5-seed ens) | component val AUC (CV)=0.8996 | best LB with it as driver=0.7011" cx="292.5" cy="152.3" r="5.5" fill="#2563eb" opacity=".8"/><text x="300.5" y="145.3" class="lbl">seeds5 (5-seed ens)</text><circle class="pt" data-t="fusion (frozen(+)ft) | component val AUC (CV)=0.8924 | best LB with it as driver=0.7070" cx="244.9" cy="141.2" r="5.5" fill="#2563eb" opacity=".8"/><text x="252.9" y="134.2" class="lbl">fusion (frozen(+)ft)</text><circle class="pt" data-t="sel mean+mink20 | component val AUC (CV)=0.9120 | best LB with it as driver=0.7374" cx="374.5" cy="84.8" r="5.5" fill="#2563eb" opacity=".8"/><text x="382.5" y="77.8" class="lbl">sel mean+mink20</text><text x="235.0" y="350" text-anchor="middle" class="ax">component val AUC (CV)</text><text x="14" y="180.0" transform="rotate(-90 14 180.0)" text-anchor="middle" class="ax">best LB with it as driver</text></svg>
   <div class="note">Weak relationship. <b>ft3 had the <i>lowest</i> local proxy of the fine-tuned probes yet produced our biggest LB jump</b> (+0.023).</div></div>
-  <div class="card"><svg viewBox="0 0 470 360" class="chart"><rect x="0" y="0" width="470" height="360" fill="var(--card)"/><line x1="62" y1="298.0" x2="408" y2="298.0" stroke="var(--grid)"/><text x="54" y="302.0" text-anchor="end" class="ax">0.205</text><text x="62.0" y="316" text-anchor="middle" class="ax">0.795</text><line x1="62" y1="239.0" x2="408" y2="239.0" stroke="var(--grid)"/><text x="54" y="243.0" text-anchor="end" class="ax">0.241</text><text x="148.5" y="316" text-anchor="middle" class="ax">0.827</text><line x1="62" y1="180.0" x2="408" y2="180.0" stroke="var(--grid)"/><text x="54" y="184.0" text-anchor="end" class="ax">0.276</text><text x="235.0" y="316" text-anchor="middle" class="ax">0.860</text><line x1="62" y1="121.0" x2="408" y2="121.0" stroke="var(--grid)"/><text x="54" y="125.0" text-anchor="end" class="ax">0.312</text><text x="321.5" y="316" text-anchor="middle" class="ax">0.892</text><line x1="62" y1="62.0" x2="408" y2="62.0" stroke="var(--grid)"/><text x="54" y="66.0" text-anchor="end" class="ax">0.348</text><text x="408.0" y="316" text-anchor="middle" class="ax">0.925</text><circle cx="261.8" cy="136.1" r="5.5" fill="#2563eb" opacity=".8"><title>p49k frozen 15b
-val AUC=0.8698
-TPR@1%FPR=0.3029</title></circle><text x="269.8" y="129.1" class="lbl">p49k frozen 15b</text><circle cx="327.3" cy="84.8" r="5.5" fill="#2563eb" opacity=".8"><title>ft2 (QLoRA r16)
-val AUC=0.8943
-TPR@1%FPR=0.3339</title></circle><text x="335.3" y="77.8" class="lbl">ft2 (QLoRA r16)</text><circle cx="367.6" cy="202.2" r="5.5" fill="#2563eb" opacity=".8"><title>ft3 (QLoRA r64+MLP)
-val AUC=0.9094
-TPR@1%FPR=0.2629</title></circle><text x="375.6" y="195.2" class="lbl">ft3 (QLoRA r64+MLP)</text><circle cx="372.6" cy="142.9" r="5.5" fill="#2563eb" opacity=".8"><title>ft4 (ckpt-4000)
-val AUC=0.9113
-TPR@1%FPR=0.2988</title></circle><text x="380.6" y="135.9" class="lbl">ft4 (ckpt-4000)</text><circle cx="371.8" cy="157.8" r="5.5" fill="#2563eb" opacity=".8"><title>ft3tuned (hp-swept)
-val AUC=0.9110
-TPR@1%FPR=0.2898</title></circle><text x="379.8" y="150.8" class="lbl">ft3tuned (hp-swept)</text><circle cx="341.4" cy="103.9" r="5.5" fill="#2563eb" opacity=".8"><title>seeds5 (5-seed ens)
-val AUC=0.8996
-TPR@1%FPR=0.3224</title></circle><text x="349.4" y="96.9" class="lbl">seeds5 (5-seed ens)</text><circle cx="322.2" cy="149.7" r="5.5" fill="#2563eb" opacity=".8"><title>fusion (frozen(+)ft)
-val AUC=0.8924
-TPR@1%FPR=0.2947</title></circle><text x="330.2" y="142.7" class="lbl">fusion (frozen(+)ft)</text><circle cx="325.1" cy="248.2" r="5.5" fill="#2563eb" opacity=".8"><title>qwen-32B frozen
-val AUC=0.8935
-TPR@1%FPR=0.2351</title></circle><text x="333.1" y="241.2" class="lbl">qwen-32B frozen</text><circle cx="311.2" cy="175.3" r="5.5" fill="#2563eb" opacity=".8"><title>deepseek-33B frozen
-val AUC=0.8883
-TPR@1%FPR=0.2792</title></circle><text x="319.2" y="168.3" class="lbl">deepseek-33B frozen</text><circle cx="209.2" cy="250.9" r="5.5" fill="#2563eb" opacity=".8"><title>mellum-4B frozen
-val AUC=0.8501
-TPR@1%FPR=0.2335</title></circle><text x="217.2" y="243.9" class="lbl">mellum-4B frozen</text><circle cx="368.1" cy="129.5" r="5.5" fill="#2563eb" opacity=".8"><title>sel mink20 (2048tok)
-val AUC=0.9096
-TPR@1%FPR=0.3069</title></circle><text x="376.1" y="122.5" class="lbl">sel mink20 (2048tok)</text><circle cx="374.5" cy="84.8" r="5.5" fill="#2563eb" opacity=".8"><title>sel mean+mink20
-val AUC=0.9120
-TPR@1%FPR=0.3339</title></circle><text x="382.5" y="77.8" class="lbl">sel mean+mink20</text><circle cx="95.5" cy="275.2" r="5.5" fill="#2563eb" opacity=".8"><title>combined 349k (FSE)
-val AUC=0.8075
-TPR@1%FPR=0.2188</title></circle><text x="103.5" y="268.2" class="lbl">combined 349k (FSE)</text><circle cx="296.0" cy="237.5" r="5.5" fill="#2563eb" opacity=".8"><title>sel maxk20 (converse)
-val AUC=0.8826
-TPR@1%FPR=0.2416</title></circle><text x="304.0" y="230.5" class="lbl">sel maxk20 (converse)</text><circle cx="363.6" cy="186.0" r="5.5" fill="#2563eb" opacity=".8"><title>sel mean (2048 tok)
-val AUC=0.9079
-TPR@1%FPR=0.2727</title></circle><text x="371.6" y="179.0" class="lbl">sel mean (2048 tok)</text><circle cx="360.6" cy="121.4" r="5.5" fill="#2563eb" opacity=".8"><title>ours-49k control
-val AUC=0.9068
-TPR@1%FPR=0.3118</title></circle><text x="368.6" y="114.4" class="lbl">ours-49k control</text><text x="235.0" y="350" text-anchor="middle" class="ax">val AUC</text><text x="14" y="180.0" transform="rotate(-90 14 180.0)" text-anchor="middle" class="ax">TPR@1%FPR</text></svg>
+  <div class="card"><svg viewBox="0 0 470 360" class="chart"><rect x="0" y="0" width="470" height="360" fill="var(--card)"/><line x1="62" y1="298.0" x2="408" y2="298.0" stroke="var(--grid)"/><text x="54" y="302.0" text-anchor="end" class="ax">0.205</text><text x="62.0" y="316" text-anchor="middle" class="ax">0.795</text><line x1="62" y1="239.0" x2="408" y2="239.0" stroke="var(--grid)"/><text x="54" y="243.0" text-anchor="end" class="ax">0.241</text><text x="148.5" y="316" text-anchor="middle" class="ax">0.827</text><line x1="62" y1="180.0" x2="408" y2="180.0" stroke="var(--grid)"/><text x="54" y="184.0" text-anchor="end" class="ax">0.276</text><text x="235.0" y="316" text-anchor="middle" class="ax">0.860</text><line x1="62" y1="121.0" x2="408" y2="121.0" stroke="var(--grid)"/><text x="54" y="125.0" text-anchor="end" class="ax">0.312</text><text x="321.5" y="316" text-anchor="middle" class="ax">0.892</text><line x1="62" y1="62.0" x2="408" y2="62.0" stroke="var(--grid)"/><text x="54" y="66.0" text-anchor="end" class="ax">0.348</text><text x="408.0" y="316" text-anchor="middle" class="ax">0.925</text><circle class="pt" data-t="p49k frozen 15b | val AUC=0.8698 | TPR@1%FPR=0.3029" cx="261.8" cy="136.1" r="5.5" fill="#2563eb" opacity=".8"/><text x="269.8" y="129.1" class="lbl">p49k frozen 15b</text><circle class="pt" data-t="ft2 (QLoRA r16) | val AUC=0.8943 | TPR@1%FPR=0.3339" cx="327.3" cy="84.8" r="5.5" fill="#2563eb" opacity=".8"/><text x="335.3" y="77.8" class="lbl">ft2 (QLoRA r16)</text><circle class="pt" data-t="ft3 (QLoRA r64+MLP) | val AUC=0.9094 | TPR@1%FPR=0.2629" cx="367.6" cy="202.2" r="5.5" fill="#2563eb" opacity=".8"/><text x="375.6" y="195.2" class="lbl">ft3 (QLoRA r64+MLP)</text><circle class="pt" data-t="ft4 (ckpt-4000) | val AUC=0.9113 | TPR@1%FPR=0.2988" cx="372.6" cy="142.9" r="5.5" fill="#2563eb" opacity=".8"/><text x="380.6" y="135.9" class="lbl">ft4 (ckpt-4000)</text><circle class="pt" data-t="ft3tuned (hp-swept) | val AUC=0.9110 | TPR@1%FPR=0.2898" cx="371.8" cy="157.8" r="5.5" fill="#2563eb" opacity=".8"/><text x="379.8" y="150.8" class="lbl">ft3tuned (hp-swept)</text><circle class="pt" data-t="seeds5 (5-seed ens) | val AUC=0.8996 | TPR@1%FPR=0.3224" cx="341.4" cy="103.9" r="5.5" fill="#2563eb" opacity=".8"/><text x="349.4" y="96.9" class="lbl">seeds5 (5-seed ens)</text><circle class="pt" data-t="fusion (frozen(+)ft) | val AUC=0.8924 | TPR@1%FPR=0.2947" cx="322.2" cy="149.7" r="5.5" fill="#2563eb" opacity=".8"/><text x="330.2" y="142.7" class="lbl">fusion (frozen(+)ft)</text><circle class="pt" data-t="qwen-32B frozen | val AUC=0.8935 | TPR@1%FPR=0.2351" cx="325.1" cy="248.2" r="5.5" fill="#2563eb" opacity=".8"/><text x="333.1" y="241.2" class="lbl">qwen-32B frozen</text><circle class="pt" data-t="deepseek-33B frozen | val AUC=0.8883 | TPR@1%FPR=0.2792" cx="311.2" cy="175.3" r="5.5" fill="#2563eb" opacity=".8"/><text x="319.2" y="168.3" class="lbl">deepseek-33B frozen</text><circle class="pt" data-t="mellum-4B frozen | val AUC=0.8501 | TPR@1%FPR=0.2335" cx="209.2" cy="250.9" r="5.5" fill="#2563eb" opacity=".8"/><text x="217.2" y="243.9" class="lbl">mellum-4B frozen</text><circle class="pt" data-t="sel mink20 (2048tok) | val AUC=0.9096 | TPR@1%FPR=0.3069" cx="368.1" cy="129.5" r="5.5" fill="#2563eb" opacity=".8"/><text x="376.1" y="122.5" class="lbl">sel mink20 (2048tok)</text><circle class="pt" data-t="sel mean+mink20 | val AUC=0.9120 | TPR@1%FPR=0.3339" cx="374.5" cy="84.8" r="5.5" fill="#2563eb" opacity=".8"/><text x="382.5" y="77.8" class="lbl">sel mean+mink20</text><circle class="pt" data-t="combined 349k (FSE) | val AUC=0.8075 | TPR@1%FPR=0.2188" cx="95.5" cy="275.2" r="5.5" fill="#2563eb" opacity=".8"/><text x="103.5" y="268.2" class="lbl">combined 349k (FSE)</text><circle class="pt" data-t="sel maxk20 (converse) | val AUC=0.8826 | TPR@1%FPR=0.2416" cx="296.0" cy="237.5" r="5.5" fill="#2563eb" opacity=".8"/><text x="304.0" y="230.5" class="lbl">sel maxk20 (converse)</text><circle class="pt" data-t="sel mean (2048 tok) | val AUC=0.9079 | TPR@1%FPR=0.2727" cx="363.6" cy="186.0" r="5.5" fill="#2563eb" opacity=".8"/><text x="371.6" y="179.0" class="lbl">sel mean (2048 tok)</text><circle class="pt" data-t="ours-49k control | val AUC=0.9068 | TPR@1%FPR=0.3118" cx="360.6" cy="121.4" r="5.5" fill="#2563eb" opacity=".8"/><text x="368.6" y="114.4" class="lbl">ours-49k control</text><text x="235.0" y="350" text-anchor="middle" class="ax">val AUC</text><text x="14" y="180.0" transform="rotate(-90 14 180.0)" text-anchor="middle" class="ax">TPR@1%FPR</text></svg>
   <div class="note">The metric is 1/2(AUC + S<sub>novelty</sub>), and S<sub>novelty</sub> ~ TPR@1%FPR here. These two move <b>independently</b> - chasing AUC alone repeatedly bought nothing.</div></div>
 </div>
 <div class="card"><table><tr><th>Component</th><th>val AUC</th><th>TPR@1%FPR</th><th>best LB as driver</th></tr><tr><td>p49k frozen 15b</td><td class=n>0.8698</td><td class=n>0.3029</td><td class=n>0.63496</td></tr><tr><td>ft2 (QLoRA r16)</td><td class=n>0.8943</td><td class=n>0.3339</td><td class=n>0.70918</td></tr><tr><td>ft3 (QLoRA r64+MLP)</td><td class=n>0.9094</td><td class=n>0.2629</td><td class=n>0.73440</td></tr><tr><td>ft4 (ckpt-4000)</td><td class=n>0.9113</td><td class=n>0.2988</td><td class=n>0.73383</td></tr><tr><td>ft6 (final ckpt)</td><td class=n>0.9090</td><td class=n>-</td><td class=n>-</td></tr><tr><td>ft3tuned (hp-swept)</td><td class=n>0.9110</td><td class=n>0.2898</td><td class=n>0.73306</td></tr><tr><td>seeds5 (5-seed ens)</td><td class=n>0.8996</td><td class=n>0.3224</td><td class=n>0.70111</td></tr><tr><td>fusion (frozen(+)ft)</td><td class=n>0.8924</td><td class=n>0.2947</td><td class=n>0.70705</td></tr><tr><td>qwen-32B frozen</td><td class=n>0.8935</td><td class=n>0.2351</td><td class=n>-</td></tr><tr><td>deepseek-33B frozen</td><td class=n>0.8883</td><td class=n>0.2792</td><td class=n>-</td></tr><tr><td>mellum-4B frozen</td><td class=n>0.8501</td><td class=n>0.2335</td><td class=n>-</td></tr><tr><td>sel mink20 (2048tok)</td><td class=n>0.9096</td><td class=n>0.3069</td><td class=n>-</td></tr><tr><td>sel mean+mink20</td><td class=n>0.9120</td><td class=n>0.3339</td><td class=n>0.73741</td></tr><tr><td>rich mean+max (2048)</td><td class=n>0.8711</td><td class=n>-</td><td class=n>-</td></tr><tr><td>combined 349k (FSE)</td><td class=n>0.8075</td><td class=n>0.2188</td><td class=n>-</td></tr><tr><td>sel maxk20 (converse)</td><td class=n>0.8826</td><td class=n>0.2416</td><td class=n>-</td></tr><tr><td>sel mean (2048 tok)</td><td class=n>0.9079</td><td class=n>0.2727</td><td class=n>-</td></tr><tr><td>ours-49k control</td><td class=n>0.9068</td><td class=n>0.3118</td><td class=n>-</td></tr></table></div>
@@ -940,4 +96,69 @@ TPR@1%FPR=0.3118</title></circle><text x="368.6" y="114.4" class="lbl">ours-49k 
 <p><b>Only fine-tuning ever produced step changes.</b> Frozen-model swaps, extra context, extra components, extra data and probe-architecture tuning all failed or washed out. LoRA capacity (rank 16->64 + MLP targets) moved the backbone 0.8410 -> 0.9133 and the LB +0.023; everything else was <=0.004.</p>
 </div>
 <p class="sub" style="margin-top:26px">Generated from the Kaggle submissions API. Charts are inline SVG - hover any point for its filename, date and score.</p>
+
+<h2>7. Models trained, and which are in the final ensemble</h2>
+<div class="card">
+<p class="sub" style="margin:0 0 10px">Every fine-tune run and every probe. "In ensemble" marks the components of the current best submission (LB 0.73741).</p>
+<table>
+<tr><th>Run</th><th>What it is</th><th>Result</th><th>In ensemble</th></tr>
+<tr><td colspan=4 class="sec">BACKBONE FINE-TUNES (QLoRA, StarCoder2-15b unless stated)</td></tr>
+<tr><td>ftlora</td><td>rank 16, attention only, 1 epoch</td><td>eval AUC 0.8410</td><td>superseded</td></tr>
+<tr><td><b>ftlora2</b></td><td><b>rank 64, attention + MLP, 2 epochs</b></td><td><b>eval AUC 0.9133</b></td><td><b>yes, via ft3</b></td></tr>
+<tr><td>ftlora3</td><td>rank 128 + rsLoRA, 1 epoch</td><td>0.58 - INVALID (alpha misconfigured)</td><td>no</td></tr>
+<tr><td>qwft</td><td>Qwen2.5-Coder-32B, rank 64 + MLP</td><td>queued</td><td>pending</td></tr>
+<tr><td colspan=4 class="sec">PROBES (MLP on pooled activations, 49k labelled rows)</td></tr>
+<tr><td>p49k</td><td>frozen StarCoder2-15b</td><td>AUC 0.8698</td><td>superseded</td></tr>
+<tr><td>ft2</td><td>on ftlora backbone (ckpt-2500)</td><td>AUC 0.8943</td><td>superseded by ft3</td></tr>
+<tr><td><b>ft3</b></td><td><b>on ftlora2 backbone (ckpt-3000)</b></td><td><b>AUC 0.9094</b></td><td><b>yes, weight 1.0</b></td></tr>
+<tr><td>ft4 / ft6</td><td>on ftlora2 ckpt-4000 / final</td><td>AUC 0.9113 / 0.9090</td><td>no, lost to ft3 on LB</td></tr>
+<tr><td>ft3tuned</td><td>ft3 features, 24-config sweep + 5 seeds</td><td>AUC 0.9110</td><td>no</td></tr>
+<tr><td><b>sel</b></td><td><b>selective pooling: mean + lowest-confidence 20% of 2048 tokens</b></td><td><b>AUC 0.9120, TPR 0.3339</b></td><td><b>yes, weight 0.35</b></td></tr>
+<tr><td><b>fusion</b></td><td><b>frozen (+) fine-tuned features concatenated, 49,152 dims</b></td><td><b>AUC 0.8924</b></td><td><b>yes, weight 0.1</b></td></tr>
+<tr><td><b>seeds5</b></td><td><b>5-seed ensemble of the ft2 recipe</b></td><td><b>AUC 0.8996</b></td><td><b>yes, weight 0.3</b></td></tr>
+<tr><td><b>qwen</b></td><td><b>frozen Qwen2.5-Coder-32B, 4-bit</b></td><td><b>AUC 0.8935</b></td><td><b>yes, weight 1.0</b></td></tr>
+<tr><td><b>mellum</b></td><td><b>frozen Mellum-4b-base (llama arch)</b></td><td><b>AUC 0.8501</b></td><td><b>yes, weight 0.5</b></td></tr>
+<tr><td>deepseek</td><td>frozen DeepSeek-Coder-33B, 4-bit</td><td>AUC 0.8883</td><td>no, lost twice</td></tr>
+<tr><td><b>valtrain</b></td><td><b>49k + the 2,500 labelled validation rows</b></td><td>leaks locally</td><td><b>yes, share 0.22</b></td></tr>
+<tr><td><b>novelty probe</b></td><td><b>2,500 validation rows only (high TPR, low AUC)</b></td><td>AUC 0.738</td><td><b>yes, share 0.34</b></td></tr>
+<tr><td>bigdata</td><td>49k + 300k FSE-2026 rows</td><td>AUC 0.8075 (-0.099)</td><td>no</td></tr>
+<tr><td>rich / tpr / novelty-weighted</td><td>2048-tok mean+max; TPR-optimised; w_i-weighted</td><td>all null</td><td>no</td></tr>
+</table>
+<div class="note">Eight components are in the final blend. Three of them (<b>qwen</b>, <b>mellum</b>, <b>seeds5</b>) <i>lost on their own</i> and only contribute inside a re-fitted ensemble, which is why no component was ever judged in isolation.</div>
 </div>
+<p class="sub" style="margin-top:26px">Hover any point for details; click a legend entry to show or hide that group.</p>
+</div>
+<div id="tip"></div>
+
+<script>
+(function(){
+  var tip=document.getElementById('tip'), shown=false;
+  document.addEventListener('mouseover',function(e){
+    var t=e.target;
+    if(t.classList && t.classList.contains('pt') && t.getAttribute('data-t')){
+      tip.textContent=t.getAttribute('data-t'); tip.style.opacity=1; shown=true;
+    }
+  });
+  document.addEventListener('mousemove',function(e){
+    if(!shown) return;
+    var x=e.clientX+14, y=e.clientY+14;
+    if(x+tip.offsetWidth>window.innerWidth) x=e.clientX-tip.offsetWidth-14;
+    if(y+tip.offsetHeight>window.innerHeight) y=e.clientY-tip.offsetHeight-14;
+    tip.style.left=x+'px'; tip.style.top=y+'px';
+  });
+  document.addEventListener('mouseout',function(e){
+    if(e.target.classList && e.target.classList.contains('pt')){ tip.style.opacity=0; shown=false; }
+  });
+  var lg=document.querySelectorAll('.lg[data-g]');
+  for(var i=0;i<lg.length;i++){
+    lg[i].addEventListener('click',function(){
+      this.classList.toggle('on');
+      var on=this.classList.contains('on'), g=this.getAttribute('data-g');
+      var pts=document.querySelectorAll('.pt[data-g]');
+      for(var j=0;j<pts.length;j++){
+        if(pts[j].getAttribute('data-g')===g) pts[j].style.display = on ? '' : 'none';
+      }
+    });
+  }
+})();
+</script>

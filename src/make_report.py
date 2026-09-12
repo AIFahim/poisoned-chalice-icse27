@@ -50,7 +50,7 @@ def scatter_time(recs,w=980,h=380,pad=58):
         run=max(run,r['s']); pts.append((X(i),Y(run)))
     p.append('<polyline points="'+" ".join(f"{a:.1f},{b:.1f}" for a,b in pts)+'" fill="none" stroke="#111827" stroke-width="2.5" opacity=".85"/>')
     for i,r in enumerate(recs):
-        p.append(f'<circle cx="{X(i):.1f}" cy="{Y(r["s"]):.1f}" r="3" fill="{gcol[r["g"]]}" opacity=".8"><title>{esc(r["f"])}\n{esc(r["d"])}\n{r["s"]:.5f}\n{esc(r["g"])}</title></circle>')
+        p.append(f'<circle class="pt" data-g="{esc(r["g"])}" data-t="{esc(r["f"])} | {esc(r["d"])} | LB {r["s"]:.5f}" cx="{X(i):.1f}" cy="{Y(r["s"]):.1f}" r="3.2" fill="{gcol[r["g"]]}" opacity=".8"/>')
     p.append(f'<text x="{w/2}" y="{h-12}" text-anchor="middle" class="ax">submission # (chronological, {recs[0]["d"][:10]} -> {recs[-1]["d"][:10]})</text>')
     p.append(f'<text x="16" y="{h/2}" transform="rotate(-90 16 {h/2})" text-anchor="middle" class="ax">public LB</text>')
     return f'<svg viewBox="0 0 {w} {h}" class="chart">'+"".join(p)+'</svg>'
@@ -69,7 +69,7 @@ def scatter_xy(points,xlab,ylab,w=470,h=360,pad=62,annot=True):
         p.append(f'<text x="{pad-8}" y="{Y(yv)+4:.1f}" text-anchor="end" class="ax">{yv:.3f}</text>')
         p.append(f'<text x="{X(xv):.1f}" y="{h-pad+18}" text-anchor="middle" class="ax">{xv:.3f}</text>')
     for (xv,yv,lab) in points:
-        p.append(f'<circle cx="{X(xv):.1f}" cy="{Y(yv):.1f}" r="5.5" fill="#2563eb" opacity=".8"><title>{esc(lab)}\n{xlab}={xv:.4f}\n{ylab}={yv:.4f}</title></circle>')
+        p.append(f'<circle class="pt" data-t="{esc(lab)} | {esc(xlab)}={xv:.4f} | {esc(ylab)}={yv:.4f}" cx="{X(xv):.1f}" cy="{Y(yv):.1f}" r="5.5" fill="#2563eb" opacity=".8"/>')
         if annot:
             p.append(f'<text x="{X(xv)+8:.1f}" y="{Y(yv)-7:.1f}" class="lbl">{esc(lab)}</text>')
     p.append(f'<text x="{w/2}" y="{h-10}" text-anchor="middle" class="ax">{esc(xlab)}</text>')
@@ -94,7 +94,7 @@ def strip_groups(recs,w=980,h=330,pad=58):
         best=max(r['s'] for r in sub)
         for r in sub:
             jx=cx+(rnd.random()-.5)*colw*.55
-            p.append(f'<circle cx="{jx:.1f}" cy="{Y(r["s"]):.1f}" r="3" fill="{gcol[g]}" opacity=".65"><title>{esc(r["f"])}\n{r["s"]:.5f}</title></circle>')
+            p.append(f'<circle class="pt" data-g="{esc(g)}" data-t="{esc(r["f"])} | LB {r["s"]:.5f}" cx="{jx:.1f}" cy="{Y(r["s"]):.1f}" r="3.2" fill="{gcol[g]}" opacity=".65"/>')
         p.append(f'<line x1="{cx-colw*.32:.1f}" y1="{Y(best):.1f}" x2="{cx+colw*.32:.1f}" y2="{Y(best):.1f}" stroke="{gcol[g]}" stroke-width="3"/>')
         words=g.split(); mid=len(words)//2 or 1
         p.append(f'<text x="{cx:.1f}" y="{h-pad+16}" text-anchor="middle" class="lbl">{esc(" ".join(words[:mid]))}</text>')
@@ -104,7 +104,7 @@ def strip_groups(recs,w=980,h=330,pad=58):
 
 cv_lb=[(a,lb,n) for n,a,t,lb in COMP if lb]
 auc_tpr=[(a,t,n) for n,a,t,lb in COMP if t]
-legend="".join(f'<span class="lg"><i style="background:{gcol[g]}"></i>{esc(g)}</span>' for g in groups)
+legend="".join(f'<span class="lg on" data-g="{esc(g)}"><i style="background:{gcol[g]}"></i>{esc(g)}</span>' for g in groups)
 gstats=[]
 for g in sorted(groups, key=lambda g:-max(r['s'] for r in recs if r['g']==g)):
     sub=[r['s'] for r in recs if r['g']==g]
@@ -134,6 +134,10 @@ td.n{{text-align:right;font-variant-numeric:tabular-nums}} .b{{font-weight:700}}
 .kpi b{{display:block;font-size:22px}} .kpi span{{color:var(--mut);font-size:12px}}
 .lg{{display:inline-flex;align-items:center;gap:6px;margin:0 12px 6px 0;font-size:12px;color:var(--mut)}}
 .lg i{{width:10px;height:10px;border-radius:50%;display:inline-block}}
+td.sec{{background:var(--bg);font-weight:700;font-size:12px;letter-spacing:.04em}}
+.pt{{cursor:crosshair}} .pt:hover{{opacity:1}}
+.lg{{cursor:pointer;user-select:none;opacity:.34;transition:opacity .12s}} .lg.on{{opacity:1}}
+#tip{{position:fixed;pointer-events:none;background:#111827;color:#f9fafb;font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:99;max-width:340px}}
 .note{{border-left:3px solid var(--accent);padding-left:12px;color:var(--mut);font-size:14px;margin:10px 0}}
 .grid2{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 @media(max-width:760px){{.grid2{{grid-template-columns:1fr}}}}
@@ -206,9 +210,79 @@ td.n{{text-align:right;font-variant-numeric:tabular-nums}} .b{{font-weight:700}}
 <p><b>Only fine-tuning ever produced step changes.</b> Frozen-model swaps, extra context, extra components, extra data and probe-architecture tuning all failed or washed out. LoRA capacity (rank 16->64 + MLP targets) moved the backbone 0.8410 -> 0.9133 and the LB +0.023; everything else was <=0.004.</p>
 </div>
 <p class="sub" style="margin-top:26px">Generated from the Kaggle submissions API. Charts are inline SVG - hover any point for its filename, date and score.</p>
-</div>
 """
+
+MODELS = """
+<h2>7. Models trained, and which are in the final ensemble</h2>
+<div class="card">
+<p class="sub" style="margin:0 0 10px">Every fine-tune run and every probe. "In ensemble" marks the components of the current best submission (LB 0.73741).</p>
+<table>
+<tr><th>Run</th><th>What it is</th><th>Result</th><th>In ensemble</th></tr>
+<tr><td colspan=4 class="sec">BACKBONE FINE-TUNES (QLoRA, StarCoder2-15b unless stated)</td></tr>
+<tr><td>ftlora</td><td>rank 16, attention only, 1 epoch</td><td>eval AUC 0.8410</td><td>superseded</td></tr>
+<tr><td><b>ftlora2</b></td><td><b>rank 64, attention + MLP, 2 epochs</b></td><td><b>eval AUC 0.9133</b></td><td><b>yes, via ft3</b></td></tr>
+<tr><td>ftlora3</td><td>rank 128 + rsLoRA, 1 epoch</td><td>0.58 - INVALID (alpha misconfigured)</td><td>no</td></tr>
+<tr><td>qwft</td><td>Qwen2.5-Coder-32B, rank 64 + MLP</td><td>queued</td><td>pending</td></tr>
+<tr><td colspan=4 class="sec">PROBES (MLP on pooled activations, 49k labelled rows)</td></tr>
+<tr><td>p49k</td><td>frozen StarCoder2-15b</td><td>AUC 0.8698</td><td>superseded</td></tr>
+<tr><td>ft2</td><td>on ftlora backbone (ckpt-2500)</td><td>AUC 0.8943</td><td>superseded by ft3</td></tr>
+<tr><td><b>ft3</b></td><td><b>on ftlora2 backbone (ckpt-3000)</b></td><td><b>AUC 0.9094</b></td><td><b>yes, weight 1.0</b></td></tr>
+<tr><td>ft4 / ft6</td><td>on ftlora2 ckpt-4000 / final</td><td>AUC 0.9113 / 0.9090</td><td>no, lost to ft3 on LB</td></tr>
+<tr><td>ft3tuned</td><td>ft3 features, 24-config sweep + 5 seeds</td><td>AUC 0.9110</td><td>no</td></tr>
+<tr><td><b>sel</b></td><td><b>selective pooling: mean + lowest-confidence 20% of 2048 tokens</b></td><td><b>AUC 0.9120, TPR 0.3339</b></td><td><b>yes, weight 0.35</b></td></tr>
+<tr><td><b>fusion</b></td><td><b>frozen (+) fine-tuned features concatenated, 49,152 dims</b></td><td><b>AUC 0.8924</b></td><td><b>yes, weight 0.1</b></td></tr>
+<tr><td><b>seeds5</b></td><td><b>5-seed ensemble of the ft2 recipe</b></td><td><b>AUC 0.8996</b></td><td><b>yes, weight 0.3</b></td></tr>
+<tr><td><b>qwen</b></td><td><b>frozen Qwen2.5-Coder-32B, 4-bit</b></td><td><b>AUC 0.8935</b></td><td><b>yes, weight 1.0</b></td></tr>
+<tr><td><b>mellum</b></td><td><b>frozen Mellum-4b-base (llama arch)</b></td><td><b>AUC 0.8501</b></td><td><b>yes, weight 0.5</b></td></tr>
+<tr><td>deepseek</td><td>frozen DeepSeek-Coder-33B, 4-bit</td><td>AUC 0.8883</td><td>no, lost twice</td></tr>
+<tr><td><b>valtrain</b></td><td><b>49k + the 2,500 labelled validation rows</b></td><td>leaks locally</td><td><b>yes, share 0.22</b></td></tr>
+<tr><td><b>novelty probe</b></td><td><b>2,500 validation rows only (high TPR, low AUC)</b></td><td>AUC 0.738</td><td><b>yes, share 0.34</b></td></tr>
+<tr><td>bigdata</td><td>49k + 300k FSE-2026 rows</td><td>AUC 0.8075 (-0.099)</td><td>no</td></tr>
+<tr><td>rich / tpr / novelty-weighted</td><td>2048-tok mean+max; TPR-optimised; w_i-weighted</td><td>all null</td><td>no</td></tr>
+</table>
+<div class="note">Eight components are in the final blend. Three of them (<b>qwen</b>, <b>mellum</b>, <b>seeds5</b>) <i>lost on their own</i> and only contribute inside a re-fitted ensemble, which is why no component was ever judged in isolation.</div>
+</div>
+<p class="sub" style="margin-top:26px">Hover any point for details; click a legend entry to show or hide that group.</p>
+</div>
+<div id="tip"></div>
+"""
+
+TAIL = """
+<script>
+(function(){
+  var tip=document.getElementById('tip'), shown=false;
+  document.addEventListener('mouseover',function(e){
+    var t=e.target;
+    if(t.classList && t.classList.contains('pt') && t.getAttribute('data-t')){
+      tip.textContent=t.getAttribute('data-t'); tip.style.opacity=1; shown=true;
+    }
+  });
+  document.addEventListener('mousemove',function(e){
+    if(!shown) return;
+    var x=e.clientX+14, y=e.clientY+14;
+    if(x+tip.offsetWidth>window.innerWidth) x=e.clientX-tip.offsetWidth-14;
+    if(y+tip.offsetHeight>window.innerHeight) y=e.clientY-tip.offsetHeight-14;
+    tip.style.left=x+'px'; tip.style.top=y+'px';
+  });
+  document.addEventListener('mouseout',function(e){
+    if(e.target.classList && e.target.classList.contains('pt')){ tip.style.opacity=0; shown=false; }
+  });
+  var lg=document.querySelectorAll('.lg[data-g]');
+  for(var i=0;i<lg.length;i++){
+    lg[i].addEventListener('click',function(){
+      this.classList.toggle('on');
+      var on=this.classList.contains('on'), g=this.getAttribute('data-g');
+      var pts=document.querySelectorAll('.pt[data-g]');
+      for(var j=0;j<pts.length;j++){
+        if(pts[j].getAttribute('data-g')===g) pts[j].style.display = on ? '' : 'none';
+      }
+    });
+  }
+})();
+</script>
+"""
+
 import os
 os.makedirs("docs",exist_ok=True)
-open(OUT,"w").write(HTML)
+open(OUT,"w").write(HTML+MODELS+TAIL)
 print("wrote",OUT,len(HTML),"bytes")
