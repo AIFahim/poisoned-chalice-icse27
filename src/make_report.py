@@ -51,7 +51,7 @@ def scatter_time(recs,w=980,h=380,pad=58):
     p.append('<polyline points="'+" ".join(f"{a:.1f},{b:.1f}" for a,b in pts)+'" fill="none" stroke="#111827" stroke-width="2.5" opacity=".85"/>')
     for i,r in enumerate(recs):
         p.append(f'<circle cx="{X(i):.1f}" cy="{Y(r["s"]):.1f}" r="3" fill="{gcol[r["g"]]}" opacity=".8"><title>{esc(r["f"])}\n{esc(r["d"])}\n{r["s"]:.5f}\n{esc(r["g"])}</title></circle>')
-    p.append(f'<text x="{w/2}" y="{h-12}" text-anchor="middle" class="ax">submission # (chronological, {recs[0]["d"][:10]} → {recs[-1]["d"][:10]})</text>')
+    p.append(f'<text x="{w/2}" y="{h-12}" text-anchor="middle" class="ax">submission # (chronological, {recs[0]["d"][:10]} -> {recs[-1]["d"][:10]})</text>')
     p.append(f'<text x="16" y="{h/2}" transform="rotate(-90 16 {h/2})" text-anchor="middle" class="ax">public LB</text>')
     return f'<svg viewBox="0 0 {w} {h}" class="chart">'+"".join(p)+'</svg>'
 
@@ -110,9 +110,10 @@ for g in sorted(groups, key=lambda g:-max(r['s'] for r in recs if r['g']==g)):
     sub=[r['s'] for r in recs if r['g']==g]
     gstats.append((g,len(sub),max(sub),sorted(sub)[len(sub)//2],min(sub)))
 rowsh="".join(f"<tr><td>{esc(g)}</td><td class=n>{n}</td><td class='n b'>{b:.5f}</td><td class=n>{m:.5f}</td><td class=n>{w:.5f}</td></tr>" for g,n,b,m,w in gstats)
-comph="".join(f"<tr><td>{esc(n)}</td><td class=n>{a:.4f}</td><td class=n>{'%.4f'%t if t else '—'}</td><td class=n>{'%.5f'%lb if lb else '—'}</td></tr>" for n,a,t,lb in COMP)
+comph="".join(f"<tr><td>{esc(n)}</td><td class=n>{a:.4f}</td><td class=n>{'%.4f'%t if t else '-'}</td><td class=n>{'%.5f'%lb if lb else '-'}</td></tr>" for n,a,t,lb in COMP)
 
-HTML=f"""<title>Poisoned Chalice — Submission Report</title>
+HTML=f"""<meta charset="utf-8">
+<title>Poisoned Chalice - Submission Report</title>
 <style>
 :root{{--bg:#f6f7f9;--card:#fff;--ink:#111827;--mut:#6b7280;--grid:#e5e7eb;--line:#e5e7eb;--accent:#2563eb}}
 :root:not([data-theme=light]) {{}}
@@ -138,8 +139,8 @@ td.n{{text-align:right;font-variant-numeric:tabular-nums}} .b{{font-weight:700}}
 @media(max-width:760px){{.grid2{{grid-template-columns:1fr}}}}
 </style>
 <div class="wrap">
-<h1>Poisoned Chalice ICSE-2027 — submission report</h1>
-<p class="sub">{len(recs)} scored submissions, {recs[0]['d'][:10]} → {recs[-1]['d'][:10]}. Earlier submissions (0.283 → 0.635) predate the API's 200-row window and are summarised in CHANGELOG.md.</p>
+<h1>Poisoned Chalice ICSE-2027 - submission report</h1>
+<p class="sub">{len(recs)} scored submissions, {recs[0]['d'][:10]} -> {recs[-1]['d'][:10]}. Earlier submissions (0.283 -> 0.635) predate the API's 200-row window and are summarised in CHANGELOG.md.</p>
 <div class="kpi">
   <div><b>0.73741</b><span>best public LB (1st place)</span></div>
   <div><b>0.50316</b><span>2nd place</span></div>
@@ -153,15 +154,15 @@ td.n{{text-align:right;font-variant-numeric:tabular-nums}} .b{{font-weight:700}}
 
 <h2>2. Where each decision landed</h2>
 <div class="card">{strip_groups(recs)}
-<div class="note">Bars mark each group's best. Note the spread <i>within</i> groups (~0.01–0.03) is often larger than the gap <i>between</i> the top groups — which is why single submissions were never trusted as evidence.</div></div>
+<div class="note">Bars mark each group's best. Note the spread <i>within</i> groups (~0.01-0.03) is often larger than the gap <i>between</i> the top groups - which is why single submissions were never trusted as evidence.</div></div>
 <div class="card"><table><tr><th>Experiment group</th><th>n</th><th>best</th><th>median</th><th>worst</th></tr>{rowsh}</table></div>
 
-<h2>3. Local CV vs leaderboard — the core problem</h2>
+<h2>3. Local CV vs leaderboard - the core problem</h2>
 <div class="grid2">
   <div class="card">{scatter_xy(cv_lb,"component val AUC (CV)","best LB with it as driver")}
   <div class="note">Weak relationship. <b>ft3 had the <i>lowest</i> local proxy of the fine-tuned probes yet produced our biggest LB jump</b> (+0.023).</div></div>
   <div class="card">{scatter_xy(auc_tpr,"val AUC","TPR@1%FPR")}
-  <div class="note">The metric is ½(AUC + S<sub>novelty</sub>), and S<sub>novelty</sub> ≈ TPR@1%FPR here. These two move <b>independently</b> — chasing AUC alone repeatedly bought nothing.</div></div>
+  <div class="note">The metric is 1/2(AUC + S<sub>novelty</sub>), and S<sub>novelty</sub> ~ TPR@1%FPR here. These two move <b>independently</b> - chasing AUC alone repeatedly bought nothing.</div></div>
 </div>
 <div class="card"><table><tr><th>Component</th><th>val AUC</th><th>TPR@1%FPR</th><th>best LB as driver</th></tr>{comph}</table></div>
 
@@ -169,28 +170,28 @@ td.n{{text-align:right;font-variant-numeric:tabular-nums}} .b{{font-weight:700}}
 <div class="card">
 <table>
 <tr><th>Change</th><th>LB</th><th>Why it worked</th></tr>
-<tr><td>49k-probe + novelty blend</td><td class="n">0.635</td><td>blend a high-AUC probe with a high-novelty one — the metric pays for both halves</td></tr>
-<tr><td>+ QLoRA classifier</td><td class="n">0.651</td><td>first fine-tuned signal, blended at w≈0.39</td></tr>
+<tr><td>49k-probe + novelty blend</td><td class="n">0.635</td><td>blend a high-AUC probe with a high-novelty one - the metric pays for both halves</td></tr>
+<tr><td>+ QLoRA classifier</td><td class="n">0.651</td><td>first fine-tuned signal, blended at w~0.39</td></tr>
 <tr><td>+ ft2 probe</td><td class="n">0.684</td><td>probing the fine-tuned backbone beat probing the frozen one</td></tr>
-<tr><td>+ fusion probe</td><td class="n">0.701</td><td>frozen ⊕ fine-tuned features concatenated</td></tr>
+<tr><td>+ fusion probe</td><td class="n">0.701</td><td>frozen (+) fine-tuned features concatenated</td></tr>
 <tr><td>+ multi-model ensemble</td><td class="n">0.709</td><td>Qwen/Mellum/seeds5 added weight even though each lost alone</td></tr>
-<tr><td>+ ft3 backbone (r64+MLP)</td><td class="n b">0.734</td><td><b>largest single jump.</b> LoRA capacity: eval AUC 0.841 → 0.913</td></tr>
+<tr><td>+ ft3 backbone (r64+MLP)</td><td class="n b">0.734</td><td><b>largest single jump.</b> LoRA capacity: eval AUC 0.841 -> 0.913</td></tr>
 <tr><td>+ selective pooling</td><td class="n b">0.737</td><td>pool over the lowest-confidence 20% of tokens (Min-K% applied to activations)</td></tr>
 </table>
 </div>
 
-<h2>5. What did not work — and the reason each failed</h2>
+<h2>5. What did not work - and the reason each failed</h2>
 <div class="card">
 <table>
 <tr><th>Attempt</th><th>Result</th><th>Diagnosis</th></tr>
-<tr><td>Longer context, mean-pooled (2048 tok)</td><td class="n">0.8598 vs 0.8698</td><td>averaging over 4× more tokens dilutes the signal</td></tr>
-<tr><td>Mellum-4B / DeepSeek-33B as blend additions</td><td class="n">0.693 / 0.724</td><td>correlate 0.81–0.85 with the driver — duplicates, not new information</td></tr>
-<tr><td>Novelty-weighted training objective</td><td class="n">no change</td><td>97% of members are missed by all reference attacks, so w<sub>i</sub>≈1 and the weighting is a no-op</td></tr>
+<tr><td>Longer context, mean-pooled (2048 tok)</td><td class="n">0.8598 vs 0.8698</td><td>averaging over 4x more tokens dilutes the signal</td></tr>
+<tr><td>Mellum-4B / DeepSeek-33B as blend additions</td><td class="n">0.693 / 0.724</td><td>correlate 0.81-0.85 with the driver - duplicates, not new information</td></tr>
+<tr><td>Novelty-weighted training objective</td><td class="n">no change</td><td>97% of members are missed by all reference attacks, so w<sub>i</sub>~1 and the weighting is a no-op</td></tr>
 <tr><td>Optimising TPR@1%FPR directly</td><td class="n">0.2922 vs 0.3396</td><td>on a 4.9k holdout the 1%-FPR threshold rests on ~25 negatives; selecting on it fits noise</td></tr>
-<tr><td>ft4 / ft6 (better backbones)</td><td class="n">0.7338 / —</td><td>later checkpoints improved the classifier head, not the representations the probe reads</td></tr>
-<tr><td>+300k FSE-2026 rows</td><td class="n b">−0.099 AUC</td><td>cross-edition distribution shift: FSE files average half the length, member rate 0.316 vs 0.500</td></tr>
-<tr><td>rank-128 + rsLoRA</td><td class="n">0.58</td><td>config error: α=2r with rsLoRA gives α/√r ≈ 11× intended scale — untested, not disproven</td></tr>
-<tr><td>Rank-region blending (top-slice by a novelty-heavy view)</td><td class="n">exactly baseline</td><td>the AUC-optimal and novelty-heavy rankings select an <b>identical top 1%</b> (50/50 overlap) — no slack to exploit. Closes all top-k post-processing tricks</td></tr>
+<tr><td>ft4 / ft6 (better backbones)</td><td class="n">0.7338 / -</td><td>later checkpoints improved the classifier head, not the representations the probe reads</td></tr>
+<tr><td>+300k FSE-2026 rows</td><td class="n b">-0.099 AUC</td><td>cross-edition distribution shift: FSE files average half the length, member rate 0.316 vs 0.500</td></tr>
+<tr><td>rank-128 + rsLoRA</td><td class="n">0.58</td><td>config error: alpha=2r with rsLoRA gives alpha/sqrt(r) ~ 11x intended scale - untested, not disproven</td></tr>
+<tr><td>Rank-region blending (top-slice by a novelty-heavy view)</td><td class="n">exactly baseline</td><td>the AUC-optimal and novelty-heavy rankings select an <b>identical top 1%</b> (50/50 overlap) - no slack to exploit. Closes all top-k post-processing tricks</td></tr>
 <tr><td>Extending the valtrain share below q=0.22</td><td class="n">0.73712 / 0.73658</td><td>q is now bracketed on both sides; 0.22 is a resolved optimum</td></tr>
 </table>
 </div>
@@ -198,13 +199,13 @@ td.n{{text-align:right;font-variant-numeric:tabular-nums}} .b{{font-weight:700}}
 <h2>6. Methodological lessons</h2>
 <div class="card">
 <p><b>Local proxies leaked three times.</b> The novelty probe and <code>valtrain</code> are both trained on the 2,500 labelled validation rows, so any local score including them reads ~1.000. Every ensemble search had to exclude them and tune their weights on the LB alone.</p>
-<p><b>TPR@1%FPR is extremely noisy.</b> Two runs of the identical recipe gave 0.2629 and 0.3118 — a 0.049 swing from seed alone, larger than most effects we chased. Single-run TPR differences below ~0.05 are not evidence.</p>
+<p><b>TPR@1%FPR is extremely noisy.</b> Two runs of the identical recipe gave 0.2629 and 0.3118 - a 0.049 swing from seed alone, larger than most effects we chased. Single-run TPR differences below ~0.05 are not evidence.</p>
 <p><b>Correlation predicts duplication, not usefulness.</b> Qwen-32B was rejected at r=0.845 and later earned weight 1.0 once the whole ensemble was re-fitted; selective pooling correlates 0.933 with ft3 and still helps.</p>
 <p><b>Always wait for pending submissions.</b> Twice the winning candidate was the last to score, and concluding early would have recorded both as nulls.</p>
-<p><b>The two halves of the metric agree where it matters.</b> TPR@1%FPR is decided entirely inside the top 1% of the ranking, and the AUC-optimal and novelty-heavy blends select an <i>identical</i> top 1%. A single global blend weight is therefore already optimal there — which rules out region-specific weights, threshold surgery and every other top-k post-processing idea in one measurement.</p>
-<p><b>Only fine-tuning ever produced step changes.</b> Frozen-model swaps, extra context, extra components, extra data and probe-architecture tuning all failed or washed out. LoRA capacity (rank 16→64 + MLP targets) moved the backbone 0.8410 → 0.9133 and the LB +0.023; everything else was ≤0.004.</p>
+<p><b>The two halves of the metric agree where it matters.</b> TPR@1%FPR is decided entirely inside the top 1% of the ranking, and the AUC-optimal and novelty-heavy blends select an <i>identical</i> top 1%. A single global blend weight is therefore already optimal there - which rules out region-specific weights, threshold surgery and every other top-k post-processing idea in one measurement.</p>
+<p><b>Only fine-tuning ever produced step changes.</b> Frozen-model swaps, extra context, extra components, extra data and probe-architecture tuning all failed or washed out. LoRA capacity (rank 16->64 + MLP targets) moved the backbone 0.8410 -> 0.9133 and the LB +0.023; everything else was <=0.004.</p>
 </div>
-<p class="sub" style="margin-top:26px">Generated from the Kaggle submissions API. Charts are inline SVG — hover any point for its filename, date and score.</p>
+<p class="sub" style="margin-top:26px">Generated from the Kaggle submissions API. Charts are inline SVG - hover any point for its filename, date and score.</p>
 </div>
 """
 import os
