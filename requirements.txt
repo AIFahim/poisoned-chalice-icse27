@@ -1,0 +1,17 @@
+# Python packages for running the package WITHOUT the official container (with it, nothing needs installing).
+# Versions = those of the official starter image ghcr.io/poisoned-chalice/poisoned-chalice-starter:icse-2027,
+# with which the package was tested end to end (2026-11-30). Python 3.11 or newer (tested: 3.12.3).
+#
+# Install PyTorch with CUDA first, matching your NVIDIA driver (tested: torch 2.13.0+cu126; any torch >= 2.2 with
+# CUDA should work), e.g.:  pip install torch --index-url https://download.pytorch.org/whl/cu126
+# then:                     pip install -r requirements.txt
+transformers==5.15.1
+tokenizers==0.22.2
+safetensors==0.8.0
+numpy==2.5.2
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.0
+# only for the notebook form (stage2_submission.ipynb):
+# nbconvert==7.17.1
+# ipykernel==6.31.0

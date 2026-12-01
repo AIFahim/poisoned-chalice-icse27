@@ -1,0 +1,8 @@
+# Model weights and competition data are not part of this repository
+alienx_s2pkg/adapters/*
+!alienx_s2pkg/adapters/.gitkeep
+alienx_s2pkg/models/*
+!alienx_s2pkg/models/.gitkeep
+data/*.csv
+__pycache__/
+*.pyc
