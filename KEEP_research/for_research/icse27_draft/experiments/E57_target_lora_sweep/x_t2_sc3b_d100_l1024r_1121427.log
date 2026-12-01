@@ -1,0 +1,22 @@
+NVIDIA A100-PCIE-40GB
+train rows 47522 (members 0.500), selection rows 1518
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 71/483 [00:00<00:00, 639.97it/s]Loading weights:  28%|██▊       | 135/483 [00:00<00:00, 603.16it/s]Loading weights:  44%|████▍     | 213/483 [00:00<00:00, 658.84it/s]Loading weights:  58%|█████▊    | 279/483 [00:00<00:00, 636.21it/s]Loading weights:  73%|███████▎  | 351/483 [00:00<00:00, 655.83it/s]Loading weights:  86%|████████▋ | 417/483 [00:00<00:00, 625.10it/s]Loading weights:  99%|█████████▉| 480/483 [00:00<00:00, 611.83it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 629.87it/s]
+[lora] on cuda:0: 5.6GiB weights (torch.bfloat16)
+[lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 180 linears  q4=False
+[lora] 3.69 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 1000/8913 loss 0.6162 sel AUC 0.7974  61.7 min  3.73 s/step
+[lora] step 2000/8913 loss 0.6034 sel AUC 0.8097  123.9 min  3.73 s/step
+[lora] step 2971/8913 loss 0.5747 sel AUC 0.8367  184.1 min  3.73 s/step
+[lora] step 3000/8913 loss 0.5295 sel AUC 0.8481  186.8 min  3.74 s/step
+[lora] step 4000/8913 loss 0.4464 sel AUC 0.8649  248.8 min  3.74 s/step
+[lora] step 5000/8913 loss 0.4263 sel AUC 0.8808  311.0 min  3.74 s/step
+[lora] step 5942/8913 loss 0.4148 sel AUC 0.8905  369.3 min  3.73 s/step
+[lora] step 6000/8913 loss 0.3013 sel AUC 0.8851  373.7 min  3.74 s/step
+[lora] step 7000/8913 loss 0.3218 sel AUC 0.8920  435.9 min  3.74 s/step
+[lora] step 8000/8913 loss 0.2818 sel AUC 0.8997  497.9 min  3.74 s/step
+[lora] step 8913/8913 loss 0.2942 sel AUC 0.9025  554.4 min  3.73 s/step
+[lora] best sel AUC 0.9025 at step 8913
+RESULT {"name": "t2_sc3b_d100_l1024r", "auc": 0.8977, "tpr1": 0.2873, "nov": 0.2816, "S": 0.5896, "sel_auc": 0.9025336562247741, "best_step": 8913, "minutes": 555.2}
+exit=0

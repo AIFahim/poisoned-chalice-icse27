@@ -1,0 +1,117 @@
+NVIDIA A100-PCIE-40GB, 40960 MiB
+16
+               total        used        free      shared  buff/cache   available
+Mem:             376          49          63           3         270         327
+[    0.0 min] manifest 5000 rows; target /scratch/25275311/hf/hub/models--bigcode--starcoder2-7b/snapshots/bb9afde76d7945da5745592525db122d4d729eb1/; GPU NVIDIA A100-PCIE-40GB
+[    0.0 min] package on disk: 120.7 GiB
+[    0.1 min] target training rows 47522, selection rows 1518
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/515 [00:00<?, ?it/s]Loading weights:   6%|▌         | 32/515 [00:00<00:02, 204.72it/s]Loading weights:  10%|█         | 53/515 [00:00<00:02, 195.37it/s]Loading weights:  15%|█▌        | 78/515 [00:00<00:02, 215.29it/s]Loading weights:  19%|█▉        | 100/515 [00:00<00:02, 200.87it/s]Loading weights:  23%|██▎       | 121/515 [00:00<00:01, 197.89it/s]Loading weights:  27%|██▋       | 141/515 [00:00<00:02, 182.85it/s]Loading weights:  31%|███▏      | 162/515 [00:00<00:01, 181.54it/s]Loading weights:  35%|███▌      | 181/515 [00:01<00:02, 128.03it/s]Loading weights:  39%|███▊      | 199/515 [00:01<00:02, 133.06it/s]Loading weights:  45%|████▍     | 231/515 [00:01<00:01, 173.83it/s]Loading weights:  49%|████▉     | 254/515 [00:01<00:01, 184.82it/s]Loading weights:  57%|█████▋    | 291/515 [00:01<00:01, 212.69it/s]Loading weights:  61%|██████    | 314/515 [00:01<00:01, 194.98it/s]Loading weights:  66%|██████▋   | 342/515 [00:01<00:00, 210.19it/s]Loading weights:  75%|███████▍  | 386/515 [00:01<00:00, 255.93it/s]Loading weights:  80%|████████  | 413/515 [00:02<00:00, 252.30it/s]Loading weights:  85%|████████▌ | 439/515 [00:02<00:00, 193.12it/s]Loading weights:  95%|█████████▍| 489/515 [00:02<00:00, 237.91it/s]Loading weights: 100%|██████████| 515/515 [00:02<00:00, 208.88it/s]
+[    0.3 min] [lora] truncated decoder to 16/32 layers
+[    0.4 min] [lora] on cuda:0: 6.9GiB weights (torch.bfloat16)
+[    0.4 min] [lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 96 linears  q4=False
+[    1.4 min] [lora] 1.71 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[   29.5 min] [lora] step 1000/8913 loss 0.6399 sel AUC 0.7812  28.8 min  1.74 s/step
+[   58.6 min] [lora] step 2000/8913 loss 0.6319 sel AUC 0.8147  57.9 min  1.74 s/step
+[   86.8 min] [lora] step 2971/8913 loss 0.5933 sel AUC 0.8310  86.2 min  1.74 s/step
+[   88.2 min] [lora] step 3000/8913 loss 0.5284 sel AUC 0.8303  87.5 min  1.75 s/step
+[  117.2 min] [lora] step 4000/8913 loss 0.4198 sel AUC 0.8556  116.6 min  1.75 s/step
+[  146.3 min] [lora] step 5000/8913 loss 0.4334 sel AUC 0.8703  145.6 min  1.75 s/step
+[  173.6 min] [lora] step 5942/8913 loss 0.4256 sel AUC 0.8851  172.9 min  1.75 s/step
+[  175.8 min] [lora] step 6000/8913 loss 0.2713 sel AUC 0.8815  175.1 min  1.75 s/step
+[  204.8 min] [lora] step 7000/8913 loss 0.2994 sel AUC 0.8855  204.1 min  1.75 s/step
+[  233.9 min] [lora] step 8000/8913 loss 0.2793 sel AUC 0.8913  233.2 min  1.75 s/step
+[  260.4 min] [lora] step 8913/8913 loss 0.2559 sel AUC 0.8971  259.7 min  1.75 s/step
+[  260.4 min] [lora] best sel AUC 0.8971 at step 8913
+[  262.1 min] target done: sel AUC 0.8971 at step 8913
+[  262.1 min] target: peak GPU 11.2 GiB, peak RAM 7.2 GiB
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:   3%|▎         | 7/219 [00:00<00:04, 42.96it/s]Loading weights:   8%|▊         | 17/219 [00:00<00:03, 53.92it/s]Loading weights:  15%|█▍        | 32/219 [00:00<00:02, 81.68it/s]Loading weights:  19%|█▊        | 41/219 [00:00<00:02, 76.75it/s]Loading weights:  23%|██▎       | 50/219 [00:00<00:02, 78.43it/s]Loading weights:  27%|██▋       | 59/219 [00:00<00:01, 81.34it/s]Loading weights:  33%|███▎      | 73/219 [00:00<00:01, 75.62it/s]Loading weights:  41%|████      | 89/219 [00:01<00:01, 90.22it/s]Loading weights:  50%|████▉     | 109/219 [00:01<00:00, 114.50it/s]Loading weights:  56%|█████▌    | 122/219 [00:01<00:00, 103.86it/s]Loading weights:  64%|██████▍   | 140/219 [00:01<00:00, 118.41it/s]Loading weights:  70%|██████▉   | 153/219 [00:01<00:00, 96.85it/s] Loading weights:  76%|███████▋  | 167/219 [00:01<00:00, 102.46it/s]Loading weights:  85%|████████▌ | 187/219 [00:01<00:00, 111.71it/s]Loading weights:  91%|█████████ | 199/219 [00:02<00:00, 92.45it/s] Loading weights:  97%|█████████▋| 213/219 [00:02<00:00, 98.73it/s]Loading weights: 100%|██████████| 219/219 [00:02<00:00, 95.95it/s]
+[  262.8 min] [lora] on cuda:0: 31.4GiB weights (torch.bfloat16)
+[  262.8 min] [lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 168 linears  q4=False
+[  262.8 min] [lora] loaded init state (340 tensors; unexpected=0)
+[  262.8 min] [lora] best sel AUC nan at step 0
+Traceback (most recent call last):
+  File "/home/people/25275311/mia/src/s2x_stage2.py", line 73, in <module>
+    comps[n] = np.asarray(sc(texts), np.float64); np.save(f"{work}/{n}_scores.npy", comps[n])
+                          ^^^^^^^^^
+  File "/home/people/25275311/mia/src/s2_lora.py", line 258, in score
+    return predict(tok([str(t) for t in texts], truncation=True, max_length=max_len)["input_ids"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia/src/s2_lora.py", line 185, in predict
+    out[j] = model(ids.to(dev), am.to(dev)).float().cpu().numpy()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia/src/s2_lora.py", line 110, in forward
+    o = self.base(input_ids=ids, attention_mask=am, output_hidden_states=True, use_cache=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/utils/generic.py", line 939, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 467, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/utils/generic.py", line 1068, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 262, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 403, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/modeling_layers.py", line 114, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 322, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 175, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                                                                ^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia/src/s2_lora.py", line 82, in forward
+    return y + (self.scale * z).to(y.dtype)
+           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 338.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 170.50 MiB is free. Including non-PyTorch memory, this process has 39.32 GiB memory in use. Of the allocated memory 36.78 GiB is allocated by PyTorch, and 2.03 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+exit=1

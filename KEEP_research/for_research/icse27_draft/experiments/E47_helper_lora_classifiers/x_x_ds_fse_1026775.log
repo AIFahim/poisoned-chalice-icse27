@@ -1,0 +1,9 @@
+NVIDIA L40S
+train rows 700021 (members 0.329), selection rows 1518
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5272.82it/s]
+[lora] truncated decoder to 16/32 layers
+[lora] on cuda:0: 6.3GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 112 linears  q4=False
+[lora] 1.49 s/step -> schedule over 43326 of 43752 steps (1 epochs)
+[lora] step 2000/43752 loss 0.5613 sel AUC 0.5805  53.0 min  1.52 s/step
+slurmstepd: error: *** JOB 1026775 ON sonicgpu14 CANCELLED AT 2026-10-22T14:20:22 ***

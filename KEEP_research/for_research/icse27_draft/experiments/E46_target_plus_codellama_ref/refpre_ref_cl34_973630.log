@@ -1,0 +1,29 @@
+train rows 47522, selection rows 1518
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  30%|███       | 131/435 [00:00<00:00, 875.38it/s]Loading weights:  50%|█████     | 219/435 [00:00<00:00, 327.08it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 715.28it/s]
+[lora] truncated decoder to 24/48 layers
+[lora] on cuda:0: 31.4GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 168 linears  q4=False
+[lora] 6.23 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 500/8913 loss 0.4936 sel AUC 0.8623  52.3 min  6.50 s/step
+[lora] step 1000/8913 loss 0.4548 sel AUC 0.8675  106.7 min  6.51 s/step
+[lora] step 1500/8913 loss 0.4558 sel AUC 0.8802  161.2 min  6.52 s/step
+[lora] step 2000/8913 loss 0.4653 sel AUC 0.8952  215.5 min  6.52 s/step
+[lora] step 2500/8913 loss 0.4170 sel AUC 0.9098  269.9 min  6.52 s/step
+[lora] step 2971/8913 loss 0.3985 sel AUC 0.9188  321.2 min  6.52 s/step
+[lora] step 3000/8913 loss 0.3135 sel AUC 0.9170  326.6 min  6.57 s/step
+[lora] step 3500/8913 loss 0.1417 sel AUC 0.9120  381.0 min  6.56 s/step
+[lora] step 4000/8913 loss 0.1877 sel AUC 0.9213  435.3 min  6.56 s/step
+[lora] step 4500/8913 loss 0.2224 sel AUC 0.9184  489.7 min  6.55 s/step
+[lora] step 5000/8913 loss 0.2004 sel AUC 0.9177  544.0 min  6.55 s/step
+[lora] step 5500/8913 loss 0.1995 sel AUC 0.9156  598.3 min  6.55 s/step
+[lora] step 5942/8913 loss 0.1532 sel AUC 0.9196  646.4 min  6.55 s/step
+[lora] step 6000/8913 loss 0.0387 sel AUC 0.9217  654.8 min  6.57 s/step
+[lora] step 6500/8913 loss 0.0292 sel AUC 0.9176  709.0 min  6.56 s/step
+[lora] step 7000/8913 loss 0.0437 sel AUC 0.9164  763.2 min  6.56 s/step
+[lora] step 7500/8913 loss 0.0569 sel AUC 0.9193  817.5 min  6.55 s/step
+[lora] step 8000/8913 loss 0.0364 sel AUC 0.9205  871.6 min  6.55 s/step
+[lora] step 8500/8913 loss 0.0329 sel AUC 0.9197  925.7 min  6.55 s/step
+[lora] step 8913/8913 loss 0.0066 sel AUC 0.9202  970.7 min  6.55 s/step
+[lora] best sel AUC 0.9217 at step 6000
+REF_PRETRAIN_DONE {"best_auc": 0.9217109774409986, "best_step": 6000, "steps": 8913, "n_steps": 8913, "hist": [[500, 0.8623, 52.3], [1000, 0.8675, 106.7], [1500, 0.8802, 161.2], [2000, 0.8952, 215.5], [2500, 0.9098, 269.9], [2971, 0.9188, 321.2], [3000, 0.917, 326.6], [3500, 0.912, 381.0], [4000, 0.9213, 435.3], [4500, 0.9184, 489.7], [5000, 0.9177, 544.0], [5500, 0.9156, 598.3], [5942, 0.9196, 646.4], [6000, 0.9217, 654.8], [6500, 0.9176, 709.0], [7000, 0.9164, 763.2], [7500, 0.9193, 817.5], [8000, 0.9205, 871.6], [8500, 0.9197, 925.7], [8913, 0.9202, 970.7]], "minutes": 973.1, "q4": false} -> /scratch/25275311/s2r/refadapters/cl34_r64_l512_e3.pt 831 MiB
+exit=0

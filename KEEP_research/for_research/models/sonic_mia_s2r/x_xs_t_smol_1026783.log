@@ -1,0 +1,13 @@
+NVIDIA L40S
+train rows 47522 (members 0.500), selection rows 1518
+/home/people/25275311/mia/src/s2x_ref.py:44: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(a.init, map_location="cpu"); init = ck["lora_head_state"]
+init config {'epochs': 3, 'max_len': 512, 'depth': 0.5, 'rank': 128, 'lr': 5e-05, 'hardneg': 0.0, 'train_chunk': 'first', 'score_chunks': 1}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  10%|█         | 22/218 [00:00<00:01, 151.84it/s]Loading weights:  23%|██▎       | 51/218 [00:00<00:00, 220.07it/s]Loading weights:  37%|███▋      | 80/218 [00:00<00:00, 248.70it/s]Loading weights:  49%|████▊     | 106/218 [00:00<00:00, 157.28it/s]Loading weights:  58%|█████▊    | 126/218 [00:00<00:00, 151.37it/s]Loading weights:  68%|██████▊   | 148/218 [00:00<00:00, 161.71it/s]Loading weights:  78%|███████▊  | 169/218 [00:00<00:00, 165.27it/s]Loading weights:  90%|█████████ | 197/218 [00:01<00:00, 190.16it/s]Loading weights: 100%|██████████| 218/218 [00:01<00:00, 191.95it/s]
+[lora] truncated decoder to 12/24 layers
+[lora] on cuda:0: 1.7GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 84 linears  q4=False
+[lora] loaded init state (172 tensors; unexpected=0)
+[lora] best sel AUC nan at step 0
+RESULT {"name": "t_smol17", "auc": 0.8732, "tpr1": 0.2865, "nov": 0.2839, "S": 0.5786, "sel_auc": NaN, "best_step": 0, "minutes": 0.4}
+exit=0

@@ -1,0 +1,9 @@
+pool 60000 FSE files, 1518 selection rows
+helper cl34: selection AUC 0.9218
+helper ds33: selection AUC 0.9240
+helper ds67: selection AUC 0.9142
+helper qw14: selection AUC 0.9218
+helper qw32: selection AUC 0.9247
+teacher (mean z) selection AUC 0.9456; pool mean p 0.252
+wrote /scratch/25275311/s4/teach_60000.parquet
+exit=0

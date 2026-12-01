@@ -1,0 +1,7 @@
+[90mHint: A new version of huggingface_hub (2.2.0) is available! You are using version 1.30.0.
+To update, run: hf update[0m
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g --claude` to teach your AI agents how to use the `hf` CLI.[0m
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 16 files:  12%|█▎        | 2/16 [00:00<00:01,  7.08it/s]Fetching 16 files:  44%|████▍     | 7/16 [00:00<00:00, 13.44it/s]Fetching 16 files:  56%|█████▋    | 9/16 [00:00<00:00, 11.16it/s]Fetching 16 files:  62%|██████▎   | 10/16 [00:20<00:00, 11.16it/s]Fetching 16 files:  69%|██████▉   | 11/16 [02:00<01:32, 18.45s/it]Fetching 16 files:  75%|███████▌  | 12/16 [02:06<01:04, 16.09s/it]Fetching 16 files:  81%|████████▏ | 13/16 [02:13<00:42, 14.23s/it]Fetching 16 files:  88%|████████▊ | 14/16 [02:16<00:23, 11.72s/it]Fetching 16 files:  94%|█████████▍| 15/16 [02:16<00:08,  8.99s/it]Fetching 16 files: 100%|██████████| 16/16 [02:29<00:00,  9.87s/it]Fetching 16 files: 100%|██████████| 16/16 [02:29<00:00,  9.33s/it]
+[32m✓ Downloaded[0m
+  path: /scratch/25275311/hf/hub/models--Qwen--Qwen2.5-Coder-14B/snapshots/f2ad5164aade432d6d56c24bb71589184d5d613d

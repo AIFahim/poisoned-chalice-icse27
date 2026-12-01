@@ -1,0 +1,18 @@
+{
+ "id": "aifahim/alienx-target-only-smoke",
+ "title": "alienx target only smoke",
+ "code_file": "alienx-target-only-smoke.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "competition_sources": [
+  "poisoned-chalice-icse27"
+ ],
+ "kernel_sources": [],
+ "model_sources": []
+}

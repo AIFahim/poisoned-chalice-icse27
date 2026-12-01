@@ -1,0 +1,29 @@
+train rows 47522, selection rows 1518
+Loading weights:   0%|          | 0/771 [00:00<?, ?it/s]Loading weights:   1%|          | 6/771 [00:00<00:14, 54.55it/s]Loading weights:   2%|▏         | 18/771 [00:00<00:08, 89.82it/s]Loading weights:   4%|▎         | 28/771 [00:00<00:08, 82.69it/s]Loading weights:   5%|▌         | 41/771 [00:00<00:07, 95.24it/s]Loading weights:   7%|▋         | 51/771 [00:00<00:07, 90.16it/s]Loading weights:  12%|█▏        | 93/771 [00:00<00:03, 178.07it/s]Loading weights:  15%|█▌        | 117/771 [00:00<00:03, 166.34it/s]Loading weights:  17%|█▋        | 134/771 [00:01<00:05, 109.80it/s]Loading weights:  20%|██        | 157/771 [00:01<00:05, 107.16it/s]Loading weights:  22%|██▏       | 171/771 [00:01<00:05, 108.10it/s]Loading weights:  24%|██▎       | 183/771 [00:01<00:05, 106.84it/s]Loading weights:  25%|██▌       | 195/771 [00:01<00:05, 97.47it/s] Loading weights:  28%|██▊       | 216/771 [00:01<00:05, 108.25it/s]Loading weights:  30%|██▉       | 231/771 [00:02<00:04, 114.31it/s]Loading weights:  32%|███▏      | 243/771 [00:02<00:04, 107.72it/s]Loading weights:  35%|███▍      | 267/771 [00:02<00:03, 138.77it/s]Loading weights:  37%|███▋      | 282/771 [00:02<00:03, 140.46it/s]Loading weights:  39%|███▊      | 297/771 [00:02<00:04, 114.58it/s]Loading weights:  40%|████      | 310/771 [00:02<00:04, 106.82it/s]Loading weights:  43%|████▎     | 334/771 [00:02<00:03, 118.19it/s]Loading weights:  45%|████▌     | 347/771 [00:03<00:03, 118.50it/s]Loading weights:  47%|████▋     | 360/771 [00:03<00:03, 120.59it/s]Loading weights:  48%|████▊     | 373/771 [00:03<00:04, 91.97it/s] Loading weights:  50%|█████     | 386/771 [00:03<00:03, 99.76it/s]Loading weights:  52%|█████▏    | 398/771 [00:03<00:03, 101.90it/s]Loading weights:  53%|█████▎    | 409/771 [00:03<00:03, 94.56it/s] Loading weights:  54%|█████▍    | 420/771 [00:03<00:03, 91.97it/s]Loading weights:  57%|█████▋    | 437/771 [00:03<00:03, 105.71it/s]Loading weights:  59%|█████▉    | 455/771 [00:04<00:02, 118.46it/s]Loading weights:  61%|██████    | 471/771 [00:04<00:02, 127.86it/s]Loading weights:  63%|██████▎   | 485/771 [00:04<00:02, 114.93it/s]Loading weights:  66%|██████▋   | 511/771 [00:04<00:01, 136.58it/s]Loading weights:  69%|██████▉   | 534/771 [00:04<00:01, 134.94it/s]Loading weights:  72%|███████▏  | 552/771 [00:04<00:01, 144.77it/s]Loading weights:  74%|███████▎  | 567/771 [00:04<00:01, 131.32it/s]Loading weights:  76%|███████▌  | 587/771 [00:05<00:01, 142.74it/s]Loading weights:  78%|███████▊  | 602/771 [00:05<00:01, 124.02it/s]Loading weights:  80%|████████  | 617/771 [00:05<00:01, 124.56it/s]Loading weights:  82%|████████▏ | 630/771 [00:05<00:01, 122.56it/s]Loading weights:  83%|████████▎ | 643/771 [00:05<00:01, 120.73it/s]Loading weights:  85%|████████▌ | 656/771 [00:05<00:01, 114.42it/s]Loading weights:  87%|████████▋ | 668/771 [00:05<00:01, 91.14it/s] Loading weights:  90%|█████████ | 697/771 [00:06<00:00, 115.86it/s]Loading weights:  92%|█████████▏| 710/771 [00:06<00:00, 101.62it/s]Loading weights:  94%|█████████▍| 724/771 [00:06<00:00, 105.03it/s]Loading weights:  95%|█████████▌| 735/771 [00:06<00:00, 100.30it/s]Loading weights:  97%|█████████▋| 746/771 [00:06<00:00, 93.39it/s] Loading weights: 100%|██████████| 771/771 [00:06<00:00, 115.30it/s]
+[lora] truncated decoder to 32/64 layers
+[lora] on cuda:0: 30.5GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 224 linears  q4=False
+[lora] 6.17 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 500/8913 loss 0.5018 sel AUC 0.8519  51.9 min  6.39 s/step
+[lora] step 1000/8913 loss 0.4458 sel AUC 0.8751  105.5 min  6.41 s/step
+[lora] step 1500/8913 loss 0.4368 sel AUC 0.8891  159.2 min  6.42 s/step
+[lora] step 2000/8913 loss 0.4579 sel AUC 0.8979  212.6 min  6.42 s/step
+[lora] step 2500/8913 loss 0.3819 sel AUC 0.9115  266.2 min  6.42 s/step
+[lora] step 2971/8913 loss 0.4003 sel AUC 0.9185  316.7 min  6.42 s/step
+[lora] step 3000/8913 loss 0.3113 sel AUC 0.9174  321.9 min  6.47 s/step
+[lora] step 3500/8913 loss 0.1653 sel AUC 0.9121  375.4 min  6.46 s/step
+[lora] step 4000/8913 loss 0.1423 sel AUC 0.9149  428.7 min  6.45 s/step
+[lora] step 4500/8913 loss 0.1842 sel AUC 0.9170  482.3 min  6.45 s/step
+[lora] step 5000/8913 loss 0.1853 sel AUC 0.9184  535.7 min  6.44 s/step
+[lora] step 5500/8913 loss 0.1318 sel AUC 0.9238  589.1 min  6.44 s/step
+[lora] step 5942/8913 loss 0.1752 sel AUC 0.9248  636.4 min  6.44 s/step
+[lora] step 6000/8913 loss 0.0407 sel AUC 0.9245  644.5 min  6.46 s/step
+[lora] step 6500/8913 loss 0.0326 sel AUC 0.9231  697.9 min  6.45 s/step
+[lora] step 7000/8913 loss 0.0359 sel AUC 0.9163  751.4 min  6.45 s/step
+[lora] step 7500/8913 loss 0.0518 sel AUC 0.9166  804.9 min  6.45 s/step
+[lora] step 8000/8913 loss 0.0459 sel AUC 0.9153  858.3 min  6.45 s/step
+[lora] step 8500/8913 loss 0.0167 sel AUC 0.9148  911.6 min  6.44 s/step
+[lora] step 8913/8913 loss 0.0254 sel AUC 0.9161  955.9 min  6.44 s/step
+[lora] best sel AUC 0.9248 at step 5942
+REF_PRETRAIN_DONE {"best_auc": 0.924800145821941, "best_step": 5942, "steps": 8913, "n_steps": 8913, "hist": [[500, 0.8519, 51.9], [1000, 0.8751, 105.5], [1500, 0.8891, 159.2], [2000, 0.8979, 212.6], [2500, 0.9115, 266.2], [2971, 0.9185, 316.7], [3000, 0.9174, 321.9], [3500, 0.9121, 375.4], [4000, 0.9149, 428.7], [4500, 0.917, 482.3], [5000, 0.9184, 535.7], [5500, 0.9238, 589.1], [5942, 0.9248, 636.4], [6000, 0.9245, 644.5], [6500, 0.9231, 697.9], [7000, 0.9163, 751.4], [7500, 0.9166, 804.9], [8000, 0.9153, 858.3], [8500, 0.9148, 911.6], [8913, 0.9161, 955.9]], "minutes": 958.2, "q4": false} -> /scratch/25275311/s2r/refadapters/qw32_r64_l512_e3.pt 1024 MiB
+exit=0

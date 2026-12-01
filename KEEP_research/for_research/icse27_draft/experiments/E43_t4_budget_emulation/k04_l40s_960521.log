@@ -1,0 +1,21 @@
+NVIDIA L40S
+[   0.0m] device=cuda dtype=torch.bfloat16 gpus=1 budget=2.4h
+[   0.0m] evaluation CSV: validation.csv  rows=5000
+[   0.0m] model from $PC_MODEL_PATH: bigcode/starcoder2-3b
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:  11%|█         | 53/483 [00:00<00:00, 504.37it/s]Loading weights:  25%|██▍       | 119/483 [00:00<00:00, 578.19it/s]Loading weights:  40%|███▉      | 191/483 [00:00<00:00, 638.45it/s]Loading weights:  53%|█████▎    | 255/483 [00:00<00:00, 638.67it/s]Loading weights:  67%|██████▋   | 325/483 [00:00<00:00, 607.18it/s]Loading weights:  82%|████████▏ | 397/483 [00:00<00:00, 636.88it/s]Loading weights:  97%|█████████▋| 469/483 [00:00<00:00, 644.40it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 644.31it/s]
+[   0.1m] model: layers=30 hidden=3072 vocab=49152 dtype=torch.bfloat16 replicas=1
+  [timing] done 64 files in 0.0 min (33 ms/file)
+[   0.2m] labeled: data/train.csv  rows=49040
+[   0.2m] labeled: data/validation.csv  rows=2500
+[   0.2m] throughput 34 ms/file @1024 -> est 0.54h for 5000+51540 files; max_len=1024
+  [eval] 2001/5000  41 ms/file  eta 2.0 min
+  [eval] 4018/5000  29 ms/file  eta 0.5 min
+  [eval] done 5000 files in 2.0 min (24 ms/file)
+[   2.3m] WROTE /home/people/25275311/mia/s2r/var/k04_t4dp_r128_len256_hn/sub_k04_t4dp_r128_len256_hn_l40s.csv (5000 rows) from stage: zero-shot Min-K%++/Min-K (target only)
+  [labeled] 2000/51540  41 ms/file  eta 33.9 min
+  [labeled] 4000/51540  41 ms/file  eta 32.7 min
+  [labeled] 6000/51540  41 ms/file  eta 31.3 min
+  [labeled] 8000/51540  41 ms/file  eta 29.9 min
+slurmstepd: error: *** JOB 960521 ON sonicgpu14 CANCELLED AT 2026-10-07T18:57:42 ***

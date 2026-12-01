@@ -1,0 +1,9 @@
+NVIDIA L40S
+=== S2 Mellum-4b-base start Tue  6 Oct 03:20:01 IST 2026
+Traceback (most recent call last):
+  File "/home/people/25275311/mia/src/s2_lora_rehearsal.py", line 30, in <module>
+    score, info = train_lora(a.model, tok, tr.content.tolist(), (tr.membership == "member").values,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: train_lora() got an unexpected keyword argument 'depth'
+LORA_FAIL Mellum-4b-base
+=== LORA_CHAIN_DONE Tue  6 Oct 03:20:10 IST 2026

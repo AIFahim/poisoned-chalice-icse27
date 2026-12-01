@@ -1,0 +1,23 @@
+{
+  "id": "zhangchuang/chalice-oracle-stage2-xz-full-coverage-lookup",
+  "id_no": 136594213,
+  "title": "Chalice Oracle Stage2 (xz) full-coverage lookup",
+  "code_file": "chalice-oracle-stage2-xz-full-coverage-lookup.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "zhangchuang/chalice-heap-stackv2-flags"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "poisoned-chalice-icse27"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,0 +1,23 @@
+NVIDIA L40S
+train rows 47522 (members 0.500), selection rows 1518
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:01<10:47,  1.34s/it]Loading weights:   5%|▍         | 23/483 [00:01<00:22, 20.62it/s]Loading weights:   8%|▊         | 37/483 [00:01<00:18, 23.79it/s]Loading weights:  11%|█         | 53/483 [00:02<00:20, 21.19it/s]Loading weights:  14%|█▍        | 69/483 [00:03<00:14, 27.60it/s]Loading weights:  16%|█▋        | 79/483 [00:03<00:12, 33.48it/s]Loading weights:  18%|█▊        | 86/483 [00:03<00:11, 35.76it/s]Loading weights:  21%|██        | 101/483 [00:03<00:10, 36.39it/s]Loading weights:  22%|██▏       | 107/483 [00:04<00:11, 32.83it/s]Loading weights:  24%|██▍       | 117/483 [00:04<00:13, 27.18it/s]Loading weights:  28%|██▊       | 133/483 [00:04<00:09, 38.75it/s]Loading weights:  31%|███       | 149/483 [00:04<00:07, 45.97it/s]Loading weights:  32%|███▏      | 155/483 [00:05<00:10, 30.75it/s]Loading weights:  34%|███▍      | 165/483 [00:05<00:08, 36.78it/s]Loading weights:  37%|███▋      | 181/483 [00:06<00:10, 29.07it/s]Loading weights:  41%|████      | 197/483 [00:06<00:08, 34.12it/s]Loading weights:  44%|████▍     | 213/483 [00:06<00:06, 40.58it/s]Loading weights:  47%|████▋     | 229/483 [00:07<00:04, 51.49it/s]Loading weights:  49%|████▉     | 237/483 [00:07<00:05, 45.06it/s]Loading weights:  51%|█████     | 245/483 [00:07<00:06, 36.41it/s]Loading weights:  54%|█████▍    | 261/483 [00:08<00:05, 37.45it/s]Loading weights:  59%|█████▉    | 285/483 [00:08<00:03, 50.84it/s]Loading weights:  61%|██████    | 293/483 [00:08<00:03, 48.86it/s]Loading weights:  64%|██████▍   | 309/483 [00:09<00:04, 41.83it/s]Loading weights:  67%|██████▋   | 325/483 [00:09<00:02, 53.59it/s]Loading weights:  69%|██████▉   | 333/483 [00:09<00:02, 52.55it/s]Loading weights:  71%|███████   | 341/483 [00:09<00:03, 35.91it/s]Loading weights:  76%|███████▌  | 367/483 [00:10<00:02, 55.07it/s]Loading weights:  78%|███████▊  | 375/483 [00:10<00:02, 45.00it/s]Loading weights:  81%|████████  | 389/483 [00:10<00:02, 38.64it/s]Loading weights:  84%|████████▍ | 407/483 [00:11<00:01, 43.07it/s]Loading weights:  87%|████████▋ | 421/483 [00:11<00:01, 45.27it/s]Loading weights:  90%|█████████ | 437/483 [00:11<00:00, 55.25it/s]Loading weights:  92%|█████████▏| 444/483 [00:11<00:00, 56.20it/s]Loading weights:  93%|█████████▎| 451/483 [00:12<00:00, 45.39it/s]Loading weights:  95%|█████████▍| 457/483 [00:12<00:00, 35.44it/s]Loading weights:  97%|█████████▋| 469/483 [00:12<00:00, 37.64it/s]Loading weights: 100%|██████████| 483/483 [00:12<00:00, 38.23it/s]
+[lora] truncated decoder to 22/30 layers
+[lora] on cuda:0: 4.2GiB weights (torch.bfloat16)
+[lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 132 linears  q4=False
+[lora] 1.24 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 1000/8913 loss 0.6290 sel AUC 0.7878  21.0 min  1.26 s/step
+[lora] step 2000/8913 loss 0.5989 sel AUC 0.8280  42.1 min  1.26 s/step
+[lora] step 2971/8913 loss 0.5877 sel AUC 0.8494  62.5 min  1.26 s/step
+[lora] step 3000/8913 loss 0.5467 sel AUC 0.8569  63.5 min  1.27 s/step
+[lora] step 4000/8913 loss 0.4184 sel AUC 0.8605  84.5 min  1.27 s/step
+[lora] step 5000/8913 loss 0.4301 sel AUC 0.8795  105.5 min  1.27 s/step
+[lora] step 5942/8913 loss 0.4133 sel AUC 0.8891  125.3 min  1.26 s/step
+[lora] step 6000/8913 loss 0.2885 sel AUC 0.8864  126.9 min  1.27 s/step
+[lora] step 7000/8913 loss 0.3291 sel AUC 0.8935  148.0 min  1.27 s/step
+[lora] step 8000/8913 loss 0.2667 sel AUC 0.8979  169.0 min  1.27 s/step
+[lora] step 8913/8913 loss 0.2979 sel AUC 0.8988  188.2 min  1.27 s/step
+[lora] best sel AUC 0.8988 at step 8913
+RESULT {"name": "t2_sc3b_d75", "auc": 0.8939, "tpr1": 0.2882, "nov": 0.3112, "S": 0.6026, "sel_auc": 0.8987735333177096, "best_step": 8913, "minutes": 188.6}
+exit=0

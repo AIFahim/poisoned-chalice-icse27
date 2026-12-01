@@ -1,0 +1,11 @@
+  sc3b A (['head', 'mink'], False, False, 0.0)  {'auc': 0.8526, 'tpr1': 0.2132, 'nov': 0.206, 'S': 0.5293, 'cfg': 'A'}
+  sc3b B (['head', 'mink'], False, True, 0.0)  {'auc': 0.8527, 'tpr1': 0.2101, 'nov': 0.203, 'S': 0.5279, 'cfg': 'B'}
+  sc3b C (['head', 'mink'], True, True, 0.0)  {'auc': 0.8547, 'tpr1': 0.2166, 'nov': 0.2096, 'S': 0.5322, 'cfg': 'C'}
+  sc3b D (['head', 'mink'], False, True, 3.0)  {'auc': 0.8469, 'tpr1': 0.2111, 'nov': 0.2042, 'S': 0.5256, 'cfg': 'D'}
+  sc3b E (['head', 'mink'], True, True, 3.0)  {'auc': 0.8479, 'tpr1': 0.2103, 'nov': 0.2041, 'S': 0.526, 'cfg': 'E'}
+  sc3b G (['head'], False, True, 0.0)  {'auc': 0.8474, 'tpr1': 0.2083, 'nov': 0.2024, 'S': 0.5249, 'cfg': 'G'}
+  sc3b H (['head'], False, True, 3.0)  {'auc': 0.8431, 'tpr1': 0.2065, 'nov': 0.2005, 'S': 0.5218, 'cfg': 'H'}
+  sc3b avg(B,D) {'auc': 0.8536, 'tpr1': 0.2163, 'nov': 0.2092, 'S': 0.5314, 'cfg': 'avg(B,D)'}
+  sc3b avg(C,E) {'auc': 0.8556, 'tpr1': 0.222, 'nov': 0.2146, 'S': 0.5351, 'cfg': 'avg(C,E)'}
+  sc3b avg(G,H) {'auc': 0.849, 'tpr1': 0.216, 'nov': 0.2099, 'S': 0.5295, 'cfg': 'avg(G,H)'}
+CV_DONE sc3b

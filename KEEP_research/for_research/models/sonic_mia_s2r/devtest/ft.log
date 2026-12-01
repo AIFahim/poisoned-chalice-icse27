@@ -1,0 +1,45 @@
+[   0.0m] device=cuda dtype=torch.bfloat16 gpus=1 budget=0.6h
+[   0.0m] evaluation CSV: validation.csv  rows=400
+[   0.0m] model from $PC_MODEL_PATH: bigcode/starcoder2-3b
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:  11%|█         | 53/483 [00:00<00:00, 502.31it/s]Loading weights:  22%|██▏       | 104/483 [00:00<00:00, 501.85it/s]Loading weights:  34%|███▎      | 162/483 [00:00<00:00, 530.25it/s]Loading weights:  45%|████▍     | 216/483 [00:00<00:00, 529.24it/s]Loading weights:  57%|█████▋    | 274/483 [00:00<00:00, 544.70it/s]Loading weights:  68%|██████▊   | 329/483 [00:00<00:00, 521.72it/s]Loading weights:  80%|███████▉  | 385/483 [00:00<00:00, 522.13it/s]Loading weights:  91%|█████████ | 438/483 [00:00<00:00, 509.20it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 530.71it/s]
+[   0.1m] model: layers=30 hidden=3072 vocab=49152 dtype=torch.bfloat16 replicas=1
+  [timing] done 64 files in 0.1 min (86 ms/file)
+[   0.2m] labeled: data/train.csv  rows=3000
+[   0.2m] throughput 87 ms/file @1024 -> est 0.08h for 400+3000 files; max_len=1024
+  [eval] done 400 files in 0.5 min (73 ms/file)
+[   0.7m] WROTE sub_ft.csv (400 rows) from stage: zero-shot Min-K%++/Min-K (target only)
+  [labeled] 2003/3000  94 ms/file  eta 1.6 min
+  [labeled] done 3000 files in 3.7 min (74 ms/file)
+[   4.4m] probe hardneg=0.0 seed=0 holdout AUC 0.7241
+[   4.4m] WROTE sub_ft.csv (400 rows) from stage: probe bag (1 fits)
+[   4.5m] probe hardneg=0.0 seed=1 holdout AUC 0.7350
+[   4.5m] WROTE sub_ft.csv (400 rows) from stage: probe bag (2 fits)
+[   4.5m] probe hardneg=0.0 seed=2 holdout AUC 0.7057
+[   4.5m] WROTE sub_ft.csv (400 rows) from stage: probe bag (3 fits)
+[   4.5m] probe hardneg=3.0 seed=0 holdout AUC 0.7058
+[   4.5m] WROTE sub_ft.csv (400 rows) from stage: probe bag (4 fits)
+[   4.5m] probe hardneg=3.0 seed=1 holdout AUC 0.7362
+[   4.5m] WROTE sub_ft.csv (400 rows) from stage: probe bag (5 fits)
+[   4.5m] probe hardneg=3.0 seed=2 holdout AUC 0.6819
+[   4.5m] WROTE sub_ft.csv (400 rows) from stage: probe bag (6 fits)
+[   4.5m] probe selection AUC 0.7440 on 300 held-out rows
+[   4.5m] LoRA config {'epochs': 2, 'max_len': 512, 'depth': 0.5, 'rank': 64, 'lr': 3e-05, 'hardneg': 0.0, 'train_chunk': 'first', 'score_chunks': 1} runs/gpu=1 blend=0.5
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 69/483 [00:00<00:00, 595.34it/s]Loading weights:  37%|███▋      | 181/483 [00:00<00:00, 797.98it/s]Loading weights:  61%|██████    | 293/483 [00:00<00:00, 904.79it/s]Loading weights:  83%|████████▎ | 399/483 [00:00<00:00, 955.87it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 936.34it/s]
+[   4.6m] [gpu0/run0] [lora] truncated decoder to 15/30 layers
+[   4.6m] [gpu0/run0] [lora] on cuda:0: 3.0GiB weights (torch.bfloat16)
+[   4.6m] [gpu0/run0] [lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 90 linears  q4=False
+[   5.5m] [gpu0/run0] [lora] 1.76 s/step -> schedule over 338 of 338 steps (2 epochs)
+[   9.8m] [gpu0/run0] [lora] step 169/338 loss 0.6898 sel AUC 0.6302  5.1 min  1.84 s/step
+[  13.8m] [gpu0/run0] [lora] step 300/338 loss 0.6412 sel AUC 0.6539  9.1 min  1.85 s/step
+[  15.1m] [gpu0/run0] [lora] step 338/338 loss 0.6585 sel AUC 0.6569  10.4 min  1.86 s/step
+[  15.1m] [gpu0/run0] [lora] best sel AUC 0.6569 at step 338
+[  15.4m] LoRA selection AUC 0.6569 (x1 runs) vs probe 0.7440 -> LoRA weight 0.5
+[  15.4m] WROTE sub_ft.csv (400 rows) from stage: blend LoRA 0.5 + probe 0.5
+[  16.9m] ft-probe: embedded 3000+400 files with the adapted target in 1.5 min
+[  17.0m] ft-probe selection AUC 0.7486 (6 fits)
+[  17.0m] ft-probe blend: grid [0.2 0.3 0.5] rule [0.25 0.5  0.25] -> probe/LoRA/ft = [0.22 0.4  0.38]
+[  17.0m] WROTE sub_ft.csv (400 rows) from stage: blend probe/LoRA/ft-probe [0.22 0.4  0.38]
+[  17.0m] STAGE2_DONE
+exit=0

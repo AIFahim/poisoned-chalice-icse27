@@ -1,0 +1,39 @@
+[   0.0m] device=cuda dtype=torch.bfloat16 gpus=1 budget=0.4h
+[   0.0m] evaluation CSV: validation.csv  rows=400
+[   0.0m] model from $PC_MODEL_PATH: bigcode/gpt_bigcode-santacoder
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 36/292 [00:00<00:00, 295.10it/s]Loading weights:  25%|██▍       | 72/292 [00:00<00:00, 329.62it/s]Loading weights:  40%|████      | 118/292 [00:00<00:00, 364.25it/s]Loading weights:  56%|█████▌    | 163/292 [00:00<00:00, 384.47it/s]Loading weights:  69%|██████▉   | 202/292 [00:00<00:00, 381.55it/s]Loading weights:  83%|████████▎ | 241/292 [00:00<00:00, 375.04it/s]Loading weights:  97%|█████████▋| 283/292 [00:00<00:00, 387.43it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 338.59it/s]
+[   0.1m] model: layers=24 hidden=2048 vocab=49157 dtype=torch.bfloat16 replicas=1
+  [timing] done 64 files in 0.1 min (48 ms/file)
+[   0.2m] labeled: data/train.csv  rows=3000
+[   0.2m] throughput 50 ms/file @1024 -> est 0.05h for 400+3000 files; max_len=1024
+  [eval] done 400 files in 0.3 min (41 ms/file)
+[   0.4m] WROTE sub_arch.csv (400 rows) from stage: zero-shot Min-K%++/Min-K (target only)
+  [labeled] 2010/3000  49 ms/file  eta 0.8 min
+  [labeled] done 3000 files in 2.0 min (41 ms/file)
+[   2.5m] probe hardneg=0.0 seed=0 holdout AUC 0.7082
+[   2.6m] WROTE sub_arch.csv (400 rows) from stage: probe bag (1 fits)
+[   2.6m] probe hardneg=0.0 seed=1 holdout AUC 0.6620
+[   2.6m] WROTE sub_arch.csv (400 rows) from stage: probe bag (2 fits)
+[   2.6m] probe hardneg=0.0 seed=2 holdout AUC 0.6376
+[   2.6m] WROTE sub_arch.csv (400 rows) from stage: probe bag (3 fits)
+[   2.6m] probe hardneg=3.0 seed=0 holdout AUC 0.6959
+[   2.6m] WROTE sub_arch.csv (400 rows) from stage: probe bag (4 fits)
+[   2.6m] probe hardneg=3.0 seed=1 holdout AUC 0.6554
+[   2.6m] WROTE sub_arch.csv (400 rows) from stage: probe bag (5 fits)
+[   2.6m] probe hardneg=3.0 seed=2 holdout AUC 0.6270
+[   2.6m] WROTE sub_arch.csv (400 rows) from stage: probe bag (6 fits)
+[   2.6m] probe selection AUC 0.6750 on 300 held-out rows
+[   2.6m] LoRA config {'epochs': 2, 'max_len': 512, 'depth': 0.5, 'rank': 64, 'lr': 3e-05, 'hardneg': 0.0, 'train_chunk': 'first', 'score_chunks': 1} runs/gpu=1 blend=auto
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 48/292 [00:00<00:00, 466.95it/s]Loading weights:  37%|███▋      | 108/292 [00:00<00:00, 486.95it/s]Loading weights:  58%|█████▊    | 168/292 [00:00<00:00, 524.66it/s]Loading weights:  77%|███████▋  | 226/292 [00:00<00:00, 527.27it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 460.87it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 480.08it/s]
+[   2.7m] [gpu0/run0] [lora] truncated decoder to 12/24 layers
+[   2.7m] [gpu0/run0] [lora] on cuda:0: 1.1GiB weights (torch.bfloat16)
+[   2.7m] [gpu0/run0] [lora] targets=['c_attn', 'c_fc', 'c_proj']  wrapped 48 linears  q4=False
+[   3.1m] [gpu0/run0] [lora] 0.77 s/step -> schedule over 338 of 338 steps (2 epochs)
+[   4.9m] [gpu0/run0] [lora] step 169/338 loss 0.6861 sel AUC 0.6651  2.2 min  0.78 s/step
+[   6.6m] [gpu0/run0] [lora] step 300/338 loss 0.6325 sel AUC 0.6813  3.9 min  0.78 s/step
+[   7.1m] [gpu0/run0] [lora] step 338/338 loss 0.6345 sel AUC 0.6812  4.4 min  0.78 s/step
+[   7.1m] [gpu0/run0] [lora] best sel AUC 0.6813 at step 300
+[   7.2m] LoRA selection AUC 0.6813 (x1 runs) vs probe 0.6750 -> LoRA weight 0.7
+[   7.2m] WROTE sub_arch.csv (400 rows) from stage: blend LoRA 0.7 + probe 0.3
+[   7.2m] STAGE2_DONE
+exit=0

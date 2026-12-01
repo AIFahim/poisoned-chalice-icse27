@@ -1,0 +1,34 @@
+NVIDIA L40S
+=== S2 starcoder2-3b start Tue  6 Oct 04:18:44 IST 2026
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:01<10:18,  1.28s/it]Loading weights:   8%|▊         | 37/483 [00:02<00:23, 19.38it/s]Loading weights:  14%|█▍        | 69/483 [00:02<00:13, 31.71it/s]Loading weights:  18%|█▊        | 85/483 [00:03<00:10, 36.25it/s]Loading weights:  19%|█▊        | 90/483 [00:03<00:10, 36.59it/s]Loading weights:  21%|██        | 101/483 [00:03<00:12, 29.93it/s]Loading weights:  26%|██▋       | 127/483 [00:04<00:08, 39.84it/s]Loading weights:  28%|██▊       | 133/483 [00:04<00:10, 32.04it/s]Loading weights:  34%|███▍      | 165/483 [00:05<00:08, 35.74it/s]Loading weights:  37%|███▋      | 181/483 [00:05<00:07, 41.23it/s]Loading weights:  41%|████      | 197/483 [00:06<00:07, 40.15it/s]Loading weights:  44%|████▍     | 213/483 [00:06<00:08, 33.69it/s]Loading weights:  49%|████▉     | 237/483 [00:06<00:05, 46.97it/s]Loading weights:  51%|█████     | 245/483 [00:07<00:05, 46.39it/s]Loading weights:  52%|█████▏    | 252/483 [00:07<00:05, 40.87it/s]Loading weights:  56%|█████▌    | 271/483 [00:07<00:04, 44.72it/s]Loading weights:  57%|█████▋    | 277/483 [00:07<00:04, 46.25it/s]Loading weights:  61%|██████    | 293/483 [00:08<00:05, 33.27it/s]Loading weights:  64%|██████▍   | 311/483 [00:08<00:04, 42.60it/s]Loading weights:  67%|██████▋   | 325/483 [00:09<00:04, 38.73it/s]Loading weights:  74%|███████▎  | 356/483 [00:09<00:01, 66.09it/s]Loading weights:  76%|███████▋  | 369/483 [00:09<00:02, 53.80it/s]Loading weights:  78%|███████▊  | 379/483 [00:10<00:02, 35.20it/s]Loading weights:  81%|████████  | 389/483 [00:10<00:02, 39.60it/s]Loading weights:  84%|████████▍ | 405/483 [00:11<00:02, 36.37it/s]Loading weights:  85%|████████▌ | 411/483 [00:11<00:02, 31.55it/s]Loading weights:  87%|████████▋ | 421/483 [00:11<00:01, 35.06it/s]Loading weights:  88%|████████▊ | 426/483 [00:12<00:02, 25.17it/s]Loading weights:  90%|█████████ | 437/483 [00:12<00:01, 25.41it/s]Loading weights:  94%|█████████▍| 453/483 [00:13<00:01, 26.80it/s]Loading weights: 100%|██████████| 483/483 [00:13<00:00, 36.85it/s]
+[lora] loaded torch.bfloat16  ~4.8B params  free=44GiB
+[lora] truncated decoder to 15/30 layers
+[lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 90 linears  q4=False
+[lora] step 400/3065 loss 0.6566 sel AUC 0.6991  6.0 min  0.88 s/step
+[lora] step 800/3065 loss 0.6266 sel AUC 0.7334  11.9 min  0.88 s/step
+[lora] step 1200/3065 loss 0.6280 sel AUC 0.7602  17.7 min  0.88 s/step
+[lora] step 1600/3065 loss 0.5949 sel AUC 0.7662  23.6 min  0.88 s/step
+[lora] step 2000/3065 loss 0.5788 sel AUC 0.7859  29.4 min  0.88 s/step
+[lora] step 2400/3065 loss 0.5787 sel AUC 0.7868  35.2 min  0.88 s/step
+[lora] step 2800/3065 loss 0.5718 sel AUC 0.7927  41.1 min  0.88 s/step
+[lora] step 3065/3065 loss 0.5606 sel AUC 0.7958  45.0 min  0.88 s/step
+[lora] best sel AUC 0.7958 at step 3065
+LORA_RESULT {"best_auc": 0.7957519039628242, "best_step": 3065, "steps": 3065, "n_steps": 3065, "hist": [[400, 0.6991, 6.0], [800, 0.7334, 11.9], [1200, 0.7602, 17.7], [1600, 0.7662, 23.6], [2000, 0.7859, 29.4], [2400, 0.7868, 35.2], [2800, 0.7927, 41.1], [3065, 0.7958, 45.0]], "minutes": 45.3, "q4": false, "test_auc": 0.8261191565040651, "test_tpr1": 0.17886178861788618}
+=== S2 SmolLM2-1.7B start Tue  6 Oct 05:05:11 IST 2026
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  10%|▉         | 21/218 [00:00<00:01, 196.62it/s]Loading weights:  22%|██▏       | 47/218 [00:00<00:00, 223.74it/s]Loading weights:  32%|███▏      | 70/218 [00:00<00:00, 215.27it/s]Loading weights:  42%|████▏     | 92/218 [00:00<00:00, 207.54it/s]Loading weights:  52%|█████▏    | 113/218 [00:00<00:00, 152.96it/s]Loading weights:  60%|█████▉    | 130/218 [00:00<00:00, 136.84it/s]Loading weights:  68%|██████▊   | 149/218 [00:00<00:00, 142.08it/s]Loading weights:  76%|███████▌  | 165/218 [00:01<00:00, 140.90it/s]Loading weights:  83%|████████▎ | 182/218 [00:01<00:00, 146.79it/s]Loading weights: 100%|██████████| 218/218 [00:01<00:00, 177.12it/s]
+[lora] truncated decoder to 12/24 layers
+[lora] on cuda:0: 1.7GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 84 linears  q4=False
+[lora] step 400/3065 loss 0.6692 sel AUC 0.6393  3.5 min  0.51 s/step
+[lora] step 800/3065 loss 0.6009 sel AUC 0.7078  6.9 min  0.51 s/step
+[lora] step 1200/3065 loss 0.6062 sel AUC 0.7487  10.3 min  0.51 s/step
+[lora] step 1600/3065 loss 0.5754 sel AUC 0.7739  13.7 min  0.51 s/step
+[lora] step 2000/3065 loss 0.5484 sel AUC 0.7822  17.1 min  0.51 s/step
+[lora] step 2400/3065 loss 0.5435 sel AUC 0.7922  20.4 min  0.51 s/step
+[lora] step 2800/3065 loss 0.5423 sel AUC 0.7996  23.8 min  0.51 s/step
+[lora] step 3065/3065 loss 0.5532 sel AUC 0.8003  26.1 min  0.51 s/step
+[lora] best sel AUC 0.8003 at step 3065
+LORA_RESULT {"best_auc": 0.8002839808958306, "best_step": 3065, "steps": 3065, "n_steps": 3065, "hist": [[400, 0.6393, 3.5], [800, 0.7078, 6.9], [1200, 0.7487, 10.3], [1600, 0.7739, 13.7], [2000, 0.7822, 17.1], [2400, 0.7922, 20.4], [2800, 0.7996, 23.8], [3065, 0.8003, 26.1]], "minutes": 26.2, "q4": false, "test_auc": 0.8155081300813007, "test_tpr1": 0.17886178861788618}
+=== LORA_CHAIN_DONE Tue  6 Oct 05:32:16 IST 2026

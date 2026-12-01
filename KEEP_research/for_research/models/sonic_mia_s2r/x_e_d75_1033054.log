@@ -1,0 +1,21 @@
+NVIDIA L40S
+train rows 47522 (members 0.500), selection rows 1518
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 224/291 [00:00<00:00, 1881.14it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1489.21it/s]
+[lora] truncated decoder to 24/32 layers
+[lora] on cuda:0: 9.3GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 168 linears  q4=False
+[lora] 2.15 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 1000/8913 loss 0.4980 sel AUC 0.8417  36.2 min  2.19 s/step
+[lora] step 2000/8913 loss 0.5047 sel AUC 0.8709  72.8 min  2.20 s/step
+[lora] step 2971/8913 loss 0.4617 sel AUC 0.8942  108.4 min  2.20 s/step
+[lora] step 3000/8913 loss 0.3827 sel AUC 0.8953  110.4 min  2.22 s/step
+[lora] step 4000/8913 loss 0.2726 sel AUC 0.9050  146.9 min  2.21 s/step
+[lora] step 5000/8913 loss 0.2583 sel AUC 0.9089  183.5 min  2.21 s/step
+[lora] step 5942/8913 loss 0.2490 sel AUC 0.9169  218.0 min  2.20 s/step
+[lora] step 6000/8913 loss 0.0773 sel AUC 0.9177  221.0 min  2.21 s/step
+[lora] step 7000/8913 loss 0.1195 sel AUC 0.9126  257.5 min  2.21 s/step
+[lora] step 8000/8913 loss 0.0807 sel AUC 0.9147  294.1 min  2.21 s/step
+[lora] step 8913/8913 loss 0.1006 sel AUC 0.9162  327.6 min  2.21 s/step
+[lora] best sel AUC 0.9177 at step 6000
+RESULT {"name": "ds67_d75", "auc": 0.9164, "tpr1": 0.3518, "nov": 0.3516, "S": 0.634, "sel_auc": 0.9176765704068258, "best_step": 6000, "minutes": 328.6}
+exit=0

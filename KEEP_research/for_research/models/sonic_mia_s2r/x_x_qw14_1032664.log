@@ -1,0 +1,21 @@
+NVIDIA L40S
+train rows 47522 (members 0.500), selection rows 1518
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   4%|▍         | 25/579 [00:00<00:02, 237.70it/s]Loading weights:   8%|▊         | 49/579 [00:00<00:03, 155.64it/s]Loading weights:  12%|█▏        | 67/579 [00:00<00:03, 145.50it/s]Loading weights:  15%|█▌        | 88/579 [00:00<00:03, 153.33it/s]Loading weights:  20%|█▉        | 114/579 [00:00<00:02, 181.75it/s]Loading weights:  23%|██▎       | 134/579 [00:00<00:03, 138.09it/s]Loading weights:  26%|██▌       | 150/579 [00:01<00:03, 130.35it/s]Loading weights:  28%|██▊       | 165/579 [00:01<00:03, 121.51it/s]Loading weights:  31%|███▏      | 181/579 [00:01<00:03, 117.34it/s]Loading weights:  34%|███▎      | 194/579 [00:01<00:03, 112.72it/s]Loading weights:  36%|███▌      | 206/579 [00:01<00:03, 96.23it/s] Loading weights:  39%|███▉      | 227/579 [00:01<00:03, 114.93it/s]Loading weights:  44%|████▎     | 252/579 [00:01<00:02, 140.77it/s]Loading weights:  47%|████▋     | 272/579 [00:01<00:02, 151.12it/s]Loading weights:  50%|████▉     | 288/579 [00:02<00:02, 130.09it/s]Loading weights:  52%|█████▏    | 302/579 [00:02<00:02, 131.24it/s]Loading weights:  55%|█████▍    | 316/579 [00:02<00:03, 85.01it/s] Loading weights:  56%|█████▋    | 327/579 [00:02<00:02, 87.54it/s]Loading weights:  58%|█████▊    | 338/579 [00:02<00:02, 85.36it/s]Loading weights:  61%|██████▏   | 355/579 [00:02<00:02, 96.94it/s]Loading weights:  63%|██████▎   | 366/579 [00:03<00:02, 79.89it/s]Loading weights:  66%|██████▌   | 380/579 [00:03<00:02, 91.45it/s]Loading weights:  68%|██████▊   | 391/579 [00:03<00:02, 80.03it/s]Loading weights:  70%|███████   | 406/579 [00:03<00:01, 91.42it/s]Loading weights:  73%|███████▎  | 421/579 [00:03<00:01, 103.31it/s]Loading weights:  75%|███████▍  | 433/579 [00:03<00:01, 98.60it/s] Loading weights:  77%|███████▋  | 444/579 [00:03<00:01, 100.82it/s]Loading weights:  80%|███████▉  | 463/579 [00:04<00:00, 123.22it/s]Loading weights:  85%|████████▌ | 494/579 [00:04<00:00, 170.60it/s]Loading weights:  89%|████████▊ | 513/579 [00:04<00:00, 131.78it/s]Loading weights:  91%|█████████▏| 529/579 [00:04<00:00, 121.59it/s]Loading weights:  94%|█████████▍| 543/579 [00:04<00:00, 112.75it/s]Loading weights:  98%|█████████▊| 570/579 [00:04<00:00, 145.57it/s]Loading weights: 100%|██████████| 579/579 [00:04<00:00, 120.82it/s]
+[lora] truncated decoder to 24/48 layers
+[lora] on cuda:0: 13.8GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 168 linears  q4=False
+[lora] 2.85 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 1000/8913 loss 0.4237 sel AUC 0.8797  48.4 min  2.93 s/step
+[lora] step 2000/8913 loss 0.4498 sel AUC 0.8987  97.5 min  2.94 s/step
+[lora] step 2971/8913 loss 0.3840 sel AUC 0.9187  145.0 min  2.94 s/step
+[lora] step 3000/8913 loss 0.2985 sel AUC 0.9180  147.4 min  2.96 s/step
+[lora] step 4000/8913 loss 0.1793 sel AUC 0.9188  196.2 min  2.95 s/step
+[lora] step 5000/8913 loss 0.1880 sel AUC 0.9197  245.1 min  2.95 s/step
+[lora] step 5942/8913 loss 0.2021 sel AUC 0.9219  291.0 min  2.94 s/step
+[lora] step 6000/8913 loss 0.0435 sel AUC 0.9216  294.9 min  2.95 s/step
+[lora] step 7000/8913 loss 0.0304 sel AUC 0.9128  343.6 min  2.95 s/step
+[lora] step 8000/8913 loss 0.0373 sel AUC 0.9146  392.3 min  2.95 s/step
+[lora] step 8913/8913 loss 0.0225 sel AUC 0.9158  436.7 min  2.94 s/step
+[lora] best sel AUC 0.9219 at step 5942
+RESULT {"name": "qw14_icse", "auc": 0.9363, "tpr1": 0.3959, "nov": 0.3969, "S": 0.6666, "sel_auc": 0.9219123505976095, "best_step": 5942, "minutes": 437.7}
+exit=0

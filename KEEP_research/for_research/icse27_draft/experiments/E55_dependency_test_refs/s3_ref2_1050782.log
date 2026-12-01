@@ -1,0 +1,14 @@
+  target rich + fsd, no ref (20k)    AUC 0.6864  TPR1 0.069  S 0.3738
+  (a) cl34 alone, no target          AUC 0.7879  TPR1 0.157  S 0.4697
+  (b) target + diff cl34             AUC 0.8748  TPR1 0.282  S 0.5784
+  (a) qw32 alone, no target          AUC 0.6607  TPR1 0.055  S 0.3553
+  (b) target + diff qw32             AUC 0.7214  TPR1 0.100  S 0.4113
+  (a) ds33 alone, no target          AUC 0.5817  TPR1 0.035  S 0.3066
+  (b) target + diff ds33             AUC 0.6952  TPR1 0.075  S 0.3830
+  (a) qw14 alone, no target          AUC 0.6466  TPR1 0.050  S 0.3452
+  (b) target + diff qw14             AUC 0.7082  TPR1 0.104  S 0.4033
+  (a) ds67 alone, no target          AUC 0.5784  TPR1 0.038  S 0.3081
+  (b) target + diff ds67             AUC 0.6879  TPR1 0.054  S 0.3683
+  (a) all 5 refs, no target          AUC 0.8398  TPR1 0.232  S 0.5399
+  (b) target + diff all 5            AUC 0.8802  TPR1 0.279  S 0.5786
+exit=0

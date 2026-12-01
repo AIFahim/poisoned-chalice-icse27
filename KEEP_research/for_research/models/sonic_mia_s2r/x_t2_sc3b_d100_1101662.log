@@ -1,0 +1,22 @@
+NVIDIA L40S
+train rows 47522 (members 0.500), selection rows 1518
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 126/483 [00:00<00:00, 1259.56it/s]Loading weights:  53%|█████▎    | 255/483 [00:00<00:00, 1267.56it/s]Loading weights:  81%|████████  | 389/483 [00:00<00:00, 1293.41it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 1284.08it/s]
+[lora] on cuda:0: 5.6GiB weights (torch.bfloat16)
+[lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 180 linears  q4=False
+[lora] 1.67 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 1000/8913 loss 0.6309 sel AUC 0.7753  28.2 min  1.71 s/step
+[lora] step 2000/8913 loss 0.6133 sel AUC 0.8132  56.7 min  1.71 s/step
+[lora] step 2971/8913 loss 0.5529 sel AUC 0.8425  84.4 min  1.71 s/step
+[lora] step 3000/8913 loss 0.5354 sel AUC 0.8382  85.8 min  1.72 s/step
+[lora] step 4000/8913 loss 0.4407 sel AUC 0.8555  114.3 min  1.72 s/step
+[lora] step 5000/8913 loss 0.4443 sel AUC 0.8776  142.8 min  1.72 s/step
+[lora] step 5942/8913 loss 0.4215 sel AUC 0.8845  169.7 min  1.72 s/step
+[lora] step 6000/8913 loss 0.3076 sel AUC 0.8853  171.8 min  1.72 s/step
+[lora] step 7000/8913 loss 0.3100 sel AUC 0.8884  200.3 min  1.72 s/step
+[lora] step 8000/8913 loss 0.2662 sel AUC 0.8923  228.8 min  1.72 s/step
+[lora] step 8913/8913 loss 0.2857 sel AUC 0.8950  254.8 min  1.72 s/step
+[lora] best sel AUC 0.8950 at step 8913
+RESULT {"name": "t2_sc3b_d100", "auc": 0.8943, "tpr1": 0.3069, "nov": 0.3073, "S": 0.6008, "sel_auc": 0.8950359780919893, "best_step": 8913, "minutes": 255.4}
+exit=0

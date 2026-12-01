@@ -1,0 +1,11 @@
+FSE rows 652499 columns ['content', 'membership', 'lang', 'split', 'hn']
+split    test   train
+lang                 
+go      19938  124645
+java    19987  114546
+python  19915   99572
+ruby    19776   58501
+rust    19842  155777
+train: 49040 rows, exact content also in FSE: 0
+validation: 5000 rows, exact content also in FSE: 0
+exit=0

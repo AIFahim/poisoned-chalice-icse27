@@ -1,0 +1,43 @@
+[   0.0m] device=cuda dtype=torch.bfloat16 gpus=1 budget=0.5h
+[   0.0m] evaluation CSV: validation.csv  rows=400
+[   0.0m] model from $PC_MODEL_PATH: bigcode/starcoder2-3b
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   8%|▊         | 37/483 [00:00<00:01, 364.14it/s]Loading weights:  21%|██        | 101/483 [00:00<00:00, 471.36it/s]Loading weights:  31%|███       | 149/483 [00:00<00:00, 473.08it/s]Loading weights:  44%|████▍     | 212/483 [00:00<00:00, 526.93it/s]Loading weights:  55%|█████▍    | 265/483 [00:00<00:00, 513.07it/s]Loading weights:  66%|██████▌   | 319/483 [00:00<00:00, 521.12it/s]Loading weights:  77%|███████▋  | 372/483 [00:00<00:00, 523.12it/s]Loading weights:  88%|████████▊ | 425/483 [00:00<00:00, 520.25it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 517.14it/s]
+[   0.1m] model: layers=30 hidden=3072 vocab=49152 dtype=torch.bfloat16 replicas=1
+  [timing] done 64 files in 0.1 min (85 ms/file)
+[   0.2m] labeled: data/train.csv  rows=3000
+[   0.2m] throughput 86 ms/file @1024 -> est 0.08h for 400+3000 files; max_len=1024
+  [eval] done 400 files in 0.5 min (73 ms/file)
+[   0.7m] WROTE sub_st.csv (400 rows) from stage: zero-shot Min-K%++/Min-K (target only)
+  [labeled] 2003/3000  94 ms/file  eta 1.6 min
+  [labeled] done 3000 files in 3.8 min (75 ms/file)
+[   4.5m] probe hardneg=0.0 seed=0 holdout AUC 0.7241
+[   4.5m] WROTE sub_st.csv (400 rows) from stage: probe bag (1 fits)
+[   4.5m] probe hardneg=0.0 seed=1 holdout AUC 0.7350
+[   4.5m] WROTE sub_st.csv (400 rows) from stage: probe bag (2 fits)
+[   4.6m] probe hardneg=0.0 seed=2 holdout AUC 0.7057
+[   4.6m] WROTE sub_st.csv (400 rows) from stage: probe bag (3 fits)
+[   4.6m] probe hardneg=3.0 seed=0 holdout AUC 0.7058
+[   4.6m] WROTE sub_st.csv (400 rows) from stage: probe bag (4 fits)
+[   4.6m] probe hardneg=3.0 seed=1 holdout AUC 0.7362
+[   4.6m] WROTE sub_st.csv (400 rows) from stage: probe bag (5 fits)
+[   4.6m] probe hardneg=3.0 seed=2 holdout AUC 0.6819
+[   4.6m] WROTE sub_st.csv (400 rows) from stage: probe bag (6 fits)
+[   4.6m] probe selection AUC 0.7440 on 300 held-out rows
+[   4.6m] LoRA config {'epochs': 3, 'max_len': 512, 'depth': 0.5, 'rank': 128, 'lr': 5e-05, 'hardneg': 0.0, 'train_chunk': 'first', 'score_chunks': 1} runs/gpu=1 blend=auto
+[   4.6m] LoRA: reserve 11 min for scoring 700 files; training budget 15 min
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 85/483 [00:00<00:00, 820.73it/s]Loading weights:  38%|███▊      | 183/483 [00:00<00:00, 898.30it/s]Loading weights:  61%|██████    | 295/483 [00:00<00:00, 972.83it/s]Loading weights:  84%|████████▍ | 405/483 [00:00<00:00, 1005.38it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 1026.70it/s]
+[   4.6m] [gpu0/run0] [lora] truncated decoder to 15/30 layers
+[   4.7m] [gpu0/run0] [lora] on cuda:0: 3.0GiB weights (torch.bfloat16)
+[   4.7m] [gpu0/run0] [lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 90 linears  q4=False
+[   5.6m] [gpu0/run0] [lora] 1.82 s/step -> schedule over 320 of 507 steps (3 epochs)
+[  10.0m] [gpu0/run0] [lora] step 169/507 loss 0.7028 sel AUC 0.6704  5.2 min  1.90 s/step
+[  14.2m] [gpu0/run0] [lora] step 300/507 loss 0.6071 sel AUC 0.7077  9.4 min  1.90 s/step
+[  14.5m] [gpu0/run0] [lora] step 307/507 loss 0.5999 sel AUC 0.7077  9.8 min  1.93 s/step
+[  14.5m] [gpu0/run0] [lora] wall-clock budget reached -> stopping
+[  14.5m] [gpu0/run0] [lora] best sel AUC 0.7077 at step 307
+[  14.9m] LoRA selection AUC 0.7077 (x1 runs) vs probe 0.7440 -> LoRA weight 0.3
+[  14.9m] WROTE sub_st.csv (400 rows) from stage: blend LoRA 0.3 + probe 0.7
+[  14.9m] STAGE2_DONE
+exit=0

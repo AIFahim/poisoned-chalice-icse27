@@ -1,0 +1,36 @@
+[   0.0m] device=cuda dtype=torch.bfloat16 gpus=1 budget=0.5h
+[   0.0m] evaluation CSV: validation.csv  rows=400
+[   0.0m] model from $PC_MODEL_PATH: bigcode/starcoder2-3b
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:00<00:48,  9.95it/s]Loading weights:  16%|█▋        | 79/483 [00:00<00:00, 452.16it/s]Loading weights:  26%|██▌       | 124/483 [00:00<00:00, 398.99it/s]Loading weights:  37%|███▋      | 181/483 [00:00<00:00, 408.22it/s]Loading weights:  48%|████▊     | 231/483 [00:00<00:00, 425.79it/s]Loading weights:  57%|█████▋    | 277/483 [00:00<00:00, 424.95it/s]Loading weights:  69%|██████▉   | 335/483 [00:00<00:00, 459.07it/s]Loading weights:  79%|███████▉  | 382/483 [00:00<00:00, 438.17it/s]Loading weights:  90%|█████████ | 437/483 [00:01<00:00, 445.40it/s]Loading weights: 100%|██████████| 483/483 [00:01<00:00, 431.36it/s]
+[   0.1m] model: layers=30 hidden=3072 vocab=49152 dtype=torch.bfloat16 replicas=1
+  [timing] done 64 files in 0.0 min (29 ms/file)
+[   0.2m] labeled: data/train.csv  rows=3000
+[   0.2m] throughput 30 ms/file @1024 -> est 0.03h for 400+3000 files; max_len=1024
+  [eval] done 400 files in 0.2 min (23 ms/file)
+[   0.3m] WROTE sub_dev.csv (400 rows) from stage: zero-shot Min-K%++/Min-K (target only)
+  [labeled] 2003/3000  33 ms/file  eta 0.6 min
+  [labeled] done 3000 files in 1.2 min (24 ms/file)
+[   1.6m] probe hardneg=0.0 seed=0 holdout AUC 0.7241
+[   1.6m] WROTE sub_dev.csv (400 rows) from stage: probe bag (1 fits)
+[   1.6m] probe hardneg=0.0 seed=1 holdout AUC 0.7350
+[   1.6m] WROTE sub_dev.csv (400 rows) from stage: probe bag (2 fits)
+[   1.6m] probe hardneg=0.0 seed=2 holdout AUC 0.7057
+[   1.6m] WROTE sub_dev.csv (400 rows) from stage: probe bag (3 fits)
+[   1.6m] probe hardneg=3.0 seed=0 holdout AUC 0.7058
+[   1.6m] WROTE sub_dev.csv (400 rows) from stage: probe bag (4 fits)
+[   1.6m] probe hardneg=3.0 seed=1 holdout AUC 0.7362
+[   1.6m] WROTE sub_dev.csv (400 rows) from stage: probe bag (5 fits)
+[   1.6m] probe hardneg=3.0 seed=2 holdout AUC 0.6819
+[   1.6m] WROTE sub_dev.csv (400 rows) from stage: probe bag (6 fits)
+[   1.6m] probe selection AUC 0.7440 on 300 held-out rows
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:00<01:05,  7.37it/s]Loading weights:  18%|█▊        | 85/483 [00:00<00:00, 412.48it/s]Loading weights:  31%|███       | 149/483 [00:00<00:00, 477.14it/s]Loading weights:  44%|████▍     | 213/483 [00:00<00:00, 504.07it/s]Loading weights:  55%|█████▍    | 265/483 [00:00<00:00, 393.51it/s]Loading weights:  67%|██████▋   | 325/483 [00:00<00:00, 443.87it/s]Loading weights:  81%|████████  | 389/483 [00:00<00:00, 456.08it/s]Loading weights:  94%|█████████▍| 453/483 [00:01<00:00, 480.69it/s]Loading weights: 100%|██████████| 483/483 [00:01<00:00, 462.71it/s]
+[   1.7m] [gpu0] [lora] truncated decoder to 15/30 layers
+[   1.7m] [gpu0] [lora] on cuda:0: 3.0GiB weights (torch.bfloat16)
+[   1.7m] [gpu0] [lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 90 linears  q4=False
+[   4.1m] [gpu0] [lora] step 169/169 loss 0.6826 sel AUC 0.6115  2.3 min  0.84 s/step
+[   4.1m] [gpu0] [lora] best sel AUC 0.6115 at step 169
+[   4.2m] LoRA selection AUC 0.6115 (x1 runs) vs probe 0.7440 -> LoRA weight 0.0
+[   4.2m] STAGE2_DONE
+exit=0

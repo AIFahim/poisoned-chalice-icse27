@@ -1,0 +1,17 @@
+GPU 0: NVIDIA L40S (UUID: GPU-d38b0d8a-83d7-e5bd-2dd5-9d90624cb3eb)
+== sc3b_r2: train 49040  val labeled 2500  ref-attack k>0 members: 54/1225
+  ref:loss                           AUC 0.5599  TPR@1% 0.0131  nov 0.0029  S 0.2814
+  ref:mink20                         AUC 0.5652  TPR@1% 0.0131  nov 0.0035  S 0.2843
+  ref:minkpp20                       AUC 0.5847  TPR@1% 0.0253  nov 0.0129  S 0.2988
+  ref:zlib                           AUC 0.5823  TPR@1% 0.0196  nov 0.0110  S 0.2967
+  R2 T bag3                          AUC 0.8618  TPR@1% 0.1804  nov 0.1818  S 0.5218
+  R2 T+hardneg3 bag3                 AUC 0.8504  TPR@1% 0.2163  nov 0.2143  S 0.5324
+  R2 T+hardneg6 bag3                 AUC 0.8459  TPR@1% 0.1804  nov 0.1884  S 0.5171
+  R2 T+hardneg1 bag3                 AUC 0.8616  TPR@1% 0.1869  nov 0.1867  S 0.5242
+  R2 avg(T,TH3)                      AUC 0.8598  TPR@1% 0.1951  nov 0.2251  S 0.5424
+  R2 head+mean+mink T+H3             AUC 0.8615  TPR@1% 0.2049  nov 0.2031  S 0.5323
+  R2 T+H3 train-only                 AUC 0.8457  TPR@1% 0.2065  nov 0.2080  S 0.5268
+  R2 T+H3 bag5                       AUC 0.8598  TPR@1% 0.2596  nov 0.2590  S 0.5594
+  R2 T+H3 h2048                      AUC 0.8510  TPR@1% 0.2343  nov 0.2292  S 0.5401
+keys ['T', 'T3p', 'T5', 'TH1', 'TH3', 'TH6', 'Th2k', 'Tnoval']
+== sc3b_r2 done in 28.7 min

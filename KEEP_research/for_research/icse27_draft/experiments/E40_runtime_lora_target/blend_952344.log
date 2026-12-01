@@ -1,0 +1,5 @@
+probe         AUC 0.8725 TPR@1% 0.2683 nov 0.2720 S 0.5722
+lora          AUC 0.8261 TPR@1% 0.1789 nov 0.1841 S 0.5051
+blend lora 0.3 AUC 0.8780 TPR@1% 0.3154 nov 0.3191 S 0.5986
+blend lora 0.5 AUC 0.8715 TPR@1% 0.3154 nov 0.3207 S 0.5961
+blend lora 0.7 AUC 0.8573 TPR@1% 0.2976 nov 0.2935 S 0.5754

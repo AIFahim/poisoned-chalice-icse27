@@ -1,0 +1,33 @@
+NVIDIA A100-PCIE-40GB
+train rows 107522 (members 0.361), selection rows 1518
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 7809.45it/s]
+[lora] truncated decoder to 15/30 layers
+[lora] on cuda:0: 3.7GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 105 linears  q4=False
+[lora] 1.04 s/step -> schedule over 20163 of 20163 steps (3 epochs)
+[lora] step 1000/20163 loss 0.5777 sel AUC 0.7596  18.1 min  1.07 s/step
+[lora] step 2000/20163 loss 0.6813 sel AUC 0.4959  35.9 min  1.07 s/step
+[lora] step 3000/20163 loss 0.6582 sel AUC 0.5004  53.7 min  1.07 s/step
+[lora] step 4000/20163 loss 0.6421 sel AUC 0.5247  71.5 min  1.07 s/step
+[lora] step 5000/20163 loss 0.6362 sel AUC 0.5559  89.3 min  1.07 s/step
+[lora] step 6000/20163 loss 0.6329 sel AUC 0.5811  107.0 min  1.07 s/step
+[lora] step 6721/20163 loss 0.6392 sel AUC 0.5641  119.9 min  1.07 s/step
+[lora] step 7000/20163 loss 0.6492 sel AUC 0.5692  125.1 min  1.07 s/step
+[lora] step 8000/20163 loss 0.6328 sel AUC 0.5690  142.9 min  1.07 s/step
+[lora] step 9000/20163 loss 0.6471 sel AUC 0.5790  160.7 min  1.07 s/step
+[lora] step 10000/20163 loss 0.6448 sel AUC 0.5779  178.5 min  1.07 s/step
+[lora] step 11000/20163 loss 0.6300 sel AUC 0.6038  196.3 min  1.07 s/step
+[lora] step 12000/20163 loss 0.6220 sel AUC 0.5892  214.1 min  1.07 s/step
+[lora] step 13000/20163 loss 0.6278 sel AUC 0.6122  231.9 min  1.07 s/step
+[lora] step 13442/20163 loss 0.6245 sel AUC 0.5916  240.0 min  1.07 s/step
+[lora] step 14000/20163 loss 0.6046 sel AUC 0.6067  250.1 min  1.07 s/step
+[lora] step 15000/20163 loss 0.6036 sel AUC 0.6118  267.9 min  1.07 s/step
+[lora] step 16000/20163 loss 0.5756 sel AUC 0.6120  285.7 min  1.07 s/step
+[lora] step 17000/20163 loss 0.5950 sel AUC 0.6204  303.6 min  1.07 s/step
+[lora] step 18000/20163 loss 0.6156 sel AUC 0.6139  321.4 min  1.07 s/step
+[lora] step 19000/20163 loss 0.6090 sel AUC 0.6224  339.2 min  1.07 s/step
+[lora] step 20000/20163 loss 0.6036 sel AUC 0.6269  357.1 min  1.07 s/step
+[lora] step 20163/20163 loss 0.5910 sel AUC 0.6259  360.3 min  1.07 s/step
+[lora] best sel AUC 0.7596 at step 1000
+RESULT {"name": "t3_mel4b_kd60", "auc": 0.7503, "tpr1": 0.0939, "nov": 0.0943, "S": 0.4223, "sel_auc": 0.7596472497808331, "best_step": 1000, "minutes": 360.6}
+exit=0

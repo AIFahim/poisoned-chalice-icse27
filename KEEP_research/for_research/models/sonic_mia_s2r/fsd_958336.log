@@ -1,0 +1,13 @@
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:00<01:08,  7.02it/s]Loading weights:   8%|▊         | 39/483 [00:00<00:02, 188.47it/s]Loading weights:  13%|█▎        | 61/483 [00:00<00:02, 177.89it/s]Loading weights:  18%|█▊        | 87/483 [00:00<00:02, 191.69it/s]Loading weights:  24%|██▍       | 117/483 [00:00<00:01, 205.61it/s]Loading weights:  29%|██▉       | 139/483 [00:00<00:01, 198.39it/s]Loading weights:  35%|███▍      | 167/483 [00:00<00:01, 202.01it/s]Loading weights:  41%|████      | 197/483 [00:01<00:01, 216.28it/s]Loading weights:  45%|████▌     | 219/483 [00:01<00:01, 192.85it/s]Loading weights:  51%|█████     | 245/483 [00:01<00:01, 195.30it/s]Loading weights:  57%|█████▋    | 277/483 [00:01<00:00, 220.92it/s]Loading weights:  64%|██████▍   | 309/483 [00:01<00:00, 204.88it/s]Loading weights:  73%|███████▎  | 351/483 [00:01<00:00, 254.52it/s]Loading weights:  78%|███████▊  | 379/483 [00:01<00:00, 234.09it/s]Loading weights:  84%|████████▍ | 405/483 [00:01<00:00, 205.42it/s]Loading weights:  88%|████████▊ | 427/483 [00:02<00:00, 178.93it/s]Loading weights:  94%|█████████▍| 453/483 [00:02<00:00, 180.56it/s]Loading weights:  98%|█████████▊| 472/483 [00:02<00:00, 181.47it/s]Loading weights: 100%|██████████| 483/483 [00:02<00:00, 200.60it/s]
+[fsd] epoch 0 loss 1.2114 3.7 min
+[fsd] epoch 1 loss 1.1614 7.3 min
+[fsd] train done 45.0 min
+[fsd] validation done 48.9 min
+FSD_DONE
+Traceback (most recent call last):
+  File "/home/people/25275311/mia/src/s2_cv_rich.py", line 45, in <module>
+    used = np.load(os.environ["FSD_PREFIX"] + "_fsd_used.npy"); lab[used] = False
+                                                                ~~~^^^^^^
+ValueError: assignment destination is read-only

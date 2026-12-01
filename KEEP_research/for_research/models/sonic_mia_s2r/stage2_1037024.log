@@ -1,0 +1,6 @@
+NVIDIA A100-PCIE-40GB, 40960 MiB
+16
+               total        used        free      shared  buff/cache   available
+Mem:             376          49          63           3         270         327
+/var/spool/slurm/d/job1037024/slurm_script: line 15: /usr/bin/time: No such file or directory
+exit=127

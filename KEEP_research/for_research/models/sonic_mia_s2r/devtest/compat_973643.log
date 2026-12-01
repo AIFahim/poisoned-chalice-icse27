@@ -1,0 +1,54 @@
+transformers 4.48.3
+[   0.0m] device=cuda dtype=torch.bfloat16 gpus=1 budget=0.7h
+[   0.0m] evaluation CSV: validation.csv  rows=400
+[   0.0m] model from $PC_MODEL_PATH: bigcode/starcoder2-3b
+You are offline and the cache for model files in Transformers v4.22.0 has been updated while your local cache seems to be the one of a previous version. It is very likely that all your calls to any `from_pretrained()` method will fail. Remove the offline mode and enable internet connection to have your cache be updated automatically, then you can go back to offline mode.
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+[   0.3m] model: layers=30 hidden=3072 vocab=49152 dtype=torch.bfloat16 replicas=1
+  [timing] done 64 files in 0.0 min (36 ms/file)
+[   0.3m] labeled: data/train.csv  rows=3000
+[   0.3m] labeled: dropped 0 rows that are also in the evaluation manifest
+[   0.3m] throughput 37 ms/file @1024 -> est 0.04h for 400+3000 files; max_len=1024
+  [eval] done 400 files in 0.2 min (23 ms/file)
+[   0.5m] WROTE sub_compat.csv (400 rows) from stage: zero-shot Min-K%++/Min-K (target only)
+  [labeled] 2003/3000  33 ms/file  eta 0.5 min
+  [labeled] done 3000 files in 1.2 min (24 ms/file)
+[   1.7m] probe hardneg=0.0 seed=0 holdout AUC 0.7202
+[   1.7m] WROTE sub_compat.csv (400 rows) from stage: probe bag (1 fits)
+[   1.7m] probe hardneg=0.0 seed=1 holdout AUC 0.7368
+[   1.7m] WROTE sub_compat.csv (400 rows) from stage: probe bag (2 fits)
+[   1.7m] probe hardneg=0.0 seed=2 holdout AUC 0.7032
+[   1.7m] WROTE sub_compat.csv (400 rows) from stage: probe bag (3 fits)
+[   1.8m] probe hardneg=3.0 seed=0 holdout AUC 0.7040
+[   1.8m] WROTE sub_compat.csv (400 rows) from stage: probe bag (4 fits)
+[   1.8m] probe hardneg=3.0 seed=1 holdout AUC 0.7420
+[   1.8m] WROTE sub_compat.csv (400 rows) from stage: probe bag (5 fits)
+[   1.8m] probe hardneg=3.0 seed=2 holdout AUC 0.6903
+[   1.8m] WROTE sub_compat.csv (400 rows) from stage: probe bag (6 fits)
+[   1.8m] probe selection AUC 0.7412 on 300 held-out rows
+[   1.8m] LoRA config {'epochs': 2, 'max_len': 512, 'depth': 0.5, 'rank': 64, 'lr': 3e-05, 'hardneg': 0.0, 'train_chunk': 'first', 'score_chunks': 1} runs/gpu=1 blend=auto
+[   1.8m] LoRA: reserve 10 min for scoring 700 files; training budget 30 min
+[   1.8m] [gpu0/run0] [lora] truncated decoder to 15/30 layers
+[   1.8m] [gpu0/run0] [lora] on cuda:0: 3.0GiB weights (torch.bfloat16)
+[   1.8m] [gpu0/run0] [lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 90 linears  q4=False
+[   2.1m] [gpu0/run0] [lora] 0.55 s/step -> schedule over 338 of 338 steps (2 epochs)
+[   3.5m] [gpu0/run0] [lora] step 169/338 loss 0.6831 sel AUC 0.6346  1.6 min  0.58 s/step
+[   4.8m] [gpu0/run0] [lora] step 300/338 loss 0.6464 sel AUC 0.6560  2.9 min  0.59 s/step
+[   5.2m] [gpu0/run0] [lora] step 338/338 loss 0.6652 sel AUC 0.6565  3.3 min  0.59 s/step
+[   5.2m] [gpu0/run0] [lora] best sel AUC 0.6565 at step 338
+[   5.3m] LoRA selection AUC 0.6565 (x1 runs) vs probe 0.7412 -> LoRA weight 0.0
+[   5.3m] GPU free before reference: 43.8 GiB
+[   5.3m] reference model deepseek-ai/deepseek-coder-6.7b-base: training budget 21 min
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.60s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.27s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.32s/it]
+[   5.4m] [ref0] [lora] truncated decoder to 16/32 layers
+[   5.5m] [ref0] [lora] on cuda:0: 6.3GiB weights (torch.bfloat16)
+[   5.5m] [ref0] [lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 112 linears  q4=False
+[   5.9m] [ref0] [lora] 0.69 s/step -> schedule over 338 of 338 steps (2 epochs)
+[   7.6m] [ref0] [lora] step 169/338 loss 0.6261 sel AUC 0.6937  2.2 min  0.71 s/step
+[   9.1m] [ref0] [lora] step 300/338 loss 0.4969 sel AUC 0.7453  3.7 min  0.72 s/step
+[   9.6m] [ref0] [lora] step 338/338 loss 0.4854 sel AUC 0.7474  4.2 min  0.72 s/step
+[   9.6m] [ref0] [lora] best sel AUC 0.7474 at step 338
+[   9.8m] reference deepseek-ai/deepseek-coder-6.7b-base sel AUC 0.7474 vs current 0.7412; grid [(0.0, 0.8751), (0.25, 0.9451), (0.4, 0.9721), (0.5, 0.9904), (0.6, 0.9987), (0.75, 1.0102)] -> weight 0.75
+[   9.8m] WROTE sub_compat.csv (400 rows) from stage: target + 1 reference(s) (last deepseek-ai/deepseek-coder-6.7b-base, w 0.75)
+[   9.8m] STAGE2_DONE
+exit=0

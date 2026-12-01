@@ -1,0 +1,7 @@
+  fsd only                           AUC 0.6494  TPR1 0.038  S 0.3409
+  scalars + fsd                      AUC 0.6662  TPR1 0.045  S 0.3536
+  all (no fsd) + ref2                AUC 0.7464  TPR1 0.085  S 0.4189
+  all + fsd + ref2                   AUC 0.7595  TPR1 0.101  S 0.4279
+  all + fsd + ref4                   AUC 0.7644  TPR1 0.097  S 0.4287
+  all + fsd (no ref)                 AUC 0.6979  TPR1 0.067  S 0.3792
+exit=0

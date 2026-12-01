@@ -1,0 +1,20 @@
+NVIDIA A100-PCIE-40GB
+train rows 47522 (members 0.500), selection rows 1518
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights:   5%|▌         | 14/273 [00:00<00:02, 123.50it/s]Loading weights:  10%|▉         | 27/273 [00:00<00:02, 120.82it/s]Loading weights:  15%|█▍        | 40/273 [00:00<00:02, 95.93it/s] Loading weights:  19%|█▊        | 51/273 [00:00<00:02, 94.56it/s]Loading weights:  27%|██▋       | 74/273 [00:00<00:01, 132.90it/s]Loading weights:  34%|███▎      | 92/273 [00:00<00:01, 141.36it/s]Loading weights:  39%|███▉      | 107/273 [00:00<00:01, 116.61it/s]Loading weights:  47%|████▋     | 127/273 [00:01<00:01, 135.14it/s]Loading weights:  52%|█████▏    | 142/273 [00:01<00:01, 92.32it/s] Loading weights:  57%|█████▋    | 156/273 [00:01<00:01, 100.68it/s]Loading weights:  62%|██████▏   | 169/273 [00:01<00:01, 91.15it/s] Loading weights:  66%|██████▌   | 180/273 [00:01<00:01, 91.29it/s]Loading weights:  71%|███████   | 194/273 [00:01<00:00, 93.31it/s]Loading weights:  75%|███████▌  | 205/273 [00:02<00:00, 88.25it/s]Loading weights: 100%|██████████| 273/273 [00:02<00:00, 133.21it/s]
+[lora] on cuda:0: 6.9GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 210 linears  q4=False
+[lora] 2.12 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 1000/8913 loss 0.7163 sel AUC 0.5327  36.5 min  2.19 s/step
+[lora] step 2000/8913 loss 0.6941 sel AUC 0.5449  72.8 min  2.18 s/step
+[lora] step 2971/8913 loss 0.6931 sel AUC 0.5249  108.2 min  2.19 s/step
+[lora] step 3000/8913 loss 0.6913 sel AUC 0.5254  109.9 min  2.20 s/step
+[lora] step 4000/8913 loss 0.6903 sel AUC 0.5505  146.1 min  2.19 s/step
+[lora] step 5000/8913 loss 0.6842 sel AUC 0.5628  182.4 min  2.19 s/step
+[lora] step 5942/8913 loss 0.6905 sel AUC 0.5680  216.4 min  2.19 s/step
+[lora] step 6000/8913 loss 0.6819 sel AUC 0.5579  219.1 min  2.19 s/step
+[lora] step 7000/8913 loss 0.6845 sel AUC 0.5588  255.4 min  2.19 s/step
+[lora] step 8000/8913 loss 0.6843 sel AUC 0.5758  291.8 min  2.19 s/step
+[lora] step 8913/8913 loss 0.6838 sel AUC 0.5748  325.1 min  2.19 s/step
+[lora] best sel AUC 0.5758 at step 8000
+RESULT {"name": "t2_mel4b_d100b", "auc": 0.5539, "tpr1": 0.058, "nov": 0.0596, "S": 0.3067, "sel_auc": 0.5757501584077633, "best_step": 8000, "minutes": 325.8}
+exit=0

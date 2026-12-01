@@ -1,0 +1,68 @@
+[{"stream_name":"stderr","time":7.493100327,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.493180621,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.484655132,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.48470533,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.484711372,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.484715846,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.125403206,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.125433276,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.125437658,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.125442796,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":27.429000535,"data":"[   0.1m] files: 16000 train sample + 5000 validation\n"}
+,{"stream_name":"stderr","time":28.793582466,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":28.793606959999998,"data":"\n"}
+,{"stream_name":"stderr","time":28.793611507,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":94.155546721,"data":"[   1.2m] target /tmp/hf/models--bigcode--starcoder2-3b/snapshots/733247c55e3f73af49ce8e9c7949bf14af205928\n"}
+,{"stream_name":"stdout","time":106.138431666,"data":"[   1.4m] reusing features from /kaggle/input/notebooks/aifahim/alienx-target-only/features (2 shards)\n"}
+,{"stream_name":"stdout","time":106.205984069,"data":"[   1.4m] features: scalars 132, GDS 300, pools 3 x 30 layers x 1024\n"}
+,{"stream_name":"stdout","time":108.015996031,"data":"[   1.5m] VAL reference: sersem_membership             AUC 0.5721  TPR@1% 0.000  novelty 0.000  S 0.2861\n"}
+,{"stream_name":"stdout","time":108.020575958,"data":"[   1.5m] VAL reference: calibrated_probs_membership   AUC 0.5063  TPR@1% 0.000  novelty 0.011  S 0.2585\n"}
+,{"stream_name":"stdout","time":180.996263621,"data":"[   2.7m] probes mean: best es AUC 0.7768\n"}
+,{"stream_name":"stdout","time":232.298866548,"data":"[   3.5m] probes entropy: best es AUC 0.7717\n"}
+,{"stream_name":"stdout","time":273.444004797,"data":"[   4.2m] probes syntax: best es AUC 0.7543\n"}
+,{"stream_name":"stdout","time":273.447034241,"data":"[   4.2m] top-5 layers: [('mean', 22, np.float64(0.7768)), ('mean', 21, np.float64(0.7738)), ('mean', 19, np.float64(0.7734)), ('mean', 20, np.float64(0.7727)), ('entropy', 15, np.float64(0.7717))]\n"}
+,{"stream_name":"stdout","time":273.481426483,"data":"[   4.2m] VAL SERSEM-style probe, top-5 layers         AUC 0.7807  TPR@1% 0.086  novelty 0.060  S 0.4204\n"}
+,{"stream_name":"stdout","time":273.549935816,"data":"[   4.2m] VAL probe top-5, mean pooling only           AUC 0.7760  TPR@1% 0.069  novelty 0.052  S 0.4139\n"}
+,{"stream_name":"stdout","time":273.610493903,"data":"[   4.2m] VAL probe top-5, entropy pooling only        AUC 0.7673  TPR@1% 0.070  novelty 0.056  S 0.4114\n"}
+,{"stream_name":"stdout","time":273.67002301,"data":"[   4.2m] VAL probe top-5, syntax pooling only         AUC 0.7403  TPR@1% 0.072  novelty 0.060  S 0.4003\n"}
+,{"stream_name":"stdout","time":274.361631657,"data":"[   4.2m] VAL GBM: loss family + syntax-weighted       AUC 0.6409  TPR@1% 0.055  novelty 0.044  S 0.3425\n"}
+,{"stream_name":"stdout","time":274.986388937,"data":"[   4.2m] VAL GBM: loss-curve shape (CAMIA)            AUC 0.6676  TPR@1% 0.070  novelty 0.058  S 0.3628\n"}
+,{"stream_name":"stdout","time":276.375629699,"data":"[   4.3m] VAL GBM: attention                           AUC 0.6399  TPR@1% 0.053  novelty 0.042  S 0.3410\n"}
+,{"stream_name":"stdout","time":276.639794796,"data":"[   4.3m] VAL GBM: ReCaLL + repeat                     AUC 0.5969  TPR@1% 0.029  novelty 0.024  S 0.3105\n"}
+,{"stream_name":"stdout","time":276.879151339,"data":"[   4.3m] VAL GBM: renaming                            AUC 0.5941  TPR@1% 0.029  novelty 0.024  S 0.3089\n"}
+,{"stream_name":"stdout","time":281.883059534,"data":"[   4.4m] VAL GBM: LoRA gradients (GDS)                AUC 0.6272  TPR@1% 0.024  novelty 0.020  S 0.3234\n"}
+,{"stream_name":"stdout","time":289.629169687,"data":"[   4.5m] VAL GBM: all scalar families + GDS           AUC 0.6991  TPR@1% 0.096  novelty 0.074  S 0.3867\n"}
+,{"stream_name":"stdout","time":303.75888172,"data":"[   4.7m] LoRA: 44240 training rows, selection = es rows (2400), budget 8.0 h\n"}
+,{"stream_name":"stdout","time":345.156287719,"data":"[   5.4m] [lora] on cuda:0: 5.6GiB weights (torch.float16)\n"}
+,{"stream_name":"stdout","time":362.397768411,"data":"[   5.7m] [lora] on cuda:1: 5.6GiB weights (torch.float16)\n"}
+,{"stream_name":"stdout","time":482.717431753,"data":"[   7.7m] [lora-dp] 2 replicas, 16 rows/step, 2765 steps/epoch, targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj'], grad_ckpt=True\n"}
+,{"stream_name":"stderr","time":485.562566918,"data":"/tmp/ipykernel_22/3141742067.py:346: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":485.562600005,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":485.562605526,"data":"  (l * scale[0]).backward(); tot += float(l)\n"}
+,{"stream_name":"stderr","time":485.562610064,"data":"\n"}
+,{"stream_name":"stderr","time":485.562623503,"data":"/tmp/ipykernel_22/3141742067.py:346: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":485.562628478,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":485.562633101,"data":"  (l * scale[0]).backward(); tot += float(l)\n"}
+,{"stream_name":"stdout","time":562.345669716,"data":"[   9.0m] [lora-dp] 3.98 s/step -\u003e schedule over 5530 of 5530 steps (2 epochs)\n"}
+,{"stream_name":"stdout","time":4499.566602487,"data":"[  74.7m] [lora-dp] ep 0 step 1000/5530 loss 0.6576 sel AUC 0.7426 67.6 min 4.02 s/step scale 4096\n"}
+,{"stream_name":"stdout","time":8501.790750171,"data":"[ 141.4m] [lora-dp] ep 0 step 2000/5530 loss 0.5997 sel AUC 0.7668 134.3 min 4.01 s/step scale 4096\n"}
+,{"stream_name":"stdout","time":11595.540083192,"data":"[ 192.9m] [lora-dp] ep 0 step 2765/5530 loss 0.5750 sel AUC 0.8225 185.8 min 4.02 s/step scale 8192\n"}
+,{"stream_name":"stdout","time":12643.888772203,"data":"[ 210.4m] [lora-dp] ep 1 step 3000/5530 loss 0.4908 sel AUC 0.8315 203.3 min 4.05 s/step scale 8192\n"}
+,{"stream_name":"stdout","time":16653.506340863,"data":"[ 277.2m] [lora-dp] ep 1 step 4000/5530 loss 0.4883 sel AUC 0.8478 270.1 min 4.04 s/step scale 8192\n"}
+,{"stream_name":"stdout","time":20655.359978205,"data":"[ 343.9m] [lora-dp] ep 1 step 5000/5530 loss 0.4644 sel AUC 0.8557 336.8 min 4.03 s/step scale 8192\n"}
+,{"stream_name":"stdout","time":22849.910715905,"data":"[ 380.5m] [lora-dp] ep 1 step 5530/5530 loss 0.4500 sel AUC 0.8586 373.4 min 4.04 s/step scale 16384\n"}
+,{"stream_name":"stdout","time":22850.596010691,"data":"[ 380.5m] [lora-dp] best sel AUC 0.8586 at step 5530\n"}
+,{"stream_name":"stdout","time":22850.743924541,"data":"[ 380.5m] LoRA best selection AUC 0.8586 at step 5530 of 5530\n"}
+,{"stream_name":"stdout","time":23304.383922706,"data":"[ 388.1m] VAL LoRA classifier on the target (all layers, 256 tok) AUC 0.8661  TPR@1% 0.277  novelty 0.232  S 0.5492\n"}
+,{"stream_name":"stdout","time":23304.61904145,"data":"[ 388.1m] blend weights (probes, scalars, LoRA) chosen on st fold: [0.  0.2 0.8]\n"}
+,{"stream_name":"stdout","time":23304.624234807,"data":"[ 388.1m] VAL FINAL blend                              AUC 0.8661  TPR@1% 0.247  novelty 0.208  S 0.5371\n"}
+,{"stream_name":"stdout","time":23304.673118284,"data":"[ 388.1m] wrote /kaggle/working/submission.csv (5000, 2)\n"}
+,{"stream_name":"stderr","time":23312.965125472,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":23312.965168294,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":23313.247745543,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":23313.247772514,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":23315.134304891,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":23315.22438786,"data":"[NbConvertApp] Writing 139111 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":23317.821175314,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":23318.942325292,"data":"[NbConvertApp] Writing 655949 bytes to __results__.html\n"}
+]

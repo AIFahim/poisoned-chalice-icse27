@@ -1,0 +1,39 @@
+[   0.0m] device=cuda dtype=torch.bfloat16 gpus=1 budget=0.5h
+[   0.0m] evaluation CSV: validation.csv  rows=400
+[   0.0m] model from $PC_MODEL_PATH: bigcode/starcoder2-3b
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:01<10:36,  1.32s/it]Loading weights:   7%|▋         | 33/483 [00:01<00:15, 29.35it/s]Loading weights:   9%|▉         | 43/483 [00:01<00:15, 28.94it/s]Loading weights:  11%|█         | 53/483 [00:02<00:24, 17.66it/s]Loading weights:  14%|█▍        | 69/483 [00:03<00:15, 26.78it/s]Loading weights:  18%|█▊        | 85/483 [00:03<00:16, 24.05it/s]Loading weights:  21%|██        | 101/483 [00:04<00:11, 32.62it/s]Loading weights:  24%|██▍       | 117/483 [00:04<00:12, 29.36it/s]Loading weights:  28%|██▊       | 133/483 [00:04<00:08, 39.56it/s]Loading weights:  29%|██▉       | 142/483 [00:04<00:07, 43.18it/s]Loading weights:  31%|███       | 150/483 [00:05<00:12, 27.00it/s]Loading weights:  34%|███▍      | 165/483 [00:06<00:10, 30.04it/s]Loading weights:  41%|████      | 197/483 [00:06<00:06, 42.78it/s]Loading weights:  42%|████▏     | 203/483 [00:06<00:07, 38.11it/s]Loading weights:  44%|████▍     | 213/483 [00:06<00:06, 43.98it/s]Loading weights:  47%|████▋     | 229/483 [00:07<00:06, 36.33it/s]Loading weights:  51%|█████     | 245/483 [00:07<00:05, 46.01it/s]Loading weights:  54%|█████▍    | 261/483 [00:07<00:04, 49.17it/s]Loading weights:  57%|█████▋    | 277/483 [00:08<00:04, 44.96it/s]Loading weights:  63%|██████▎   | 303/483 [00:08<00:02, 61.94it/s]Loading weights:  64%|██████▍   | 311/483 [00:08<00:03, 48.00it/s]Loading weights:  71%|███████   | 341/483 [00:09<00:02, 55.34it/s]Loading weights:  72%|███████▏  | 348/483 [00:09<00:02, 48.70it/s]Loading weights:  74%|███████▍  | 357/483 [00:09<00:02, 42.12it/s]Loading weights:  77%|███████▋  | 373/483 [00:10<00:02, 46.19it/s]Loading weights:  81%|████████  | 389/483 [00:10<00:02, 42.40it/s]Loading weights:  84%|████████▍ | 405/483 [00:10<00:01, 47.17it/s]Loading weights:  87%|████████▋ | 421/483 [00:11<00:01, 46.85it/s]Loading weights:  88%|████████▊ | 426/483 [00:11<00:01, 37.92it/s]Loading weights:  90%|█████████ | 437/483 [00:11<00:01, 45.37it/s]Loading weights:  94%|█████████▍| 453/483 [00:12<00:00, 44.46it/s]Loading weights:  95%|█████████▌| 459/483 [00:12<00:00, 41.34it/s]Loading weights:  97%|█████████▋| 469/483 [00:12<00:00, 45.36it/s]Loading weights: 100%|██████████| 483/483 [00:12<00:00, 38.82it/s]
+[   0.3m] model: layers=30 hidden=3072 vocab=49152 dtype=torch.bfloat16 replicas=1
+  [timing] done 64 files in 0.0 min (29 ms/file)
+[   0.3m] labeled: data/train.csv  rows=3000
+[   0.3m] throughput 29 ms/file @1024 -> est 0.03h for 400+3000 files; max_len=1024
+  [eval] done 400 files in 0.2 min (23 ms/file)
+[   0.5m] WROTE sub_dev.csv (400 rows) from stage: zero-shot Min-K%++/Min-K (target only)
+  [labeled] 2003/3000  33 ms/file  eta 0.6 min
+  [labeled] done 3000 files in 1.2 min (24 ms/file)
+[   1.7m] probe hardneg=0.0 seed=0 holdout AUC 0.7241
+[   1.7m] WROTE sub_dev.csv (400 rows) from stage: probe bag (1 fits)
+[   1.7m] probe hardneg=0.0 seed=1 holdout AUC 0.7350
+[   1.7m] WROTE sub_dev.csv (400 rows) from stage: probe bag (2 fits)
+[   1.7m] probe hardneg=0.0 seed=2 holdout AUC 0.7057
+[   1.7m] WROTE sub_dev.csv (400 rows) from stage: probe bag (3 fits)
+[   1.8m] probe hardneg=3.0 seed=0 holdout AUC 0.7058
+[   1.8m] WROTE sub_dev.csv (400 rows) from stage: probe bag (4 fits)
+[   1.8m] probe hardneg=3.0 seed=1 holdout AUC 0.7362
+[   1.8m] WROTE sub_dev.csv (400 rows) from stage: probe bag (5 fits)
+[   1.8m] probe hardneg=3.0 seed=2 holdout AUC 0.6819
+[   1.8m] WROTE sub_dev.csv (400 rows) from stage: probe bag (6 fits)
+[   1.8m] probe selection AUC 0.7440 on 300 held-out rows
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:00<01:05,  7.31it/s]Loading weights:  18%|█▊        | 85/483 [00:00<00:00, 427.72it/s]Loading weights:  31%|███       | 149/483 [00:00<00:00, 478.88it/s]Loading weights:  44%|████▍     | 213/483 [00:00<00:00, 506.53it/s]Loading weights:  57%|█████▋    | 277/483 [00:00<00:00, 522.61it/s]Loading weights:  69%|██████▊   | 331/483 [00:00<00:00, 508.19it/s]Loading weights:  81%|████████  | 391/483 [00:00<00:00, 520.94it/s]Loading weights:  94%|█████████▍| 453/483 [00:00<00:00, 540.39it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 506.78it/s]
+[   1.8m] [gpu0] [lora] truncated decoder to 15/30 layers
+[   1.8m] [gpu0] [lora] on cuda:0: 3.0GiB weights (torch.bfloat16)
+[   1.8m] [gpu0] [lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 90 linears  q4=False
+[   2.2m] [gpu0] [lora] 0.80 s/step -> schedule over 338 of 338 steps (2 epochs)
+[   4.2m] [gpu0] [lora] step 169/338 loss 0.6853 sel AUC 0.6361  2.3 min  0.83 s/step
+[   6.0m] [gpu0] [lora] step 300/338 loss 0.6426 sel AUC 0.6539  4.2 min  0.84 s/step
+[   6.6m] [gpu0] [lora] step 338/338 loss 0.6588 sel AUC 0.6573  4.7 min  0.85 s/step
+[   6.6m] [gpu0] [lora] best sel AUC 0.6573 at step 338
+[   6.7m] LoRA selection AUC 0.6573 (x1 runs) vs probe 0.7440 -> LoRA weight 0.0
+[   6.7m] STAGE2_DONE
+exit=0

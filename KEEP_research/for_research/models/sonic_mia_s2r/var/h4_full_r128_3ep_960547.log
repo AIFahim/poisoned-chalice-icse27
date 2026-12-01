@@ -1,0 +1,100 @@
+NVIDIA A100-PCIE-40GB
+[   0.0m] device=cuda dtype=torch.bfloat16 gpus=1 budget=8.5h
+[   0.0m] evaluation CSV: validation.csv  rows=5000
+[   0.0m] model from $PC_MODEL_PATH: bigcode/starcoder2-3b
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:00<01:39,  4.87it/s]Loading weights:  11%|█         | 53/483 [00:00<00:02, 203.47it/s]Loading weights:  17%|█▋        | 80/483 [00:00<00:01, 210.69it/s]Loading weights:  22%|██▏       | 105/483 [00:00<00:02, 176.37it/s]Loading weights:  28%|██▊       | 133/483 [00:00<00:01, 189.95it/s]Loading weights:  32%|███▏      | 154/483 [00:00<00:01, 167.54it/s]Loading weights:  37%|███▋      | 181/483 [00:01<00:01, 191.88it/s]Loading weights:  42%|████▏     | 202/483 [00:01<00:01, 184.15it/s]Loading weights:  47%|████▋     | 229/483 [00:01<00:01, 198.96it/s]Loading weights:  52%|█████▏    | 250/483 [00:01<00:01, 195.56it/s]Loading weights:  56%|█████▌    | 271/483 [00:01<00:01, 181.27it/s]Loading weights:  61%|██████    | 293/483 [00:01<00:01, 169.15it/s]Loading weights:  67%|██████▋   | 325/483 [00:01<00:00, 172.67it/s]Loading weights:  74%|███████▍  | 357/483 [00:01<00:00, 195.22it/s]Loading weights:  78%|███████▊  | 378/483 [00:02<00:00, 176.87it/s]Loading weights:  84%|████████▍ | 407/483 [00:02<00:00, 201.48it/s]Loading weights:  89%|████████▉ | 429/483 [00:02<00:00, 186.38it/s]Loading weights:  94%|█████████▍| 455/483 [00:02<00:00, 192.12it/s]Loading weights: 100%|██████████| 483/483 [00:02<00:00, 187.98it/s]
+[   0.2m] model: layers=30 hidden=3072 vocab=49152 dtype=torch.bfloat16 replicas=1
+  [timing] done 64 files in 0.0 min (43 ms/file)
+[   0.3m] labeled: data/train.csv  rows=49040
+[   0.4m] labeled: data/validation.csv  rows=2500
+[   0.4m] labeled: dropped 2500 rows that are also in the evaluation manifest
+[   0.4m] throughput 45 ms/file @1024 -> est 0.67h for 5000+49040 files; max_len=1024
+  [eval] 2001/5000  43 ms/file  eta 2.1 min
+  [eval] 4018/5000  31 ms/file  eta 0.5 min
+  [eval] done 5000 files in 2.1 min (26 ms/file)
+[   2.5m] WROTE /home/people/25275311/mia/s2r/var/h4_full_r128_3ep/sub_h4_full_r128_3ep.csv (5000 rows) from stage: zero-shot Min-K%++/Min-K (target only)
+  [labeled] 2000/49040  43 ms/file  eta 33.8 min
+  [labeled] 4000/49040  43 ms/file  eta 32.4 min
+  [labeled] 6000/49040  43 ms/file  eta 31.0 min
+  [labeled] 8000/49040  43 ms/file  eta 29.6 min
+  [labeled] 10000/49040  43 ms/file  eta 28.2 min
+  [labeled] 12000/49040  43 ms/file  eta 26.7 min
+  [labeled] 14000/49040  43 ms/file  eta 25.3 min
+  [labeled] 16000/49040  43 ms/file  eta 23.8 min
+  [labeled] 18000/49040  43 ms/file  eta 22.4 min
+  [labeled] 20002/49040  43 ms/file  eta 20.7 min
+  [labeled] 22000/49040  42 ms/file  eta 18.8 min
+  [labeled] 24002/49040  41 ms/file  eta 17.0 min
+  [labeled] 26000/49040  39 ms/file  eta 15.1 min
+  [labeled] 28005/49040  38 ms/file  eta 13.3 min
+  [labeled] 30006/49040  37 ms/file  eta 11.6 min
+  [labeled] 32011/49040  35 ms/file  eta 10.0 min
+  [labeled] 34005/49040  34 ms/file  eta 8.5 min
+  [labeled] 36008/49040  33 ms/file  eta 7.1 min
+  [labeled] 38004/49040  31 ms/file  eta 5.8 min
+  [labeled] 40008/49040  30 ms/file  eta 4.5 min
+  [labeled] 42027/49040  29 ms/file  eta 3.4 min
+  [labeled] 44046/49040  28 ms/file  eta 2.3 min
+  [labeled] 46020/49040  27 ms/file  eta 1.4 min
+  [labeled] 48004/49040  26 ms/file  eta 0.4 min
+  [labeled] done 49040 files in 20.8 min (26 ms/file)
+[  25.3m] probe hardneg=0.0 seed=0 holdout AUC 0.8437
+[  25.3m] WROTE /home/people/25275311/mia/s2r/var/h4_full_r128_3ep/sub_h4_full_r128_3ep.csv (5000 rows) from stage: probe bag (1 fits)
+[  26.4m] probe hardneg=0.0 seed=1 holdout AUC 0.8513
+[  26.4m] WROTE /home/people/25275311/mia/s2r/var/h4_full_r128_3ep/sub_h4_full_r128_3ep.csv (5000 rows) from stage: probe bag (2 fits)
+[  27.4m] probe hardneg=0.0 seed=2 holdout AUC 0.8484
+[  27.4m] WROTE /home/people/25275311/mia/s2r/var/h4_full_r128_3ep/sub_h4_full_r128_3ep.csv (5000 rows) from stage: probe bag (3 fits)
+[  28.6m] probe hardneg=3.0 seed=0 holdout AUC 0.8387
+[  28.6m] WROTE /home/people/25275311/mia/s2r/var/h4_full_r128_3ep/sub_h4_full_r128_3ep.csv (5000 rows) from stage: probe bag (4 fits)
+[  29.8m] probe hardneg=3.0 seed=1 holdout AUC 0.8467
+[  29.8m] WROTE /home/people/25275311/mia/s2r/var/h4_full_r128_3ep/sub_h4_full_r128_3ep.csv (5000 rows) from stage: probe bag (5 fits)
+[  30.8m] probe hardneg=3.0 seed=2 holdout AUC 0.8367
+[  30.8m] WROTE /home/people/25275311/mia/s2r/var/h4_full_r128_3ep/sub_h4_full_r128_3ep.csv (5000 rows) from stage: probe bag (6 fits)
+[  30.8m] probe selection AUC 0.8765 on 1500 held-out rows
+[  30.8m] LoRA config {'epochs': 3, 'max_len': 512, 'depth': 0.5, 'rank': 128, 'lr': 5e-05, 'hardneg': 0.0, 'train_chunk': 'first', 'score_chunks': 1} runs/gpu=1 blend=auto
+[  30.8m] LoRA: reserve 20 min for scoring 6500 files; training budget 459 min
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:00<01:36,  5.00it/s]Loading weights:   8%|▊         | 37/483 [00:00<00:03, 141.18it/s]Loading weights:  11%|█▏        | 55/483 [00:00<00:03, 137.10it/s]Loading weights:  18%|█▊        | 85/483 [00:00<00:02, 158.23it/s]Loading weights:  25%|██▍       | 119/483 [00:00<00:01, 204.01it/s]Loading weights:  31%|███       | 149/483 [00:00<00:01, 205.72it/s]Loading weights:  35%|███▌      | 171/483 [00:00<00:01, 207.39it/s]Loading weights:  41%|████      | 197/483 [00:01<00:01, 215.41it/s]Loading weights:  46%|████▌     | 223/483 [00:01<00:01, 217.42it/s]Loading weights:  51%|█████     | 246/483 [00:01<00:01, 179.89it/s]Loading weights:  57%|█████▋    | 277/483 [00:01<00:01, 198.70it/s]Loading weights:  64%|██████▍   | 309/483 [00:01<00:00, 196.24it/s]Loading weights:  71%|███████   | 341/483 [00:01<00:00, 221.01it/s]Loading weights:  76%|███████▌  | 365/483 [00:01<00:00, 224.86it/s]Loading weights:  81%|████████  | 389/483 [00:02<00:00, 206.80it/s]Loading weights:  85%|████████▌ | 411/483 [00:02<00:00, 199.03it/s]Loading weights:  90%|█████████ | 437/483 [00:02<00:00, 204.84it/s]Loading weights:  95%|█████████▍| 458/483 [00:02<00:00, 185.10it/s]Loading weights: 100%|██████████| 483/483 [00:02<00:00, 198.37it/s]
+[  30.8m] [gpu0/run0] [lora] truncated decoder to 15/30 layers
+[  30.8m] [gpu0/run0] [lora] on cuda:0: 3.0GiB weights (torch.bfloat16)
+[  30.8m] [gpu0/run0] [lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 90 linears  q4=False
+[  31.6m] [gpu0/run0] [lora] 0.93 s/step -> schedule over 8916 of 8916 steps (3 epochs)
+[  36.1m] [gpu0/run0] [lora] step 300/8916 loss 0.7037 sel AUC 0.7539  5.0 min  0.99 s/step
+[  41.1m] [gpu0/run0] [lora] step 600/8916 loss 0.6496 sel AUC 0.7996  10.0 min  0.99 s/step
+[  46.0m] [gpu0/run0] [lora] step 900/8916 loss 0.6270 sel AUC 0.8079  15.0 min  0.99 s/step
+[  51.0m] [gpu0/run0] [lora] step 1200/8916 loss 0.6429 sel AUC 0.7849  19.9 min  0.99 s/step
+[  55.9m] [gpu0/run0] [lora] step 1500/8916 loss 0.6043 sel AUC 0.8067  24.9 min  0.99 s/step
+[  60.8m] [gpu0/run0] [lora] step 1800/8916 loss 0.5724 sel AUC 0.8267  29.8 min  0.99 s/step
+[  65.8m] [gpu0/run0] [lora] step 2100/8916 loss 0.5849 sel AUC 0.8375  34.7 min  0.99 s/step
+[  70.7m] [gpu0/run0] [lora] step 2400/8916 loss 0.5459 sel AUC 0.8426  39.7 min  0.99 s/step
+[  75.6m] [gpu0/run0] [lora] step 2700/8916 loss 0.5813 sel AUC 0.8240  44.6 min  0.99 s/step
+[  80.1m] [gpu0/run0] [lora] step 2972/8916 loss 0.5680 sel AUC 0.8620  49.1 min  0.99 s/step
+[  80.8m] [gpu0/run0] [lora] step 3000/8916 loss 0.5188 sel AUC 0.8605  49.8 min  0.99 s/step
+[  85.8m] [gpu0/run0] [lora] step 3300/8916 loss 0.5221 sel AUC 0.8683  54.7 min  0.99 s/step
+[  90.7m] [gpu0/run0] [lora] step 3600/8916 loss 0.4954 sel AUC 0.8654  59.7 min  0.99 s/step
+[  95.6m] [gpu0/run0] [lora] step 3900/8916 loss 0.5243 sel AUC 0.8568  64.6 min  0.99 s/step
+[ 100.6m] [gpu0/run0] [lora] step 4200/8916 loss 0.4784 sel AUC 0.8689  69.6 min  0.99 s/step
+[ 105.6m] [gpu0/run0] [lora] step 4500/8916 loss 0.4867 sel AUC 0.8774  74.5 min  0.99 s/step
+[ 110.5m] [gpu0/run0] [lora] step 4800/8916 loss 0.4828 sel AUC 0.8681  79.5 min  0.99 s/step
+[ 115.5m] [gpu0/run0] [lora] step 5100/8916 loss 0.4604 sel AUC 0.8863  84.4 min  0.99 s/step
+[ 120.4m] [gpu0/run0] [lora] step 5400/8916 loss 0.4816 sel AUC 0.8887  89.3 min  0.99 s/step
+[ 125.3m] [gpu0/run0] [lora] step 5700/8916 loss 0.4866 sel AUC 0.8907  94.3 min  0.99 s/step
+[ 129.4m] [gpu0/run0] [lora] step 5944/8916 loss 0.4823 sel AUC 0.8898  98.3 min  0.99 s/step
+[ 130.5m] [gpu0/run0] [lora] step 6000/8916 loss 0.3969 sel AUC 0.8900  99.5 min  0.99 s/step
+[ 135.4m] [gpu0/run0] [lora] step 6300/8916 loss 0.4072 sel AUC 0.8927  104.4 min  0.99 s/step
+[ 140.4m] [gpu0/run0] [lora] step 6600/8916 loss 0.3631 sel AUC 0.8877  109.3 min  0.99 s/step
+[ 145.3m] [gpu0/run0] [lora] step 6900/8916 loss 0.3803 sel AUC 0.8947  114.3 min  0.99 s/step
+[ 150.2m] [gpu0/run0] [lora] step 7200/8916 loss 0.3623 sel AUC 0.8957  119.2 min  0.99 s/step
+[ 155.2m] [gpu0/run0] [lora] step 7500/8916 loss 0.3701 sel AUC 0.8964  124.1 min  0.99 s/step
+[ 160.1m] [gpu0/run0] [lora] step 7800/8916 loss 0.3689 sel AUC 0.8958  129.0 min  0.99 s/step
+[ 165.0m] [gpu0/run0] [lora] step 8100/8916 loss 0.3532 sel AUC 0.9016  134.0 min  0.99 s/step
+[ 170.0m] [gpu0/run0] [lora] step 8400/8916 loss 0.4063 sel AUC 0.9015  138.9 min  0.99 s/step
+[ 174.9m] [gpu0/run0] [lora] step 8700/8916 loss 0.3460 sel AUC 0.9025  143.9 min  0.99 s/step
+[ 178.6m] [gpu0/run0] [lora] step 8916/8916 loss 0.3546 sel AUC 0.9030  147.5 min  0.99 s/step
+[ 178.6m] [gpu0/run0] [lora] best sel AUC 0.9030 at step 8916
+[ 179.8m] saved 1 LoRA checkpoint(s) to /scratch/25275311/s2r/ckpt/h4_full_r128_3ep
+[ 179.8m] LoRA selection AUC 0.9030 (x1 runs) vs probe 0.8765 -> LoRA weight 0.7
+[ 179.8m] WROTE /home/people/25275311/mia/s2r/var/h4_full_r128_3ep/sub_h4_full_r128_3ep.csv (5000 rows) from stage: blend LoRA 0.7 + probe 0.3
+[ 179.8m] STAGE2_DONE
+exit=0

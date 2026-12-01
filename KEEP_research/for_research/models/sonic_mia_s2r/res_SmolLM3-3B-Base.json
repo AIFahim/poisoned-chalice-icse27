@@ -1,0 +1,170 @@
+[
+ {
+  "variant": "ref:loss",
+  "auc": 0.5295,
+  "tpr1": 0.0196,
+  "nov": 0.0067,
+  "S": 0.2681
+ },
+ {
+  "variant": "ref:mink20",
+  "auc": 0.5345,
+  "tpr1": 0.0229,
+  "nov": 0.0098,
+  "S": 0.2721
+ },
+ {
+  "variant": "ref:minkpp20",
+  "auc": 0.5496,
+  "tpr1": 0.018,
+  "nov": 0.0082,
+  "S": 0.2789
+ },
+ {
+  "variant": "ref:zlib",
+  "auc": 0.5623,
+  "tpr1": 0.0147,
+  "nov": 0.0131,
+  "S": 0.2877
+ },
+ {
+  "variant": "V0 head rich",
+  "auc": 0.8043,
+  "tpr1": 0.1445,
+  "nov": 0.1447,
+  "S": 0.4745
+ },
+ {
+  "variant": "V0 head rich+nov b.65",
+  "auc": 0.7832,
+  "tpr1": 0.1241,
+  "nov": 0.1241,
+  "S": 0.4536
+ },
+ {
+  "variant": "nov alone (head)",
+  "auc": 0.6068,
+  "tpr1": 0.0269,
+  "nov": 0.0333,
+  "S": 0.32
+ },
+ {
+  "variant": "V1 mink",
+  "auc": 0.7884,
+  "tpr1": 0.0833,
+  "nov": 0.0859,
+  "S": 0.4372
+ },
+ {
+  "variant": "V1 mean1024",
+  "auc": 0.7965,
+  "tpr1": 0.1567,
+  "nov": 0.1539,
+  "S": 0.4752
+ },
+ {
+  "variant": "V2 head+mink",
+  "auc": 0.8009,
+  "tpr1": 0.0947,
+  "nov": 0.108,
+  "S": 0.4544
+ },
+ {
+  "variant": "V3 head+mink+sc",
+  "auc": 0.8097,
+  "tpr1": 0.1306,
+  "nov": 0.1339,
+  "S": 0.4718
+ },
+ {
+  "variant": "V4 linear head+mink+sc",
+  "auc": 0.7522,
+  "tpr1": 0.089,
+  "nov": 0.0951,
+  "S": 0.4236
+ },
+ {
+  "variant": "V5 bag3 rich",
+  "auc": 0.8235,
+  "tpr1": 0.1494,
+  "nov": 0.1486,
+  "S": 0.486
+ },
+ {
+  "variant": "V5 bag3 rich+nov b0.8",
+  "auc": 0.8185,
+  "tpr1": 0.1641,
+  "nov": 0.1661,
+  "S": 0.4923
+ },
+ {
+  "variant": "V5 bag3 rich+nov b0.65",
+  "auc": 0.7994,
+  "tpr1": 0.1339,
+  "nov": 0.1339,
+  "S": 0.4667
+ },
+ {
+  "variant": "V5 bag3 rich+nov b0.5",
+  "auc": 0.7627,
+  "tpr1": 0.1176,
+  "nov": 0.1153,
+  "S": 0.439
+ },
+ {
+  "variant": "V7 transductive rich",
+  "auc": 0.8243,
+  "tpr1": 0.151,
+  "nov": 0.1478,
+  "S": 0.486
+ },
+ {
+  "variant": "V7 transductive rich+nov b.65",
+  "auc": 0.7988,
+  "tpr1": 0.111,
+  "nov": 0.1112,
+  "S": 0.455
+ },
+ {
+  "variant": "V6 hardneg rich",
+  "auc": 0.8053,
+  "tpr1": 0.1592,
+  "nov": 0.1588,
+  "S": 0.482
+ },
+ {
+  "variant": "V6 hardneg+nov b.65",
+  "auc": 0.7823,
+  "tpr1": 0.1159,
+  "nov": 0.1182,
+  "S": 0.4502
+ },
+ {
+  "variant": "V6 avg(rich,hardneg)+nov",
+  "auc": 0.7935,
+  "tpr1": 0.12,
+  "nov": 0.1316,
+  "S": 0.4626
+ },
+ {
+  "variant": "V8 novweighted rich",
+  "auc": 0.8219,
+  "tpr1": 0.1322,
+  "nov": 0.1416,
+  "S": 0.4818
+ },
+ {
+  "variant": "V8 novweighted+nov b.65",
+  "auc": 0.8006,
+  "tpr1": 0.1192,
+  "nov": 0.1167,
+  "S": 0.4587
+ },
+ {
+  "variant": "V9 avg(rich,hardneg,novw)+nov",
+  "auc": 0.7978,
+  "tpr1": 0.1257,
+  "nov": 0.1259,
+  "S": 0.4619
+ }
+]

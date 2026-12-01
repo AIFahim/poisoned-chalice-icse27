@@ -1,0 +1,59 @@
+NVIDIA A100-PCIE-40GB, 40960 MiB
+[    0.1 min] calibration 20000 rows (0.51 members), FSD 2000 non-members, manifest 5000 rows
+[    0.1 min] target /scratch/25275311/hf/hub/models--bigcode--starcoder2-7b/snapshots/bb9afde76d7945da5745592525db122d4d729eb1/; GPU NVIDIA A100-PCIE-40GB
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/515 [00:00<?, ?it/s]Loading weights:   0%|          | 1/515 [00:00<03:29,  2.45it/s]Loading weights:   1%|          | 5/515 [00:00<00:42, 11.97it/s]Loading weights:   2%|▏         | 8/515 [00:00<00:31, 15.95it/s]Loading weights:   4%|▍         | 20/515 [00:00<00:16, 30.83it/s]Loading weights:   5%|▍         | 24/515 [00:01<00:19, 25.84it/s]Loading weights:   7%|▋         | 34/515 [00:01<00:12, 39.84it/s]Loading weights:   8%|▊         | 40/515 [00:01<00:15, 30.96it/s]Loading weights:  10%|█         | 53/515 [00:01<00:14, 32.94it/s]Loading weights:  13%|█▎        | 69/515 [00:02<00:10, 42.69it/s]Loading weights:  14%|█▍        | 74/515 [00:02<00:12, 35.42it/s]Loading weights:  15%|█▌        | 78/515 [00:02<00:15, 27.41it/s]Loading weights:  17%|█▋        | 85/515 [00:02<00:14, 29.43it/s]Loading weights:  17%|█▋        | 89/515 [00:03<00:14, 29.58it/s]Loading weights:  20%|█▉        | 101/515 [00:03<00:14, 29.37it/s]Loading weights:  20%|██        | 105/515 [00:03<00:15, 25.88it/s]Loading weights:  23%|██▎       | 117/515 [00:05<00:32, 12.14it/s]Loading weights:  24%|██▍       | 125/515 [00:05<00:25, 15.12it/s]Loading weights:  25%|██▍       | 128/515 [00:05<00:27, 13.92it/s]Loading weights:  26%|██▌       | 133/515 [00:06<00:33, 11.44it/s]Loading weights:  26%|██▌       | 135/515 [00:07<00:59,  6.42it/s]Loading weights:  27%|██▋       | 141/515 [00:07<00:40,  9.26it/s]Loading weights:  29%|██▉       | 149/515 [00:08<00:26, 13.63it/s]Loading weights:  30%|██▉       | 153/515 [00:08<00:23, 15.70it/s]Loading weights:  31%|███▏      | 161/515 [00:08<00:16, 22.06it/s]Loading weights:  32%|███▏      | 166/515 [00:08<00:16, 21.58it/s]Loading weights:  35%|███▌      | 181/515 [00:08<00:09, 35.14it/s]Loading weights:  36%|███▌      | 186/515 [00:08<00:09, 35.64it/s]Loading weights:  38%|███▊      | 195/515 [00:09<00:08, 39.32it/s]Loading weights:  39%|███▉      | 200/515 [00:09<00:07, 40.73it/s]Loading weights:  41%|████▏     | 213/515 [00:09<00:05, 51.03it/s]Loading weights:  43%|████▎     | 219/515 [00:09<00:05, 50.81it/s]Loading weights:  44%|████▍     | 229/515 [00:09<00:05, 52.84it/s]Loading weights:  46%|████▌     | 235/515 [00:09<00:05, 53.34it/s]Loading weights:  48%|████▊     | 245/515 [00:10<00:05, 52.89it/s]Loading weights:  49%|████▊     | 251/515 [00:10<00:04, 53.33it/s]Loading weights:  51%|█████     | 261/515 [00:10<00:08, 31.67it/s]Loading weights:  54%|█████▍    | 277/515 [00:10<00:05, 45.02it/s]Loading weights:  55%|█████▍    | 283/515 [00:10<00:05, 44.54it/s]Loading weights:  57%|█████▋    | 293/515 [00:11<00:04, 48.43it/s]Loading weights:  58%|█████▊    | 299/515 [00:11<00:04, 48.41it/s]Loading weights:  59%|█████▉    | 305/515 [00:11<00:04, 50.38it/s]Loading weights:  60%|██████    | 311/515 [00:11<00:04, 43.98it/s]Loading weights:  63%|██████▎   | 325/515 [00:11<00:03, 54.26it/s]Loading weights:  64%|██████▍   | 331/515 [00:11<00:03, 51.67it/s]Loading weights:  66%|██████▌   | 341/515 [00:12<00:03, 57.34it/s]Loading weights:  67%|██████▋   | 347/515 [00:12<00:03, 45.49it/s]Loading weights:  69%|██████▉   | 357/515 [00:12<00:03, 50.11it/s]Loading weights:  70%|███████   | 363/515 [00:12<00:02, 50.80it/s]Loading weights:  72%|███████▏  | 373/515 [00:12<00:02, 52.09it/s]Loading weights:  74%|███████▎  | 379/515 [00:12<00:02, 51.93it/s]Loading weights:  75%|███████▌  | 388/515 [00:13<00:02, 50.34it/s]Loading weights:  77%|███████▋  | 394/515 [00:13<00:02, 51.08it/s]Loading weights:  79%|███████▊  | 405/515 [00:13<00:02, 54.59it/s]Loading weights:  80%|███████▉  | 411/515 [00:13<00:01, 53.79it/s]Loading weights:  82%|████████▏ | 421/515 [00:13<00:02, 41.60it/s]Loading weights:  85%|████████▍ | 436/515 [00:13<00:01, 59.20it/s]Loading weights:  86%|████████▌ | 444/515 [00:14<00:01, 44.98it/s]Loading weights:  88%|████████▊ | 453/515 [00:14<00:01, 38.88it/s]Loading weights:  91%|█████████ | 469/515 [00:14<00:00, 47.78it/s]Loading weights:  92%|█████████▏| 475/515 [00:14<00:00, 48.35it/s]Loading weights:  94%|█████████▍| 485/515 [00:15<00:00, 50.37it/s]Loading weights:  95%|█████████▌| 491/515 [00:15<00:00, 47.72it/s]Loading weights:  97%|█████████▋| 501/515 [00:15<00:00, 52.78it/s]Loading weights:  98%|█████████▊| 507/515 [00:15<00:00, 51.93it/s]Loading weights: 100%|██████████| 515/515 [00:15<00:00, 33.23it/s]
+[    3.4 min]   [target] 2000/25000  86 ms/file  eta 33.0 min
+[    6.3 min]   [target] 4000/25000  86 ms/file  eta 30.1 min
+[    9.1 min]   [target] 6000/25000  86 ms/file  eta 27.3 min
+[   12.0 min]   [target] 8000/25000  86 ms/file  eta 24.4 min
+[   14.9 min]   [target] 10008/25000  86 ms/file  eta 21.5 min
+[   17.0 min]   [target] 12007/25000  82 ms/file  eta 17.8 min
+[   18.5 min]   [target] 14003/25000  77 ms/file  eta 14.2 min
+[   19.7 min]   [target] 16017/25000  72 ms/file  eta 10.8 min
+[   20.5 min]   [target] 18001/25000  67 ms/file  eta 7.8 min
+[   21.1 min]   [target] 20002/25000  62 ms/file  eta 5.1 min
+[   21.5 min]   [target] 22043/25000  57 ms/file  eta 2.8 min
+[   21.7 min]   [target] 24027/25000  53 ms/file  eta 0.9 min
+[   21.8 min]   [target] done 25000 files in 21.3 min (51 ms/file)
+[   21.8 min] target signals: peak GPU 17.4 GiB, peak RAM 15.5 GiB
+[   21.8 min] [target-rich] ffn hooks on 32/32 layers
+[   21.9 min] target-rich OOM -> token budget 4096
+[   21.9 min] [target-rich] ffn hooks on 32/32 layers
+[   28.6 min]   [target-rich] 2000/25000 198 ms/file
+[   35.2 min]   [target-rich] 4000/25000 198 ms/file
+[   41.8 min]   [target-rich] 6000/25000 198 ms/file
+[   48.4 min]   [target-rich] 8000/25000 198 ms/file
+[   54.8 min]   [target-rich] 10003/25000 197 ms/file
+[   59.6 min]   [target-rich] 12004/25000 188 ms/file
+[   63.2 min]   [target-rich] 14008/25000 176 ms/file
+[   65.9 min]   [target-rich] 16007/25000 164 ms/file
+[   67.8 min]   [target-rich] 18013/25000 153 ms/file
+[   69.3 min]   [target-rich] 20019/25000 142 ms/file
+[   70.2 min]   [target-rich] 22029/25000 131 ms/file
+[   70.8 min]   [target-rich] 24013/25000 122 ms/file
+[   71.1 min] target landscape: peak GPU 38.8 GiB, peak RAM 15.5 GiB
+[   77.9 min] FSD epoch 0 loss 0.9625
+[   84.8 min] FSD epoch 1 loss 0.9171
+[  120.9 min] target FSD: peak GPU 17.3 GiB, peak RAM 15.5 GiB
+Traceback (most recent call last):
+  File "/home/people/25275311/mia/src/s3_entry.py", line 112, in <module>
+    diffs = []
+               
+  File "/home/people/25275311/mia/src/s2_extract.py", line 59, in load_causal
+    return AutoModelForCausalLM.from_pretrained(path, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4393, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4473, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, load_config.hf_quantizer)
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/modeling_utils.py", line 5136, in caching_allocator_warmup
+    _ = torch.empty(int(byte_count // 2), dtype=torch.float16, device=device, requires_grad=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 38.29 GiB. GPU 0 has a total capacity of 39.49 GiB of which 25.38 GiB is free. Including non-PyTorch memory, this process has 14.11 GiB memory in use. Of the allocated memory 398.49 MiB is allocated by PyTorch, and 13.21 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+exit=1

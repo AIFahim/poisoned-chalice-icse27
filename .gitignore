@@ -1,9 +1,13 @@
-data/*.csv
-data/*.zip
+# Files over 50 MB are kept out of git; see LARGE_FILES.md
+*.safetensors
+*.pt
 *.zip
-.venv/
-**/__pycache__/
+*.parquet
+__pycache__/
 *.pyc
-models/
-hf_cache/
-.env
+.idea/
+KEEP_research/final_package/data/train.csv
+KEEP_research/for_research/data/train.csv
+pc_starter_blobs/6186d9159f3a12d0ceee7ec26794546da7f577dcd2b9c8693e81e5ecfa1a22a2
+pc_starter_blobs/7188d322ae797c2bca265d48e78d5f1c81edd057f4cd3c52aad290c85f41e37c
+pc_starter_blobs/e050793e54358013cb36fae58970540b26aee8603a4e179d460ba87d117f8f12

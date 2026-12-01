@@ -1,0 +1,31 @@
+NVIDIA L40S
+train rows 47522 (members 0.500), selection rows 1518
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/515 [00:00<?, ?it/s]Loading weights: 100%|██████████| 515/515 [00:00<00:00, 7880.41it/s]
+[lora] truncated decoder to 16/32 layers
+[lora] on cuda:0: 6.9GiB weights (torch.bfloat16)
+[lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 96 linears  q4=False
+[lora] 1.75 s/step -> schedule over 14855 of 14855 steps (5 epochs)
+[lora] step 1000/14855 loss 0.7119 sel AUC 0.5992  29.1 min  1.76 s/step
+[lora] step 2000/14855 loss 0.7033 sel AUC 0.5233  58.4 min  1.76 s/step
+[lora] step 2971/14855 loss 0.7030 sel AUC 0.5493  86.8 min  1.76 s/step
+[lora] step 3000/14855 loss 0.7047 sel AUC 0.5503  88.2 min  1.77 s/step
+[lora] step 4000/14855 loss 0.6966 sel AUC 0.5866  117.4 min  1.77 s/step
+[lora] step 5000/14855 loss 0.6787 sel AUC 0.6097  146.5 min  1.76 s/step
+[lora] step 5942/14855 loss 0.6865 sel AUC 0.6237  173.9 min  1.76 s/step
+[lora] step 6000/14855 loss 0.6728 sel AUC 0.6158  176.1 min  1.76 s/step
+[lora] step 7000/14855 loss 0.6590 sel AUC 0.6245  205.2 min  1.76 s/step
+[lora] step 8000/14855 loss 0.6564 sel AUC 0.6333  234.3 min  1.76 s/step
+[lora] step 8913/14855 loss 0.6650 sel AUC 0.6410  260.8 min  1.76 s/step
+[lora] step 9000/14855 loss 0.6448 sel AUC 0.6397  263.8 min  1.76 s/step
+[lora] step 10000/14855 loss 0.6424 sel AUC 0.6448  292.9 min  1.76 s/step
+[lora] step 11000/14855 loss 0.6387 sel AUC 0.6471  322.1 min  1.76 s/step
+[lora] step 11884/14855 loss 0.6457 sel AUC 0.6580  347.8 min  1.76 s/step
+[lora] step 12000/14855 loss 0.6136 sel AUC 0.6551  351.7 min  1.76 s/step
+[lora] step 13000/14855 loss 0.6170 sel AUC 0.6577  380.8 min  1.76 s/step
+[lora] step 14000/14855 loss 0.6203 sel AUC 0.6526  409.9 min  1.76 s/step
+[lora] step 14855/14855 loss 0.6307 sel AUC 0.6522  434.8 min  1.76 s/step
+[lora] best sel AUC 0.6580 at step 11884
+RESULT {"name": "t2_sc7b_e5", "auc": 0.6735, "tpr1": 0.0678, "nov": 0.0671, "S": 0.3703, "sel_auc": 0.6580050169691604, "best_step": 11884, "minutes": 435.4}
+exit=0

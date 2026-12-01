@@ -1,0 +1,15 @@
+NVIDIA L40S
+train rows 47522 (members 0.500), selection rows 1518
+/home/people/25275311/mia/src/s2x_ref.py:45: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(a.init, map_location="cpu"); init = ck["lora_head_state"]
+init config {'epochs': 3, 'max_len': 512, 'depth': 0.5, 'rank': 64, 'lr': 5e-05, 'hardneg': 0.0, 'train_chunk': 'first', 'score_chunks': 1}
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   8%|▊         | 24/291 [00:00<00:01, 222.66it/s]Loading weights:  19%|█▉        | 55/291 [00:00<00:00, 266.54it/s]Loading weights:  28%|██▊       | 82/291 [00:00<00:00, 232.81it/s]Loading weights:  36%|███▋      | 106/291 [00:00<00:01, 127.46it/s]Loading weights:  43%|████▎     | 124/291 [00:00<00:01, 128.21it/s]Loading weights:  50%|████▉     | 145/291 [00:00<00:01, 144.45it/s]Loading weights:  57%|█████▋    | 165/291 [00:01<00:00, 154.98it/s]Loading weights:  66%|██████▌   | 191/291 [00:01<00:00, 175.59it/s]Loading weights:  95%|█████████▍| 275/291 [00:01<00:00, 345.91it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 232.81it/s]
+[lora] truncated decoder to 16/32 layers
+[lora] on cuda:0: 6.3GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 112 linears  q4=False
+[lora] loaded init state (228 tensors; unexpected=0)
+[lora] best sel AUC nan at step 0
+RESULT {"name": "ds67_icse_chk", "auc": 0.9135, "tpr1": 0.3118, "nov": 0.3173, "S": 0.6154, "sel_auc": NaN, "best_step": 0, "minutes": 0.6}
+FSE test: n=5000 member rate 0.502 AUC 0.5160 {'go': 0.503, 'java': 0.498, 'python': 0.499, 'ruby': 0.544, 'rust': 0.529}
+FSE train: n=5000 member rate 0.278 AUC 0.5293 {'go': 0.493, 'java': 0.517, 'python': 0.501, 'ruby': 0.498, 'rust': 0.562}
+exit=0

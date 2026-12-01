@@ -1,0 +1,15 @@
+NVIDIA A100-PCIE-40GB
+train rows 47522 (members 0.500), selection rows 1518
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 77/483 [00:00<00:00, 732.02it/s]Loading weights:  31%|███▏      | 151/483 [00:00<00:00, 578.94it/s]Loading weights:  45%|████▍     | 215/483 [00:00<00:00, 592.28it/s]Loading weights:  61%|██████    | 295/483 [00:00<00:00, 635.67it/s]Loading weights:  77%|███████▋  | 372/483 [00:00<00:00, 675.29it/s]Loading weights:  91%|█████████▏| 441/483 [00:00<00:00, 619.26it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 638.29it/s]
+[lora] on cuda:0: 5.6GiB weights (torch.bfloat16)
+[lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 180 linears  q4=False
+[lora] 1.86 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 1000/8913 loss 0.6585 sel AUC 0.6981  31.4 min  1.91 s/step
+[lora] step 2000/8913 loss 0.6534 sel AUC 0.7140  63.3 min  1.91 s/step
+[lora] step 2971/8913 loss 0.6277 sel AUC 0.7464  94.2 min  1.91 s/step
+[lora] step 3000/8913 loss 0.6163 sel AUC 0.7500  95.7 min  1.92 s/step
+[lora] step 4000/8913 loss 0.5648 sel AUC 0.7760  127.5 min  1.92 s/step
+[lora] step 5000/8913 loss 0.5403 sel AUC 0.8016  159.4 min  1.92 s/step
+slurmstepd: error: *** JOB 1110487 ON sonicgpu7 CANCELLED AT 2026-11-13T18:35:52 DUE TO JOB REQUEUE ***

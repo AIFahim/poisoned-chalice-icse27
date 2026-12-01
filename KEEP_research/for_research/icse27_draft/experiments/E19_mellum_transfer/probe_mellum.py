@@ -1,0 +1,48 @@
+"""Probe on Mellum-4B activations using StarCoder2-derived labels.
+
+This does NOT measure our true Stage 2 score (we have no Mellum membership labels). It measures
+whether the membership signal is corpus-driven enough to survive a model swap: if AUC stays well
+above 0.5, the approach transfers; if it collapses, our StarCoder2-specific components are fragile.
+"""
+import numpy as np, pandas as pd, torch, torch.nn as nn, glob
+from sklearn.metrics import roc_auc_score
+S="/scratch/25275311/"
+dev=torch.device("cuda" if torch.cuda.is_available() else "cpu")
+parts=sorted(glob.glob(S+"mel_train_*.npy"), key=lambda p:int(p.split("_")[-1].split(".")[0]))
+print("parts",parts,flush=True)
+Xtr=np.vstack([np.load(p) for p in parts]).astype(np.float32)
+mtr=pd.concat([pd.read_csv(p.replace(".npy","_meta.csv")) for p in parts],ignore_index=True)
+ytr=(mtr["membership"]=="member").astype(np.float32).values
+Xv=np.load(S+"mel_val.npy").astype(np.float32)
+mv=pd.read_csv(S+"mel_val_meta.csv"); lab=mv["membership"].notna().values
+yv=(mv.loc[lab,"membership"]=="member").astype(np.float32).values
+print("Xtr",Xtr.shape,"Xv",Xv.shape,flush=True)
+mu=Xtr.mean(0); sd=Xtr.std(0)+1e-6; Xtr=(Xtr-mu)/sd; Xv=(Xv-mu)/sd
+idx=np.random.RandomState(0).permutation(len(Xtr)); cut=int(0.9*len(Xtr))
+tri,vai=idx[:cut],np.sort(idx[cut:])
+Xt=torch.tensor(Xtr[tri]).to(dev); yt=torch.tensor(ytr[tri]).to(dev)
+Xe=torch.tensor(Xtr[vai]).to(dev); ye=ytr[vai]
+Xvl=torch.tensor(Xv[lab]).to(dev); Xall=torch.tensor(Xv).to(dev); D=Xtr.shape[1]
+torch.manual_seed(0); net=nn.Sequential(nn.Linear(D,1024),nn.ReLU(),nn.Dropout(0.4),nn.Linear(1024,1)).to(dev)
+opt=torch.optim.AdamW(net.parameters(),lr=1e-3,weight_decay=1e-4); lf=nn.BCEWithLogitsLoss()
+best=-1;st=None;pat=0
+for ep in range(200):
+    net.train()
+    for bi in range(0,len(Xt),4096):
+        opt.zero_grad(); l=lf(net(Xt[bi:bi+4096]).squeeze(1),yt[bi:bi+4096]); l.backward(); opt.step()
+    net.eval()
+    with torch.no_grad(): ea=roc_auc_score(ye,torch.sigmoid(net(Xe).squeeze(1)).cpu().numpy())
+    if ea>best: best=ea;st={k:v.clone() for k,v in net.state_dict().items()};pat=0
+    else: pat+=1
+    if ep%10==0: print("ep",ep,"holdout %.4f (best %.4f)"%(ea,best),flush=True)
+    if pat>=15: break
+net.load_state_dict(st); net.eval()
+with torch.no_grad():
+    va=roc_auc_score(yv,torch.sigmoid(net(Xvl).squeeze(1)).cpu().numpy())
+    newp=torch.sigmoid(net(Xall).squeeze(1)).cpu().numpy()
+print("MELLUM probe val-labeled AUC=%.4f   (StarCoder2-15b frozen probe=0.870)"%va,flush=True)
+print("INTERPRETATION: labels are StarCoder2 membership; AUC>>0.5 means the signal is largely",flush=True)
+print("corpus-driven and transfers across model families.",flush=True)
+torch.save({"state":st,"mu":mu,"sd":sd,"D":D,"val_auc":va}, S+"probe_mellum.pt")
+mv[["sample_id"]].assign(membership_score=newp).to_csv("/home/people/25275311/mia/sub_mellum_pure.csv",index=False)
+print("MELPROBE_DONE",flush=True)

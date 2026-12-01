@@ -1,0 +1,9 @@
+== /scratch/25275311/s3run/sc3b/submission.csv
+all 2,500 revealed rows       AUC 0.7021  TPR@1%FPR 0.082  S 0.3887  (n=2500)
+no year mentioned             AUC 0.6835  TPR@1%FPR 0.049  S 0.3706  (n=1974)
+nearest-train sim < 0.5       AUC 0.7004  TPR@1%FPR 0.073  S 0.3853  (n=1908)
+nearest-train sim < 0.3       AUC 0.7105  TPR@1%FPR 0.094  S 0.4011  (n=907)
+shortcut-ambiguous mid 50%    AUC 0.6668  TPR@1%FPR 0.043  S 0.3607  (n=1250)
+AUC within shortcut deciles (bias removed): 0.6746
+shortcut alone (no model) AUC: surface 0.6122  char-ngram 0.6826
+exit=0

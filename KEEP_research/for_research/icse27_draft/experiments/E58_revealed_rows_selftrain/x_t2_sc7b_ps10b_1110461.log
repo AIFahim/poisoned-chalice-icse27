@@ -1,0 +1,24 @@
+NVIDIA A100-PCIE-40GB
+train rows 47522 (members 0.500), selection rows 1518
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/515 [00:00<?, ?it/s]Loading weights: 100%|██████████| 515/515 [00:00<00:00, 9565.69it/s]
+[lora] truncated decoder to 16/32 layers
+[lora] on cuda:0: 6.9GiB weights (torch.bfloat16)
+[lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 96 linears  q4=False
+[lora] 1.69 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 1000/8913 loss 0.6390 sel AUC 0.7886  28.7 min  1.73 s/step
+[lora] step 2000/8913 loss 0.6100 sel AUC 0.8158  57.6 min  1.73 s/step
+[lora] step 2971/8913 loss 0.5970 sel AUC 0.8459  85.7 min  1.73 s/step
+[lora] step 3000/8913 loss 0.5327 sel AUC 0.8452  87.1 min  1.74 s/step
+[lora] step 4000/8913 loss 0.4419 sel AUC 0.8478  115.9 min  1.74 s/step
+[lora] step 5000/8913 loss 0.4485 sel AUC 0.8722  144.8 min  1.74 s/step
+[lora] step 5942/8913 loss 0.4224 sel AUC 0.8838  172.0 min  1.74 s/step
+[lora] self-training: +1000 pseudo-labelled evaluation files from epoch 2
+[lora] step 6000/8976 loss 0.3361 sel AUC 0.8787  175.9 min  1.76 s/step
+[lora] step 7000/8976 loss 0.2970 sel AUC 0.8836  204.8 min  1.76 s/step
+[lora] step 8000/8976 loss 0.2926 sel AUC 0.8911  233.7 min  1.75 s/step
+[lora] step 8975/8976 loss 0.2922 sel AUC 0.8907  261.9 min  1.75 s/step
+[lora] best sel AUC 0.8911 at step 8000
+RESULT {"name": "t2_sc7b_ps10b", "auc": 0.8847, "tpr1": 0.3355, "nov": 0.3357, "S": 0.6102, "sel_auc": 0.8911057295870983, "best_step": 8000, "minutes": 262.4}
+exit=0

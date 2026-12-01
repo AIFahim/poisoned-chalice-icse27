@@ -1,0 +1,194 @@
+[{"stream_name":"stderr","time":5.583665817,"data":"/usr/local/lib/python3.12/dist-packages/nbformat/__init__.py:96: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.58373762,"data":"  validate(nb)\n"}
+,{"stream_name":"stderr","time":6.360715572,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.360764051,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.360769799,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.360774697,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.956838825,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.956869249,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.956875857,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.956884368,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":31.141848832,"data":"[data] /kaggle/input/competitions/poisoned-chalice-icse27\n"}
+,{"stream_name":"stdout","time":36.52411774,"data":"[data] train (49040, 3) val (5000, 3)\n"}
+,{"stream_name":"stdout","time":36.527326203,"data":"[model] WARNING: no attached model found; falling back to the Stage 1 id\n"}
+,{"stream_name":"stderr","time":36.818898032999996,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":36.81893623,"data":"\n"}
+,{"stream_name":"stderr","time":36.818941978,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":115.211318362,"data":"The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stderr","time":115.211367727,"data":"\n"}
+,{"stream_name":"stderr","time":115.211373775,"data":"The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stderr","time":115.409828386,"data":"/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:435: UserWarning: \n"}
+,{"stream_name":"stderr","time":115.409871225,"data":"    Found GPU0 Tesla P100-PCIE-16GB which is of cuda capability 6.0.\n"}
+,{"stream_name":"stderr","time":115.409877483,"data":"    Minimum and Maximum cuda capability supported by this version of PyTorch is\n"}
+,{"stream_name":"stderr","time":115.409882859,"data":"    (7.0) - (12.0)\n"}
+,{"stream_name":"stderr","time":115.409887976,"data":"    \n"}
+,{"stream_name":"stderr","time":115.409892834,"data":"  queued_call()\n"}
+,{"stream_name":"stderr","time":115.409897783,"data":"/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:435: UserWarning: \n"}
+,{"stream_name":"stderr","time":115.40990292,"data":"    Please install PyTorch with a following CUDA\n"}
+,{"stream_name":"stderr","time":115.409908086,"data":"    configurations:  12.6 following instructions at\n"}
+,{"stream_name":"stderr","time":115.409929936,"data":"    https://pytorch.org/get-started/locally/\n"}
+,{"stream_name":"stderr","time":115.409934187,"data":"    \n"}
+,{"stream_name":"stderr","time":115.409937855,"data":"  queued_call()\n"}
+,{"stream_name":"stderr","time":115.409941574,"data":"/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:435: UserWarning: \n"}
+,{"stream_name":"stderr","time":115.409945577,"data":"Tesla P100-PCIE-16GB with CUDA capability sm_60 is not compatible with the current PyTorch installation.\n"}
+,{"stream_name":"stderr","time":115.409949749,"data":"The current PyTorch install supports CUDA capabilities sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.\n"}
+,{"stream_name":"stderr","time":115.409953861,"data":"If you want to use the Tesla P100-PCIE-16GB GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/\n"}
+,{"stream_name":"stderr","time":115.409958103,"data":"\n"}
+,{"stream_name":"stderr","time":115.409961925,"data":"  queued_call()\n"}
+,{"stream_name":"stderr","time":115.409965811,"data":"\n"}
+,{"stream_name":"stderr","time":115.409969465,"data":"/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:435: UserWarning: \n"}
+,{"stream_name":"stderr","time":115.409973467,"data":"    Found GPU0 Tesla P100-PCIE-16GB which is of cuda capability 6.0.\n"}
+,{"stream_name":"stderr","time":115.409977516,"data":"    Minimum and Maximum cuda capability supported by this version of PyTorch is\n"}
+,{"stream_name":"stderr","time":115.409981541,"data":"    (7.0) - (12.0)\n"}
+,{"stream_name":"stderr","time":115.409985303,"data":"    \n"}
+,{"stream_name":"stderr","time":115.409988969,"data":"  queued_call()\n"}
+,{"stream_name":"stderr","time":115.409992789,"data":"/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:435: UserWarning: \n"}
+,{"stream_name":"stderr","time":115.409996766,"data":"    Please install PyTorch with a following CUDA\n"}
+,{"stream_name":"stderr","time":115.410000586,"data":"    configurations:  12.6 following instructions at\n"}
+,{"stream_name":"stderr","time":115.410004539,"data":"    https://pytorch.org/get-started/locally/\n"}
+,{"stream_name":"stderr","time":115.410008367,"data":"    \n"}
+,{"stream_name":"stderr","time":115.41001205,"data":"  queued_call()\n"}
+,{"stream_name":"stderr","time":115.410015841,"data":"/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:435: UserWarning: \n"}
+,{"stream_name":"stderr","time":115.410019831,"data":"Tesla P100-PCIE-16GB with CUDA capability sm_60 is not compatible with the current PyTorch installation.\n"}
+,{"stream_name":"stderr","time":115.410023882,"data":"The current PyTorch install supports CUDA capabilities sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.\n"}
+,{"stream_name":"stderr","time":115.410027956,"data":"If you want to use the Tesla P100-PCIE-16GB GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/\n"}
+,{"stream_name":"stderr","time":115.41003214,"data":"\n"}
+,{"stream_name":"stderr","time":115.410035793,"data":"  queued_call()\n"}
+,{"stream_name":"stdout","time":120.209374487,"data":"[model] layers=30 hidden=3072 probe_layers=[8, 15, 22, 30] feat_dim=12288\n"}
+,{"stream_name":"stderr","time":123.633352971,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":123.633419902,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":123.633429732,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":123.633488636,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":123.63359777,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":123.634214851,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":123.634339719,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":123.634351496,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":123.634356148,"data":"Exception encountered at \"In [5]\":\n"}
+,{"stream_name":"stderr","time":123.634360253,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":123.634363998,"data":"AcceleratorError                          Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":123.634367856,"data":"/tmp/ipykernel_23/813326193.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":123.63437216,"data":"     47     print(\"STAGE2_DONE\",flush=True)\n"}
+,{"stream_name":"stderr","time":123.634376475,"data":"     48 \n"}
+,{"stream_name":"stderr","time":123.634380701,"data":"---\u003e 49 main()   # full run: all of train.csv\n"}
+,{"stream_name":"stderr","time":123.634384939,"data":"\n"}
+,{"stream_name":"stderr","time":123.634388862,"data":"/tmp/ipykernel_23/813326193.py in main(limit_train)\n"}
+,{"stream_name":"stderr","time":123.634392335,"data":"     18     path=resolve_model_path(); tok,model,layers,H=load_target(path)\n"}
+,{"stream_name":"stderr","time":123.634395768,"data":"     19 \n"}
+,{"stream_name":"stderr","time":123.634399095,"data":"---\u003e 20     Xtr=featurize(train[\"content\"].tolist(),tok,model,layers,H,\"train\")\n"}
+,{"stream_name":"stderr","time":123.634402827,"data":"     21     Xv =featurize(val[\"content\"].tolist(),  tok,model,layers,H,\"val\")\n"}
+,{"stream_name":"stderr","time":123.634406432,"data":"     22     ytr=(train[\"membership\"]==\"member\").astype(np.float32).values\n"}
+,{"stream_name":"stderr","time":123.63441011,"data":"\n"}
+,{"stream_name":"stderr","time":123.634413731,"data":"/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py in decorate_context(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634424024,"data":"    122         # pyrefly: ignore [bad-context-manager]\n"}
+,{"stream_name":"stderr","time":123.634440592,"data":"    123         with ctx_factory():\n"}
+,{"stream_name":"stderr","time":123.634444566,"data":"--\u003e 124             return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634448645,"data":"    125 \n"}
+,{"stream_name":"stderr","time":123.634452191,"data":"    126     return decorate_context\n"}
+,{"stream_name":"stderr","time":123.634456226,"data":"\n"}
+,{"stream_name":"stderr","time":123.634460141,"data":"/tmp/ipykernel_23/3175436203.py in featurize(texts, tok, model, layers, H, tag)\n"}
+,{"stream_name":"stderr","time":123.634463846,"data":"      6         enc=tok(str(t),return_tensors=\"pt\",truncation=True,max_length=MAXLEN).to(dev)\n"}
+,{"stream_name":"stderr","time":123.634467686,"data":"      7         if enc[\"input_ids\"].shape[1]\u003c2: continue          # rule 03: leave zeros, still scored\n"}
+,{"stream_name":"stderr","time":123.634471417,"data":"----\u003e 8         hs=model(**enc).hidden_states\n"}
+,{"stream_name":"stderr","time":123.634474958,"data":"      9         out[i]=np.concatenate([hs[l][0].float().mean(0).cpu().numpy() for l in layers])\n"}
+,{"stream_name":"stderr","time":123.634478881,"data":"     10         if (i+1)%2000==0: print(f\"  [{tag}] {i+1}/{len(texts)}\",flush=True)\n"}
+,{"stream_name":"stderr","time":123.634491992,"data":"\n"}
+,{"stream_name":"stderr","time":123.634495386,"data":"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py in _wrapped_call_impl(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.63449896,"data":"   1774             return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]\n"}
+,{"stream_name":"stderr","time":123.634502671,"data":"   1775         else:\n"}
+,{"stream_name":"stderr","time":123.634511645,"data":"-\u003e 1776             return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.63451473,"data":"   1777 \n"}
+,{"stream_name":"stderr","time":123.634516914,"data":"   1778     # torchrec tests the code consistency with the following code\n"}
+,{"stream_name":"stderr","time":123.634519221,"data":"\n"}
+,{"stream_name":"stderr","time":123.634522873,"data":"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py in _call_impl(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634537905,"data":"   1785                 or _global_backward_pre_hooks or _global_backward_hooks\n"}
+,{"stream_name":"stderr","time":123.634542001,"data":"   1786                 or _global_forward_hooks or _global_forward_pre_hooks):\n"}
+,{"stream_name":"stderr","time":123.634546112,"data":"-\u003e 1787             return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634549931,"data":"   1788 \n"}
+,{"stream_name":"stderr","time":123.634553874,"data":"   1789         result = None\n"}
+,{"stream_name":"stderr","time":123.634557624,"data":"\n"}
+,{"stream_name":"stderr","time":123.634561421,"data":"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py in wrapper(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634565196,"data":"    833         if return_dict_passed is not None:\n"}
+,{"stream_name":"stderr","time":123.634569101,"data":"    834             return_dict = return_dict_passed\n"}
+,{"stream_name":"stderr","time":123.634573032,"data":"--\u003e 835         output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634576781,"data":"    836         if not return_dict and not isinstance(output, tuple):\n"}
+,{"stream_name":"stderr","time":123.634580248,"data":"    837             output = output.to_tuple()\n"}
+,{"stream_name":"stderr","time":123.634583645,"data":"\n"}
+,{"stream_name":"stderr","time":123.6345869,"data":"/usr/local/lib/python3.12/dist-packages/transformers/models/starcoder2/modeling_starcoder2.py in forward(self, input_ids, attention_mask, position_ids, past_key_values, inputs_embeds, labels, use_cache, cache_position, logits_to_keep, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634592363,"data":"    467         \"Hey, are you conscious? Can you talk to me?\\nI'm not conscious, but I can talk to you.\"\n"}
+,{"stream_name":"stderr","time":123.634596147,"data":"    468         ```\"\"\"\n"}
+,{"stream_name":"stderr","time":123.634599673,"data":"--\u003e 469         outputs: BaseModelOutputWithPast = self.model(\n"}
+,{"stream_name":"stderr","time":123.634603221,"data":"    470             input_ids=input_ids,\n"}
+,{"stream_name":"stderr","time":123.634606685,"data":"    471             attention_mask=attention_mask,\n"}
+,{"stream_name":"stderr","time":123.634610046,"data":"\n"}
+,{"stream_name":"stderr","time":123.634613285,"data":"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py in _wrapped_call_impl(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634616868,"data":"   1774             return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]\n"}
+,{"stream_name":"stderr","time":123.634620418,"data":"   1775         else:\n"}
+,{"stream_name":"stderr","time":123.634628615,"data":"-\u003e 1776             return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.63463307,"data":"   1777 \n"}
+,{"stream_name":"stderr","time":123.634637823,"data":"   1778     # torchrec tests the code consistency with the following code\n"}
+,{"stream_name":"stderr","time":123.634642296,"data":"\n"}
+,{"stream_name":"stderr","time":123.634646096,"data":"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py in _call_impl(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634649336,"data":"   1785                 or _global_backward_pre_hooks or _global_backward_hooks\n"}
+,{"stream_name":"stderr","time":123.634652588,"data":"   1786                 or _global_forward_hooks or _global_forward_pre_hooks):\n"}
+,{"stream_name":"stderr","time":123.634656235,"data":"-\u003e 1787             return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634659705,"data":"   1788 \n"}
+,{"stream_name":"stderr","time":123.634662788,"data":"   1789         result = None\n"}
+,{"stream_name":"stderr","time":123.63466649,"data":"\n"}
+,{"stream_name":"stderr","time":123.634670724,"data":"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py in wrapper(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634674758,"data":"   1000                         outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.63467851,"data":"   1001                 else:\n"}
+,{"stream_name":"stderr","time":123.634682062,"data":"-\u003e 1002                     outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634685954,"data":"   1003             except TypeError as original_exception:\n"}
+,{"stream_name":"stderr","time":123.634689819,"data":"   1004                 # If we get a TypeError, it's possible that the model is not receiving the recordable kwargs correctly.\n"}
+,{"stream_name":"stderr","time":123.63469357,"data":"\n"}
+,{"stream_name":"stderr","time":123.634697423,"data":"/usr/local/lib/python3.12/dist-packages/transformers/models/starcoder2/modeling_starcoder2.py in forward(self, input_ids, attention_mask, position_ids, past_key_values, inputs_embeds, use_cache, cache_position, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634701387,"data":"    370 \n"}
+,{"stream_name":"stderr","time":123.634704812,"data":"    371         if inputs_embeds is None:\n"}
+,{"stream_name":"stderr","time":123.634708727,"data":"--\u003e 372             inputs_embeds = self.embed_tokens(input_ids)\n"}
+,{"stream_name":"stderr","time":123.634712934,"data":"    373 \n"}
+,{"stream_name":"stderr","time":123.63471701,"data":"    374         if use_cache and past_key_values is None:\n"}
+,{"stream_name":"stderr","time":123.634721061,"data":"\n"}
+,{"stream_name":"stderr","time":123.634724584,"data":"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py in _wrapped_call_impl(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634728456,"data":"   1774             return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]\n"}
+,{"stream_name":"stderr","time":123.634732976,"data":"   1775         else:\n"}
+,{"stream_name":"stderr","time":123.634737092,"data":"-\u003e 1776             return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634752984,"data":"   1777 \n"}
+,{"stream_name":"stderr","time":123.634757014,"data":"   1778     # torchrec tests the code consistency with the following code\n"}
+,{"stream_name":"stderr","time":123.634761101,"data":"\n"}
+,{"stream_name":"stderr","time":123.634764386,"data":"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py in _call_impl(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634773697,"data":"   1785                 or _global_backward_pre_hooks or _global_backward_hooks\n"}
+,{"stream_name":"stderr","time":123.634777472,"data":"   1786                 or _global_forward_hooks or _global_forward_pre_hooks):\n"}
+,{"stream_name":"stderr","time":123.634781615,"data":"-\u003e 1787             return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":123.634785503,"data":"   1788 \n"}
+,{"stream_name":"stderr","time":123.634789507,"data":"   1789         result = None\n"}
+,{"stream_name":"stderr","time":123.634793409,"data":"\n"}
+,{"stream_name":"stderr","time":123.634797297,"data":"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/sparse.py in forward(self, input)\n"}
+,{"stream_name":"stderr","time":123.634801391,"data":"    189 \n"}
+,{"stream_name":"stderr","time":123.634805404,"data":"    190     def forward(self, input: Tensor) -\u003e Tensor:\n"}
+,{"stream_name":"stderr","time":123.634809662,"data":"--\u003e 191         return F.embedding(\n"}
+,{"stream_name":"stderr","time":123.634813578,"data":"    192             input,\n"}
+,{"stream_name":"stderr","time":123.634817377,"data":"    193             self.weight,\n"}
+,{"stream_name":"stderr","time":123.634821352,"data":"\n"}
+,{"stream_name":"stderr","time":123.634825957,"data":"/usr/local/lib/python3.12/dist-packages/torch/nn/functional.py in embedding(input, weight, padding_idx, max_norm, norm_type, scale_grad_by_freq, sparse)\n"}
+,{"stream_name":"stderr","time":123.634830081,"data":"   2565         # remove once script supports set_grad_enabled\n"}
+,{"stream_name":"stderr","time":123.634834174,"data":"   2566         _no_grad_embedding_renorm_(weight, input, max_norm, norm_type)\n"}
+,{"stream_name":"stderr","time":123.63483885,"data":"-\u003e 2567     return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)\n"}
+,{"stream_name":"stderr","time":123.634843404,"data":"   2568 \n"}
+,{"stream_name":"stderr","time":123.634846889,"data":"   2569 \n"}
+,{"stream_name":"stderr","time":123.634850536,"data":"\n"}
+,{"stream_name":"stderr","time":123.634854222,"data":"AcceleratorError: CUDA error: no kernel image is available for execution on the device\n"}
+,{"stream_name":"stderr","time":123.634858143,"data":"Search for `cudaErrorNoKernelImageForDevice' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n"}
+,{"stream_name":"stderr","time":123.634862375,"data":"CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\n"}
+,{"stream_name":"stderr","time":123.634866229,"data":"For debugging consider passing CUDA_LAUNCH_BLOCKING=1\n"}
+,{"stream_name":"stderr","time":123.63487018,"data":"Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
+,{"stream_name":"stderr","time":123.634874162,"data":"\n"}
+,{"stream_name":"stderr","time":123.634878082,"data":"\n"}
+,{"stream_name":"stderr","time":126.252727656,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":126.252771718,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":126.543262458,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":126.54329369,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":129.059674552,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":129.384606344,"data":"[NbConvertApp] Writing 134835 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":131.809145066,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":132.677564356,"data":"[NbConvertApp] Writing 423846 bytes to __results__.html\n"}
+]

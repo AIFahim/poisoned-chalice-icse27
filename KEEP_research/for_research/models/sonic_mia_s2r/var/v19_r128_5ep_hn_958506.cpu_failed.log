@@ -1,0 +1,11 @@
+NVIDIA H100 PCIe
+/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/cuda/__init__.py:129: UserWarning: CUDA initialization: CUDA driver initialization failed, you might not have a CUDA gpu. (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:108.)
+  return torch._C._cuda_getDeviceCount() > 0
+[   0.0m] device=cpu dtype=torch.float32 gpus=0 budget=8.5h
+[   0.0m] evaluation CSV: validation.csv  rows=5000
+[   0.0m] model from $PC_MODEL_PATH: bigcode/starcoder2-3b
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 442/483 [00:00<00:00, 4418.78it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 4438.13it/s]
+[   0.1m] model: layers=30 hidden=3072 vocab=49152 dtype=torch.float32 replicas=1
+slurmstepd: error: *** JOB 958506 ON sonicgpu8 CANCELLED AT 2026-10-07T02:19:12 ***

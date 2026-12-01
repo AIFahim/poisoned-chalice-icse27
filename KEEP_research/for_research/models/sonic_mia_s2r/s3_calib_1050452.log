@@ -1,0 +1,109 @@
+== raw zero-training attacks (no labels used)
+  sc3b loss                          AUC 0.5599  TPR1 0.013  S 0.2825
+  sc3b mink20                        AUC 0.5652  TPR1 0.013  S 0.2854
+  sc3b minkpp20                      AUC 0.4153  TPR1 0.019  S 0.2182
+  sc3b zlib                          AUC 0.5823  TPR1 0.020  S 0.2979
+  sc7b loss                          AUC 0.5631  TPR1 0.019  S 0.2868
+  sc7b mink20                        AUC 0.5686  TPR1 0.020  S 0.2897
+  sc7b minkpp20                      AUC 0.4119  TPR1 0.012  S 0.2121
+  sc7b zlib                          AUC 0.5865  TPR1 0.020  S 0.3003
+  mel4b loss                         AUC 0.5773  TPR1 0.022  S 0.2961
+  mel4b mink20                       AUC 0.5837  TPR1 0.022  S 0.2993
+  mel4b minkpp20                     AUC 0.3898  TPR1 0.005  S 0.1980
+  mel4b zlib                         AUC 0.6063  TPR1 0.020  S 0.3111
+  smol17 loss                        AUC 0.5269  TPR1 0.015  S 0.2681
+  smol17 mink20                      AUC 0.5302  TPR1 0.015  S 0.2702
+  smol17 minkpp20                    AUC 0.4561  TPR1 0.018  S 0.2370
+  smol17 zlib                        AUC 0.5545  TPR1 0.015  S 0.2829
+  smol3 loss                         AUC 0.5295  TPR1 0.020  S 0.2712
+  smol3 mink20                       AUC 0.5345  TPR1 0.023  S 0.2752
+  smol3 minkpp20                     AUC 0.4504  TPR1 0.014  S 0.2326
+  smol3 zlib                         AUC 0.5623  TPR1 0.015  S 0.2884
+== calibrator over the target's own signals (train.csv labels)
+  sc3b cal                           AUC 0.6292  TPR1 0.020  S 0.3230
+  sc7b cal                           AUC 0.6331  TPR1 0.021  S 0.3255
+  mel4b cal                          AUC 0.6807  TPR1 0.029  S 0.3538
+  smol17 cal                         AUC 0.5793  TPR1 0.023  S 0.3010
+  smol3 cal                          AUC 0.5880  TPR1 0.020  S 0.3026
+== calibrator over target-minus-reference differences
+  sc3b - ref sc7b                    AUC 0.5468  TPR1 0.016  S 0.2815
+  sc3b + (- ref sc7b) both           AUC 0.6456  TPR1 0.024  S 0.3339
+  sc3b - ref mel4b                   AUC 0.6238  TPR1 0.025  S 0.3251
+  sc3b + (- ref mel4b) both          AUC 0.6828  TPR1 0.044  S 0.3612
+  sc3b - ref smol17                  AUC 0.5994  TPR1 0.025  S 0.3112
+  sc3b + (- ref smol17) both         AUC 0.6485  TPR1 0.026  S 0.3348
+  sc3b - ref smol3                   AUC 0.5762  TPR1 0.011  S 0.2938
+  sc3b + (- ref smol3) both          AUC 0.6359  TPR1 0.025  S 0.3295
+  sc7b - ref sc3b                    AUC 0.5468  TPR1 0.016  S 0.2815
+  sc7b + (- ref sc3b) both           AUC 0.6455  TPR1 0.024  S 0.3339
+  sc7b - ref mel4b                   AUC 0.6193  TPR1 0.032  S 0.3269
+  sc7b + (- ref mel4b) both          AUC 0.6822  TPR1 0.035  S 0.3563
+  sc7b - ref smol17                  AUC 0.6030  TPR1 0.031  S 0.3166
+  sc7b + (- ref smol17) both         AUC 0.6552  TPR1 0.034  S 0.3428
+  sc7b - ref smol3                   AUC 0.5840  TPR1 0.016  S 0.2999
+  sc7b + (- ref smol3) both          AUC 0.6428  TPR1 0.029  S 0.3337
+  mel4b - ref sc3b                   AUC 0.6238  TPR1 0.025  S 0.3251
+  mel4b + (- ref sc3b) both          AUC 0.6828  TPR1 0.043  S 0.3608
+  mel4b - ref sc7b                   AUC 0.6193  TPR1 0.032  S 0.3269
+  mel4b + (- ref sc7b) both          AUC 0.6821  TPR1 0.035  S 0.3563
+  mel4b - ref smol17                 AUC 0.6551  TPR1 0.038  S 0.3449
+  mel4b + (- ref smol17) both        AUC 0.6977  TPR1 0.044  S 0.3711
+  mel4b - ref smol3                  AUC 0.6439  TPR1 0.020  S 0.3322
+  mel4b + (- ref smol3) both         AUC 0.6949  TPR1 0.051  S 0.3713
+  smol17 - ref sc3b                  AUC 0.5994  TPR1 0.025  S 0.3112
+  smol17 + (- ref sc3b) both         AUC 0.6484  TPR1 0.026  S 0.3351
+  smol17 - ref sc7b                  AUC 0.6030  TPR1 0.031  S 0.3166
+  smol17 + (- ref sc7b) both         AUC 0.6551  TPR1 0.035  S 0.3423
+  smol17 - ref mel4b                 AUC 0.6551  TPR1 0.038  S 0.3449
+  smol17 + (- ref mel4b) both        AUC 0.6977  TPR1 0.044  S 0.3711
+  smol17 - ref smol3                 AUC 0.5260  TPR1 0.020  S 0.2732
+  smol17 + (- ref smol3) both        AUC 0.5903  TPR1 0.025  S 0.3064
+  smol3 - ref sc3b                   AUC 0.5762  TPR1 0.011  S 0.2938
+  smol3 + (- ref sc3b) both          AUC 0.6359  TPR1 0.025  S 0.3295
+  smol3 - ref sc7b                   AUC 0.5840  TPR1 0.016  S 0.2999
+  smol3 + (- ref sc7b) both          AUC 0.6428  TPR1 0.029  S 0.3341
+  smol3 - ref mel4b                  AUC 0.6439  TPR1 0.020  S 0.3322
+  smol3 + (- ref mel4b) both         AUC 0.6950  TPR1 0.051  S 0.3709
+  smol3 - ref smol17                 AUC 0.5260  TPR1 0.020  S 0.2732
+  smol3 + (- ref smol17) both        AUC 0.5904  TPR1 0.025  S 0.3064
+== transfer: weights fitted on A, applied unchanged to B
+  fit sc3b -> apply sc7b             AUC 0.6315  TPR1 0.023  S 0.3255
+  fit sc3b -> apply mel4b            AUC 0.6818  TPR1 0.026  S 0.3529
+  fit sc3b -> apply smol17           AUC 0.5783  TPR1 0.023  S 0.2998
+  fit sc3b -> apply smol3            AUC 0.5864  TPR1 0.021  S 0.3034
+  fit sc7b -> apply sc3b             AUC 0.6284  TPR1 0.016  S 0.3212
+  fit sc7b -> apply mel4b            AUC 0.6836  TPR1 0.031  S 0.3542
+  fit sc7b -> apply smol17           AUC 0.5778  TPR1 0.021  S 0.2987
+  fit sc7b -> apply smol3            AUC 0.5885  TPR1 0.022  S 0.3047
+  fit mel4b -> apply sc3b            AUC 0.6279  TPR1 0.017  S 0.3213
+  fit mel4b -> apply sc7b            AUC 0.6294  TPR1 0.021  S 0.3236
+  fit mel4b -> apply smol17          AUC 0.5765  TPR1 0.023  S 0.3000
+  fit mel4b -> apply smol3           AUC 0.5855  TPR1 0.021  S 0.3033
+  fit smol17 -> apply sc3b           AUC 0.6278  TPR1 0.016  S 0.3208
+  fit smol17 -> apply sc7b           AUC 0.6315  TPR1 0.021  S 0.3258
+  fit smol17 -> apply mel4b          AUC 0.6822  TPR1 0.026  S 0.3515
+  fit smol17 -> apply smol3          AUC 0.5877  TPR1 0.018  S 0.3023
+  fit smol3 -> apply sc3b            AUC 0.6294  TPR1 0.018  S 0.3219
+  fit smol3 -> apply sc7b            AUC 0.6318  TPR1 0.030  S 0.3278
+  fit smol3 -> apply mel4b           AUC 0.6779  TPR1 0.029  S 0.3501
+  fit smol3 -> apply smol17          AUC 0.5784  TPR1 0.026  S 0.3006
+== model-free floor: same calibrator over length only
+  noLM length+compressibility        AUC 0.5245  TPR1 0.014  S 0.2704
+  noLM ntok only                     AUC 0.5263  TPR1 0.020  S 0.2733
+  sc3b scalars LR                    AUC 0.6292  TPR1 0.020  S 0.3230
+  sc3b scalars GBM                   AUC 0.6421  TPR1 0.061  S 0.3468
+  sc3b +hist LR                      AUC 0.6356  TPR1 0.020  S 0.3274
+  sc3b +hist GBM                     AUC 0.6439  TPR1 0.039  S 0.3390
+  sc3b +grad LR                      AUC 0.6515  TPR1 0.029  S 0.3397
+  sc3b +grad GBM                     AUC 0.6572  TPR1 0.047  S 0.3488
+  sc3b +ffn LR                       AUC 0.6381  TPR1 0.038  S 0.3371
+  sc3b +ffn GBM                      AUC 0.6785  TPR1 0.053  S 0.3690
+  sc3b +hist+grad+ffn LR             AUC 0.6574  TPR1 0.035  S 0.3458
+  sc3b +hist+grad+ffn GBM            AUC 0.6826  TPR1 0.056  S 0.3679
+  sc3b grad only LR                  AUC 0.6012  TPR1 0.020  S 0.3129
+  sc3b grad only GBM                 AUC 0.6010  TPR1 0.018  S 0.3092
+  sc3b ffn only LR                   AUC 0.6054  TPR1 0.021  S 0.3128
+  sc3b ffn only GBM                  AUC 0.6338  TPR1 0.044  S 0.3422
+  sc3b all + ref(mel4b,smol17) LR    AUC 0.7186  TPR1 0.049  S 0.3832
+  sc3b all + ref(mel4b,smol17) GBM   AUC 0.7457  TPR1 0.076  S 0.4106
+exit=0

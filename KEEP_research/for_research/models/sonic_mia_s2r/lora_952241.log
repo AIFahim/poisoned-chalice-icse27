@@ -1,0 +1,17 @@
+NVIDIA L40S
+=== S2 Mellum-4b-base start Tue  6 Oct 03:23:41 IST 2026
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights:   1%|          | 2/273 [00:00<00:15, 17.44it/s]Loading weights:  15%|█▍        | 40/273 [00:00<00:01, 213.05it/s]Loading weights:  28%|██▊       | 77/273 [00:00<00:00, 276.64it/s]Loading weights:  42%|████▏     | 114/273 [00:00<00:00, 307.60it/s]Loading weights:  56%|█████▌    | 152/273 [00:00<00:00, 332.32it/s]Loading weights:  69%|██████▉   | 189/273 [00:00<00:00, 343.95it/s]Loading weights:  83%|████████▎ | 226/273 [00:00<00:00, 351.87it/s]Loading weights:  96%|█████████▋| 263/273 [00:00<00:00, 356.80it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 319.67it/s]
+[lora] loaded torch.bfloat16  ~4.0B params  free=44GiB
+[lora] truncated decoder to 15/30 layers
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 105 linears  q4=False
+[lora] step 400/3065 loss 0.5662 sel AUC 0.7870  6.3 min  0.97 s/step
+[lora] step 800/3065 loss 0.5192 sel AUC 0.8174  12.8 min  0.97 s/step
+[lora] step 1200/3065 loss 0.5178 sel AUC 0.8541  19.2 min  0.97 s/step
+[lora] step 1600/3065 loss 0.4906 sel AUC 0.8471  25.7 min  0.97 s/step
+[lora] step 2000/3065 loss 0.4773 sel AUC 0.8743  32.1 min  0.97 s/step
+[lora] step 2400/3065 loss 0.4423 sel AUC 0.8876  38.6 min  0.97 s/step
+[lora] step 2800/3065 loss 0.4120 sel AUC 0.8925  45.0 min  0.97 s/step
+[lora] step 3065/3065 loss 0.4264 sel AUC 0.8980  49.4 min  0.97 s/step
+[lora] best sel AUC 0.8980 at step 3065
+LORA_RESULT {"best_auc": 0.8980108429069318, "best_step": 3065, "steps": 3065, "n_steps": 3065, "hist": [[400, 0.787, 6.3], [800, 0.8174, 12.8], [1200, 0.8541, 19.2], [1600, 0.8471, 25.7], [2000, 0.8743, 32.1], [2400, 0.8876, 38.6], [2800, 0.8925, 45.0], [3065, 0.898, 49.4]], "minutes": 49.7, "q4": false, "test_auc": 0.8939913617886179, "test_tpr1": 0.3333333333333333}
+=== LORA_CHAIN_DONE Tue  6 Oct 04:14:55 IST 2026

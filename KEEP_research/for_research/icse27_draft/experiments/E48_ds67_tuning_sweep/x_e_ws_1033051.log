@@ -1,0 +1,21 @@
+NVIDIA L40S
+train rows 47522 (members 0.500), selection rows 1518
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 36/291 [00:00<00:00, 340.93it/s]Loading weights:  24%|██▍       | 71/291 [00:00<00:00, 291.96it/s]Loading weights:  35%|███▍      | 101/291 [00:00<00:01, 184.23it/s]Loading weights:  42%|████▏     | 123/291 [00:00<00:01, 150.87it/s]Loading weights:  48%|████▊     | 141/291 [00:00<00:00, 155.85it/s]Loading weights:  57%|█████▋    | 166/291 [00:00<00:00, 175.02it/s]Loading weights:  66%|██████▌   | 192/291 [00:01<00:00, 194.71it/s]Loading weights:  76%|███████▌  | 221/291 [00:01<00:00, 219.23it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 259.05it/s]
+[lora] truncated decoder to 16/32 layers
+[lora] on cuda:0: 6.3GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 112 linears  q4=False
+[lora] 1.41 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 1000/8913 loss 0.5030 sel AUC 0.8416  24.0 min  1.45 s/step
+[lora] step 2000/8913 loss 0.5166 sel AUC 0.8694  48.2 min  1.45 s/step
+[lora] step 2971/8913 loss 0.4580 sel AUC 0.8969  71.6 min  1.45 s/step
+[lora] step 3000/8913 loss 0.3796 sel AUC 0.8971  72.9 min  1.46 s/step
+[lora] step 4000/8913 loss 0.2665 sel AUC 0.9051  97.0 min  1.46 s/step
+[lora] step 5000/8913 loss 0.2468 sel AUC 0.9099  121.1 min  1.45 s/step
+[lora] step 5942/8913 loss 0.3014 sel AUC 0.9135  143.9 min  1.45 s/step
+[lora] step 6000/8913 loss 0.0880 sel AUC 0.9128  145.8 min  1.46 s/step
+[lora] step 7000/8913 loss 0.0974 sel AUC 0.9088  169.9 min  1.46 s/step
+[lora] step 8000/8913 loss 0.0887 sel AUC 0.9116  194.0 min  1.46 s/step
+[lora] step 8913/8913 loss 0.0818 sel AUC 0.9119  216.0 min  1.45 s/step
+[lora] best sel AUC 0.9135 at step 5942
+RESULT {"name": "ds67_ws", "auc": 0.9103, "tpr1": 0.3371, "nov": 0.3331, "S": 0.6217, "sel_auc": 0.9135397408188597, "best_step": 5942, "minutes": 216.6}
+exit=0

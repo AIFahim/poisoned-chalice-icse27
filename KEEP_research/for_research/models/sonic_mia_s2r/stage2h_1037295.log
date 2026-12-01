@@ -1,0 +1,40 @@
+NVIDIA H100 NVL, 95830 MiB
+16
+               total        used        free      shared  buff/cache   available
+Mem:             502           7         331           0         168         495
+[    0.0 min] manifest 5000 rows; target /scratch/25275311/hf/hub/models--bigcode--starcoder2-7b/snapshots/bb9afde76d7945da5745592525db122d4d729eb1/; GPU NVIDIA H100 NVL
+[    0.0 min] package on disk: 120.7 GiB
+[    0.0 min] target scores reused from /scratch/25275311/s2r/stage2_run/target_scores_a100.npy
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 4260.55it/s]
+[    0.5 min] [lora] on cuda:0: 31.4GiB weights (torch.bfloat16)
+[    0.5 min] [lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 168 linears  q4=False
+[    0.5 min] [lora] loaded init state (340 tensors; unexpected=0)
+[    0.5 min] [lora] best sel AUC nan at step 0
+[    4.2 min] helper cl34: peak GPU 37.2 GiB, peak RAM 7.2 GiB
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/282 [00:00<00:14, 19.37it/s]Loading weights:   6%|▌         | 16/282 [00:00<00:05, 51.62it/s]Loading weights:  11%|█         | 30/282 [00:00<00:04, 55.39it/s]Loading weights:  16%|█▌        | 45/282 [00:00<00:04, 51.03it/s]Loading weights:  22%|██▏       | 61/282 [00:01<00:03, 64.23it/s]Loading weights:  27%|██▋       | 75/282 [00:01<00:02, 77.41it/s]Loading weights:  30%|███       | 85/282 [00:01<00:02, 67.39it/s]Loading weights:  35%|███▌      | 99/282 [00:01<00:02, 70.89it/s]Loading weights:  40%|████      | 113/282 [00:01<00:02, 84.25it/s]Loading weights:  44%|████▎     | 123/282 [00:01<00:02, 78.78it/s]Loading weights:  47%|████▋     | 132/282 [00:01<00:02, 71.61it/s]Loading weights:  51%|█████     | 144/282 [00:02<00:01, 70.50it/s]Loading weights:  54%|█████▍    | 152/282 [00:02<00:02, 47.76it/s]Loading weights:  57%|█████▋    | 160/282 [00:02<00:02, 50.49it/s]Loading weights:  62%|██████▏   | 176/282 [00:02<00:01, 67.67it/s]Loading weights:  66%|██████▌   | 185/282 [00:02<00:01, 65.03it/s]Loading weights:  68%|██████▊   | 193/282 [00:03<00:01, 62.12it/s]Loading weights:  74%|███████▍  | 209/282 [00:03<00:00, 80.50it/s]Loading weights:  78%|███████▊  | 219/282 [00:03<00:00, 79.21it/s]Loading weights:  81%|████████  | 228/282 [00:03<00:00, 76.64it/s]Loading weights:  85%|████████▌ | 240/282 [00:03<00:00, 86.06it/s]Loading weights:  89%|████████▊ | 250/282 [00:03<00:00, 80.41it/s]Loading weights:  92%|█████████▏| 259/282 [00:03<00:00, 75.49it/s]Loading weights:  95%|█████████▍| 267/282 [00:03<00:00, 64.47it/s]Loading weights: 100%|██████████| 282/282 [00:04<00:00, 70.41it/s]
+[    4.9 min] [lora] on cuda:0: 31.1GiB weights (torch.bfloat16)
+[    4.9 min] [lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 217 linears  q4=False
+[    4.9 min] [lora] loaded init state (438 tensors; unexpected=0)
+[    4.9 min] [lora] best sel AUC nan at step 0
+[    8.5 min] helper ds33: peak GPU 65.2 GiB, peak RAM 10.4 GiB
+Loading weights:   0%|          | 0/147 [00:00<?, ?it/s]Loading weights:   7%|▋         | 10/147 [00:00<00:01, 93.68it/s]Loading weights:  14%|█▎        | 20/147 [00:00<00:01, 90.54it/s]Loading weights:  20%|██        | 30/147 [00:00<00:01, 94.22it/s]Loading weights:  27%|██▋       | 40/147 [00:00<00:01, 85.24it/s]Loading weights:  41%|████▏     | 61/147 [00:00<00:00, 121.53it/s]Loading weights:  59%|█████▉    | 87/147 [00:00<00:00, 147.70it/s]Loading weights:  69%|██████▉   | 102/147 [00:01<00:00, 92.81it/s]Loading weights:  81%|████████  | 119/147 [00:01<00:00, 103.69it/s]Loading weights:  90%|████████▉ | 132/147 [00:01<00:00, 100.20it/s]Loading weights: 100%|██████████| 147/147 [00:01<00:00, 111.52it/s]
+[    8.7 min] [lora] on cuda:0: 6.3GiB weights (torch.bfloat16)
+[    8.7 min] [lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 112 linears  q4=False
+[    8.7 min] [lora] loaded init state (228 tensors; unexpected=0)
+[    8.7 min] [lora] best sel AUC nan at step 0
+[    9.7 min] helper ds67: peak GPU 38.9 GiB, peak RAM 11.0 GiB
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   4%|▍         | 12/291 [00:00<00:03, 77.78it/s]Loading weights:   7%|▋         | 20/291 [00:00<00:03, 71.47it/s]Loading weights:  10%|▉         | 28/291 [00:00<00:03, 68.10it/s]Loading weights:  16%|█▌        | 47/291 [00:00<00:02, 102.38it/s]Loading weights:  25%|██▍       | 72/291 [00:00<00:01, 141.20it/s]Loading weights:  35%|███▍      | 101/291 [00:00<00:01, 175.52it/s]Loading weights:  41%|████      | 119/291 [00:00<00:01, 166.09it/s]Loading weights:  48%|████▊     | 140/291 [00:00<00:00, 168.54it/s]Loading weights:  54%|█████▍    | 157/291 [00:01<00:01, 128.06it/s]Loading weights:  59%|█████▉    | 172/291 [00:01<00:01, 111.84it/s]Loading weights:  64%|██████▎   | 185/291 [00:01<00:00, 113.80it/s]Loading weights:  71%|███████   | 207/291 [00:01<00:00, 136.17it/s]Loading weights:  81%|████████  | 235/291 [00:01<00:00, 165.44it/s]Loading weights:  87%|████████▋ | 253/291 [00:01<00:00, 148.97it/s]Loading weights:  92%|█████████▏| 269/291 [00:02<00:00, 139.02it/s]Loading weights:  98%|█████████▊| 284/291 [00:02<00:00, 140.93it/s]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 136.72it/s]
+[   10.1 min] [lora] on cuda:0: 13.8GiB weights (torch.bfloat16)
+[   10.1 min] [lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 168 linears  q4=False
+[   10.1 min] [lora] loaded init state (340 tensors; unexpected=0)
+[   10.1 min] [lora] best sel AUC nan at step 0
+[   11.7 min] helper qw14: peak GPU 21.5 GiB, peak RAM 11.4 GiB
+Loading weights:   0%|          | 0/387 [00:00<?, ?it/s]Loading weights:   5%|▍         | 19/387 [00:00<00:02, 173.94it/s]Loading weights:  10%|▉         | 37/387 [00:00<00:02, 117.69it/s]Loading weights:  14%|█▍        | 56/387 [00:00<00:02, 132.10it/s]Loading weights:  21%|██        | 80/387 [00:00<00:01, 158.61it/s]Loading weights:  27%|██▋       | 104/387 [00:00<00:01, 182.13it/s]Loading weights:  34%|███▍      | 132/387 [00:00<00:01, 205.19it/s]Loading weights:  54%|█████▎    | 208/387 [00:00<00:00, 347.59it/s]Loading weights:  63%|██████▎   | 244/387 [00:00<00:00, 348.40it/s]Loading weights:  72%|███████▏  | 280/387 [00:01<00:00, 286.47it/s]Loading weights:  80%|████████  | 311/387 [00:01<00:00, 290.56it/s]Loading weights:  88%|████████▊ | 342/387 [00:01<00:00, 262.84it/s]Loading weights:  96%|█████████▌| 370/387 [00:01<00:00, 230.74it/s]Loading weights: 100%|██████████| 387/387 [00:01<00:00, 247.23it/s]
+[   12.3 min] [lora] on cuda:0: 30.5GiB weights (torch.bfloat16)
+[   12.3 min] [lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 224 linears  q4=False
+[   12.3 min] [lora] loaded init state (452 tensors; unexpected=0)
+[   12.3 min] [lora] best sel AUC nan at step 0
+[   15.5 min] helper qw32: peak GPU 46.9 GiB, peak RAM 12.1 GiB
+[   15.5 min] wrote /scratch/25275311/s2r/stage2_run/submission.csv components ['target', 'cl34', 'ds33', 'ds67', 'qw14', 'qw32']
+[   15.5 min] STATS {"helper cl34": {"minutes": 4.2, "peak_gpu_gib": 37.2, "peak_ram_gib": 7.2}, "helper ds33": {"minutes": 8.5, "peak_gpu_gib": 65.2, "peak_ram_gib": 10.4}, "helper ds67": {"minutes": 9.7, "peak_gpu_gib": 38.9, "peak_ram_gib": 11.0}, "helper qw14": {"minutes": 11.7, "peak_gpu_gib": 21.5, "peak_ram_gib": 11.4}, "helper qw32": {"minutes": 15.5, "peak_gpu_gib": 46.9, "peak_ram_gib": 12.1}, "total_minutes": 15.5, "package_gib": 120.7}
+exit=0

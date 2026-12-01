@@ -1,0 +1,12 @@
+NVIDIA L40S
+train rows 47522 (members 0.500), selection rows 1518
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/515 [00:00<?, ?it/s]Loading weights:   8%|▊         | 39/515 [00:00<00:01, 261.87it/s]Loading weights:  13%|█▎        | 66/515 [00:00<00:02, 202.85it/s]Loading weights:  18%|█▊        | 94/515 [00:00<00:02, 209.35it/s]Loading weights:  25%|██▍       | 128/515 [00:00<00:01, 247.91it/s]Loading weights:  30%|██▉       | 154/515 [00:00<00:01, 242.15it/s]Loading weights:  35%|███▍      | 179/515 [00:00<00:01, 238.14it/s]Loading weights:  40%|███▉      | 204/515 [00:00<00:01, 224.51it/s]Loading weights:  44%|████▍     | 227/515 [00:01<00:01, 217.95it/s]Loading weights:  48%|████▊     | 249/515 [00:01<00:01, 199.97it/s]Loading weights:  53%|█████▎    | 274/515 [00:01<00:01, 199.48it/s]Loading weights:  59%|█████▉    | 306/515 [00:01<00:00, 229.15it/s]Loading weights:  64%|██████▍   | 330/515 [00:01<00:00, 208.90it/s]Loading weights:  68%|██████▊   | 352/515 [00:01<00:00, 178.89it/s]Loading weights:  73%|███████▎  | 374/515 [00:01<00:00, 179.45it/s]Loading weights:  78%|███████▊  | 404/515 [00:01<00:00, 203.41it/s]Loading weights:  83%|████████▎ | 426/515 [00:02<00:00, 193.70it/s]Loading weights:  89%|████████▊ | 456/515 [00:02<00:00, 216.36it/s]Loading weights:  95%|█████████▌| 490/515 [00:02<00:00, 248.68it/s]Loading weights: 100%|██████████| 515/515 [00:02<00:00, 221.68it/s]
+[lora] truncated decoder to 16/32 layers
+[lora] on cuda:0: 6.9GiB weights (torch.bfloat16)
+[lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 96 linears  q4=False
+[lora] 1.70 s/step -> schedule over 8913 of 8913 steps (3 epochs)
+[lora] step 1000/8913 loss 0.6387 sel AUC 0.7882  28.8 min  1.74 s/step
+[lora] step 2000/8913 loss 0.5893 sel AUC 0.8231  57.9 min  1.74 s/step
+slurmstepd: error: *** JOB 1101672 ON sonicgpu19 CANCELLED AT 2026-11-10T15:27:41 ***

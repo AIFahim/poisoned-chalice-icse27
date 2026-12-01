@@ -1,0 +1,45 @@
+pool 60000 FSE files, 1518 selection rows
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  11%|█         | 23/219 [00:00<00:00, 197.47it/s]Loading weights:  21%|██        | 46/219 [00:00<00:00, 212.35it/s]Loading weights:  34%|███▍      | 75/219 [00:00<00:00, 181.17it/s]Loading weights:  43%|████▎     | 94/219 [00:00<00:01, 100.69it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 281.92it/s]
+[lora] on cuda:0: 31.4GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 168 linears  q4=False
+[lora] loaded init state (340 tensors; unexpected=0)
+[lora] best sel AUC nan at step 0
+helper cl34: selection AUC 0.9218
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 56/282 [00:00<00:00, 373.85it/s]Loading weights:  33%|███▎      | 94/282 [00:00<00:01, 140.95it/s]Loading weights:  41%|████      | 115/282 [00:01<00:01, 87.06it/s]Loading weights:  46%|████▌     | 129/282 [00:01<00:01, 86.88it/s]Loading weights:  50%|█████     | 141/282 [00:01<00:01, 91.64it/s]Loading weights:  54%|█████▍    | 153/282 [00:01<00:01, 92.14it/s]Loading weights:  58%|█████▊    | 164/282 [00:01<00:01, 73.87it/s]Loading weights:  63%|██████▎   | 177/282 [00:01<00:01, 75.51it/s]Loading weights:  69%|██████▉   | 194/282 [00:02<00:01, 64.71it/s]Loading weights:  72%|███████▏  | 202/282 [00:02<00:01, 65.87it/s]Loading weights:  77%|███████▋  | 217/282 [00:02<00:00, 78.52it/s]Loading weights:  80%|████████  | 226/282 [00:02<00:00, 80.33it/s]Loading weights:  83%|████████▎ | 235/282 [00:02<00:00, 70.26it/s]Loading weights:  86%|████████▌ | 243/282 [00:02<00:00, 57.26it/s]Loading weights:  89%|████████▊ | 250/282 [00:03<00:00, 45.65it/s]Loading weights: 100%|██████████| 282/282 [00:03<00:00, 87.81it/s]
+[lora] on cuda:0: 31.1GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 217 linears  q4=False
+[lora] loaded init state (438 tensors; unexpected=0)
+[lora] best sel AUC nan at step 0
+helper ds33: selection AUC 0.9240
+Loading weights:   0%|          | 0/147 [00:00<?, ?it/s]Loading weights:   7%|▋         | 11/147 [00:00<00:03, 42.58it/s]Loading weights:  12%|█▏        | 18/147 [00:00<00:03, 42.12it/s]Loading weights:  16%|█▌        | 23/147 [00:00<00:03, 38.74it/s]Loading weights:  37%|███▋      | 55/147 [00:00<00:00, 106.90it/s]Loading weights:  59%|█████▊    | 86/147 [00:00<00:00, 113.56it/s]Loading weights:  73%|███████▎  | 108/147 [00:01<00:00, 107.61it/s]Loading weights:  82%|████████▏ | 120/147 [00:01<00:00, 98.08it/s] Loading weights:  89%|████████▉ | 131/147 [00:01<00:00, 90.75it/s]Loading weights: 100%|██████████| 147/147 [00:01<00:00, 97.82it/s]
+[lora] on cuda:0: 6.3GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 112 linears  q4=False
+[lora] loaded init state (228 tensors; unexpected=0)
+[lora] best sel AUC nan at step 0
+helper ds67: selection AUC 0.9142
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   9%|▉         | 26/291 [00:00<00:01, 218.55it/s]Loading weights:  16%|█▋        | 48/291 [00:00<00:02, 105.17it/s]Loading weights:  22%|██▏       | 63/291 [00:00<00:01, 114.14it/s]Loading weights:  27%|██▋       | 80/291 [00:00<00:01, 111.52it/s]Loading weights:  34%|███▎      | 98/291 [00:00<00:01, 101.60it/s]Loading weights:  39%|███▉      | 113/291 [00:01<00:01, 109.45it/s]Loading weights:  43%|████▎     | 125/291 [00:01<00:01, 88.40it/s] Loading weights:  51%|█████     | 147/291 [00:01<00:01, 99.76it/s]Loading weights:  54%|█████▍    | 158/291 [00:01<00:01, 81.75it/s]Loading weights:  67%|██████▋   | 194/291 [00:01<00:00, 121.70it/s]Loading weights:  77%|███████▋  | 223/291 [00:01<00:00, 145.52it/s]Loading weights:  83%|████████▎ | 241/291 [00:02<00:00, 128.04it/s]Loading weights:  88%|████████▊ | 255/291 [00:02<00:00, 128.46it/s]Loading weights:  92%|█████████▏| 269/291 [00:02<00:00, 107.84it/s]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 119.51it/s]
+[lora] on cuda:0: 13.8GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 168 linears  q4=False
+[lora] loaded init state (340 tensors; unexpected=0)
+[lora] best sel AUC nan at step 0
+helper qw14: selection AUC 0.9218
+Loading weights:   0%|          | 0/387 [00:00<?, ?it/s]Loading weights:   1%|▏         | 5/387 [00:00<00:07, 47.92it/s]Loading weights:   3%|▎         | 10/387 [00:00<00:08, 46.02it/s]Loading weights:   4%|▍         | 16/387 [00:00<00:07, 48.57it/s]Loading weights:  11%|█▏        | 44/387 [00:00<00:03, 108.82it/s]Loading weights: 100%|██████████| 387/387 [00:00<00:00, 658.05it/s]
+[lora] on cuda:0: 30.5GiB weights (torch.bfloat16)
+[lora] targets=['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']  wrapped 224 linears  q4=False
+[lora] loaded init state (452 tensors; unexpected=0)
+[lora] best sel AUC nan at step 0
+helper qw32: selection AUC 0.9247
+teacher (mean z) selection AUC 0.9456; pool mean p 0.252
+Traceback (most recent call last):
+  File "/home/people/25275311/mia/src/s4_teach.py", line 45, in <module>
+    out = pool[["content", "lang"]].copy(); out["p"] = p[:nP]
+          ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/pandas/core/frame.py", line 4384, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 6302, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 6355, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['lang'] not in index"
+exit=1

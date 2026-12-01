@@ -1,0 +1,1 @@
+Official Poisoned-Chalice train/validation rows (49040 + 5000), sampled from the lenovo working copy that has been verified against the live leaderboard row-matching (multiple full-score submissions with these sample_ids). sha256(content.lstrip()) == sample_id suffix for 98.6% rows (1.4% use variant normalizations, ids still official).

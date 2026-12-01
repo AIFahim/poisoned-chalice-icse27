@@ -1,0 +1,7 @@
+[90mHint: A new version of huggingface_hub (2.1.1) is available! You are using version 1.30.0.
+To update, run: hf update[0m
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g --claude` to teach your AI agents how to use the `hf` CLI.[0m
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:01,  6.94it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 35.90it/s]Fetching 10 files: 100%|██████████| 10/10 [00:12<00:00,  1.29s/it]
+[32m✓ Downloaded[0m
+  path: /scratch/25275311/hf/hub/models--HuggingFaceTB--SmolLM2-1.7B/snapshots/effd688a12921b4cc83e3312b6feb579f70f9c71

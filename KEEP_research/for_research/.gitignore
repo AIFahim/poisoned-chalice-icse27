@@ -1,0 +1,9 @@
+data/*.csv
+data/*.zip
+*.zip
+.venv/
+**/__pycache__/
+*.pyc
+models/
+hf_cache/
+.env

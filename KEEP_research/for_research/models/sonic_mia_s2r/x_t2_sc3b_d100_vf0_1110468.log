@@ -1,0 +1,23 @@
+NVIDIA H100 NVL
+train rows 48805 (members 0.500), selection rows 1518
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:02<19:14,  2.40s/it]Loading weights:   5%|▍         | 23/483 [00:02<00:41, 11.08it/s]Loading weights:   8%|▊         | 37/483 [00:02<00:24, 18.56it/s]Loading weights:  11%|█         | 53/483 [00:03<00:21, 20.33it/s]Loading weights:  14%|█▍        | 69/483 [00:04<00:17, 24.28it/s]Loading weights:  15%|█▌        | 73/483 [00:04<00:19, 20.88it/s]Loading weights:  18%|█▊        | 85/483 [00:04<00:14, 26.57it/s]Loading weights:  21%|██        | 101/483 [00:05<00:12, 30.02it/s]Loading weights:  24%|██▍       | 117/483 [00:05<00:12, 29.54it/s]Loading weights:  25%|██▌       | 121/483 [00:05<00:12, 27.93it/s]Loading weights:  30%|██▉       | 143/483 [00:06<00:08, 37.98it/s]Loading weights:  31%|███       | 149/483 [00:06<00:12, 27.79it/s]Loading weights:  34%|███▍      | 165/483 [00:07<00:09, 33.80it/s]Loading weights:  37%|███▋      | 181/483 [00:07<00:06, 43.62it/s]Loading weights:  41%|████      | 197/483 [00:07<00:08, 32.01it/s]Loading weights:  45%|████▍     | 215/483 [00:08<00:06, 44.61it/s]Loading weights:  47%|████▋     | 229/483 [00:08<00:05, 44.93it/s]Loading weights:  51%|█████     | 245/483 [00:08<00:06, 37.65it/s]Loading weights:  54%|█████▍    | 261/483 [00:09<00:05, 41.39it/s]Loading weights:  57%|█████▋    | 277/483 [00:09<00:04, 46.05it/s]Loading weights:  61%|██████    | 293/483 [00:09<00:04, 45.93it/s]Loading weights:  64%|██████▍   | 309/483 [00:10<00:04, 40.07it/s]Loading weights:  67%|██████▋   | 325/483 [00:10<00:03, 51.31it/s]Loading weights:  71%|███████   | 341/483 [00:11<00:04, 35.24it/s]Loading weights:  74%|███████▍  | 357/483 [00:11<00:02, 45.20it/s]Loading weights:  77%|███████▋  | 373/483 [00:11<00:02, 38.82it/s]Loading weights:  81%|████████  | 389/483 [00:12<00:02, 46.20it/s]Loading weights:  82%|████████▏ | 397/483 [00:12<00:02, 38.19it/s]Loading weights:  86%|████████▌ | 415/483 [00:12<00:01, 42.69it/s]Loading weights:  87%|████████▋ | 421/483 [00:13<00:01, 37.22it/s]Loading weights:  90%|█████████ | 437/483 [00:13<00:00, 50.57it/s]Loading weights:  92%|█████████▏| 445/483 [00:13<00:00, 46.56it/s]Loading weights:  94%|█████████▍| 453/483 [00:13<00:00, 39.55it/s]Loading weights:  97%|█████████▋| 469/483 [00:14<00:00, 42.69it/s]Loading weights: 100%|██████████| 483/483 [00:14<00:00, 34.20it/s]
+[lora] on cuda:0: 5.6GiB weights (torch.bfloat16)
+[lora] targets=['c_fc', 'c_proj', 'k_proj', 'o_proj', 'q_proj', 'v_proj']  wrapped 180 linears  q4=False
+[lora] 0.99 s/step -> schedule over 9153 of 9153 steps (3 epochs)
+[lora] step 1000/9153 loss 0.6202 sel AUC 0.7781  16.9 min  1.00 s/step
+[lora] step 2000/9153 loss 0.5834 sel AUC 0.8020  33.5 min  1.00 s/step
+[lora] step 3000/9153 loss 0.5656 sel AUC 0.8437  50.0 min  1.00 s/step
+[lora] step 3051/9153 loss 0.5776 sel AUC 0.8486  51.1 min  1.00 s/step
+[lora] step 4000/9153 loss 0.4614 sel AUC 0.8646  66.9 min  1.00 s/step
+[lora] step 5000/9153 loss 0.4430 sel AUC 0.8685  83.5 min  1.00 s/step
+[lora] step 6000/9153 loss 0.4269 sel AUC 0.8816  100.1 min  1.00 s/step
+[lora] step 6102/9153 loss 0.4327 sel AUC 0.8876  102.0 min  1.00 s/step
+[lora] step 7000/9153 loss 0.2679 sel AUC 0.8900  116.9 min  1.00 s/step
+[lora] step 8000/9153 loss 0.3158 sel AUC 0.8988  133.4 min  1.00 s/step
+[lora] step 9000/9153 loss 0.2683 sel AUC 0.9025  150.0 min  1.00 s/step
+[lora] step 9153/9153 loss 0.2721 sel AUC 0.9042  152.7 min  1.00 s/step
+[lora] best sel AUC 0.9042 at step 9153
+RESULT {"name": "t2_sc3b_d100_vf0", "auc": 0.9095, "tpr1": 0.2534, "nov": 0.2509, "S": 0.5802, "sel_auc": 0.9041776250119349, "best_step": 9153, "minutes": 153.0}
+exit=0

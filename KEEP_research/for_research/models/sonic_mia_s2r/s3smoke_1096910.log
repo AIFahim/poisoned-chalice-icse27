@@ -1,0 +1,75 @@
+Tesla V100-PCIE-16GB, 16384 MiB
+[    0.1 min] calibration 300 rows (0.51 members), FSD 40 non-members, manifest 150 rows
+[    0.1 min] target /scratch/25275311/hf/hub/models--bigcode--starcoder2-3b/snapshots/733247c55e3f73af49ce8e9c7949bf14af205928/; GPU Tesla V100-PCIE-16GB
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:01<11:58,  1.49s/it]Loading weights:   8%|▊         | 37/483 [00:02<00:19, 23.06it/s]Loading weights:  11%|█         | 53/483 [00:03<00:22, 19.36it/s]Loading weights:  16%|█▌        | 77/483 [00:03<00:14, 28.46it/s]Loading weights:  18%|█▊        | 87/483 [00:04<00:16, 23.89it/s]Loading weights:  21%|██        | 101/483 [00:04<00:14, 27.11it/s]Loading weights:  24%|██▍       | 117/483 [00:04<00:11, 32.10it/s]Loading weights:  26%|██▋       | 127/483 [00:05<00:11, 32.22it/s]Loading weights:  28%|██▊       | 133/483 [00:05<00:10, 34.12it/s]Loading weights:  29%|██▊       | 138/483 [00:05<00:12, 28.74it/s]Loading weights:  34%|███▍      | 165/483 [00:06<00:12, 24.63it/s]Loading weights:  37%|███▋      | 181/483 [00:06<00:09, 32.60it/s]Loading weights:  41%|████      | 197/483 [00:07<00:09, 31.30it/s]Loading weights:  44%|████▍     | 213/483 [00:07<00:07, 35.09it/s]Loading weights:  47%|████▋     | 229/483 [00:08<00:08, 29.13it/s]Loading weights:  52%|█████▏    | 253/483 [00:08<00:05, 38.89it/s]Loading weights:  54%|█████▍    | 261/483 [00:09<00:06, 36.65it/s]Loading weights:  57%|█████▋    | 277/483 [00:10<00:07, 27.07it/s]Loading weights:  62%|██████▏   | 301/483 [00:10<00:04, 36.96it/s]Loading weights:  64%|██████▍   | 309/483 [00:10<00:04, 37.59it/s]Loading weights:  67%|██████▋   | 325/483 [00:11<00:05, 29.49it/s]Loading weights:  71%|███████   | 341/483 [00:11<00:03, 39.45it/s]Loading weights:  74%|███████▍  | 357/483 [00:11<00:03, 40.94it/s]Loading weights:  77%|███████▋  | 373/483 [00:12<00:02, 39.17it/s]Loading weights:  78%|███████▊  | 379/483 [00:12<00:02, 36.72it/s]Loading weights:  81%|████████  | 389/483 [00:12<00:02, 37.44it/s]Loading weights:  84%|████████▍ | 405/483 [00:13<00:02, 34.07it/s]Loading weights:  87%|████████▋ | 421/483 [00:13<00:01, 31.88it/s]Loading weights:  90%|█████████ | 437/483 [00:14<00:01, 25.22it/s]Loading weights:  94%|█████████▍| 453/483 [00:14<00:00, 33.52it/s]Loading weights:  97%|█████████▋| 469/483 [00:15<00:00, 34.48it/s]Loading weights: 100%|██████████| 483/483 [00:15<00:00, 31.50it/s]
+[    3.9 min]   [target] done 450 files in 3.4 min (458 ms/file)
+[    3.9 min] target signals: peak GPU 10.7 GiB, peak RAM 14.0 GiB
+[    3.9 min] [target-rich] ffn hooks on 30/30 layers
+Traceback (most recent call last):
+  File "/home/people/25275311/mia/src/s3_entry.py", line 71, in <module>
+    _, FF, HI, G = rich_run(texts, tok, model, a.max_len, tok_budget=4096, log=log, tag="target-rich", keep_rich=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia/src/s2_feat_rich.py", line 49, in run
+    o = model(inputs_embeds=x, attention_mask=am, output_hidden_states=True, use_cache=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/utils/generic.py", line 939, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/models/starcoder2/modeling_starcoder2.py", line 448, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/utils/generic.py", line 1068, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 262, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/models/starcoder2/modeling_starcoder2.py", line 383, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/modeling_layers.py", line 114, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/models/starcoder2/modeling_starcoder2.py", line 227, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/models/starcoder2/modeling_starcoder2.py", line 184, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/people/25275311/mia_env/lib/python3.11/site-packages/transformers/integrations/sdpa_attention.py", line 158, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 384.00 MiB. GPU 0 has a total capacity of 15.77 GiB of which 254.19 MiB is free. Including non-PyTorch memory, this process has 15.51 GiB memory in use. Of the allocated memory 15.11 GiB is allocated by PyTorch, and 34.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+exit=1

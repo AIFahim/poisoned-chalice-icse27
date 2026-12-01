@@ -1,0 +1,43 @@
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:  11%|█         | 53/483 [00:00<00:00, 528.56it/s]Loading weights:  25%|██▍       | 119/483 [00:00<00:00, 594.23it/s]Loading weights:  38%|███▊      | 183/483 [00:00<00:00, 599.59it/s]Loading weights:  54%|█████▍    | 261/483 [00:00<00:00, 652.14it/s]Loading weights:  68%|██████▊   | 327/483 [00:00<00:00, 621.20it/s]Loading weights:  84%|████████▍ | 405/483 [00:00<00:00, 623.87it/s]Loading weights: 100%|██████████| 483/483 [00:00<00:00, 651.48it/s]
+[train] ffn hooks on 30/30 layers
+  [train] 2000/49040 98 ms/file
+  [train] 4000/49040 97 ms/file
+  [train] 6000/49040 97 ms/file
+  [train] 8000/49040 97 ms/file
+  [train] 10000/49040 97 ms/file
+  [train] 12000/49040 97 ms/file
+  [train] 14000/49040 97 ms/file
+  [train] 16000/49040 97 ms/file
+  [train] 18000/49040 97 ms/file
+  [train] 20001/49040 97 ms/file
+  [train] 22004/49040 95 ms/file
+  [train] 24002/49040 93 ms/file
+  [train] 26011/49040 90 ms/file
+  [train] 28011/49040 87 ms/file
+  [train] 30011/49040 84 ms/file
+  [train] 32012/49040 81 ms/file
+  [train] 34029/49040 78 ms/file
+  [train] 36010/49040 75 ms/file
+  [train] 38026/49040 72 ms/file
+  [train] 40010/49040 69 ms/file
+  [train] 42026/49040 67 ms/file
+  [train] 44010/49040 64 ms/file
+  [train] 46026/49040 62 ms/file
+  [train] 48010/49040 59 ms/file
+[validation] ffn hooks on 30/30 layers
+  [validation] 2004/5000 99 ms/file
+  [validation] 4010/5000 73 ms/file
+RICH_DONE
+  sc3b_rich C (['head', 'mink'], True, True, 0.0)  {'auc': 0.8547, 'tpr1': 0.2166, 'nov': 0.2096, 'S': 0.5322, 'cfg': 'C'}
+  sc3b_rich E (['head', 'mink'], True, True, 3.0)  {'auc': 0.8479, 'tpr1': 0.2103, 'nov': 0.2041, 'S': 0.526, 'cfg': 'E'}
+  sc3b_rich R1 (['head', 'mink', 'rich'], True, True, 0.0)  {'auc': 0.8481, 'tpr1': 0.2096, 'nov': 0.2031, 'S': 0.5256, 'cfg': 'R1'}
+  sc3b_rich R2 (['head', 'mink', 'small'], True, True, 0.0)  {'auc': 0.855, 'tpr1': 0.2173, 'nov': 0.2117, 'S': 0.5334, 'cfg': 'R2'}
+  sc3b_rich R3 (['head', 'mink', 'rich', 'small'], True, True, 0.0)  {'auc': 0.8504, 'tpr1': 0.2148, 'nov': 0.208, 'S': 0.5292, 'cfg': 'R3'}
+  sc3b_rich R4 (['small'], True, True, 0.0)  {'auc': 0.6821, 'tpr1': 0.0587, 'nov': 0.054, 'S': 0.368, 'cfg': 'R4'}
+  sc3b_rich R5 (['grad'], False, True, 0.0)  {'auc': 0.5751, 'tpr1': 0.0256, 'nov': 0.0251, 'S': 0.3001, 'cfg': 'R5'}
+  sc3b_rich avg(C,E) {'auc': 0.8556, 'tpr1': 0.222, 'nov': 0.2146, 'S': 0.5351, 'cfg': 'avg(C,E)'}
+  sc3b_rich avg(C,R2) {'auc': 0.8581, 'tpr1': 0.2268, 'nov': 0.2191, 'S': 0.5386, 'cfg': 'avg(C,R2)'}
+  sc3b_rich avg(C,R3) {'auc': 0.8634, 'tpr1': 0.2296, 'nov': 0.2221, 'S': 0.5427, 'cfg': 'avg(C,R3)'}
+CV_DONE sc3b_rich

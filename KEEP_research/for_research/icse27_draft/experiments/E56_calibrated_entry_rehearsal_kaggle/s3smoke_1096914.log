@@ -1,0 +1,16 @@
+Tesla V100-PCIE-16GB, 16384 MiB
+[    0.1 min] calibration 300 rows (0.51 members), FSD 40 non-members, manifest 150 rows
+[    0.1 min] target /scratch/25275311/hf/hub/models--bigcode--starcoder2-3b/snapshots/733247c55e3f73af49ce8e9c7949bf14af205928/; GPU Tesla V100-PCIE-16GB
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 49151), got 50256. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   4%|▍         | 21/483 [00:00<00:02, 192.41it/s]Loading weights:  11%|█         | 53/483 [00:00<00:01, 257.01it/s]Loading weights:  18%|█▊        | 85/483 [00:00<00:01, 276.12it/s]Loading weights:  24%|██▍       | 117/483 [00:00<00:01, 262.05it/s]Loading weights:  31%|███▏      | 151/483 [00:00<00:01, 283.54it/s]Loading weights:  37%|███▋      | 181/483 [00:00<00:01, 284.45it/s]Loading weights:  44%|████▍     | 213/483 [00:00<00:00, 283.56it/s]Loading weights:  51%|█████     | 245/483 [00:00<00:00, 284.66it/s]Loading weights:  57%|█████▋    | 277/483 [00:00<00:00, 294.73it/s]Loading weights:  64%|██████▍   | 309/483 [00:01<00:00, 294.48it/s]Loading weights:  71%|███████   | 341/483 [00:01<00:00, 292.66it/s]Loading weights:  79%|███████▉  | 381/483 [00:01<00:00, 315.31it/s]Loading weights:  86%|████████▌ | 415/483 [00:01<00:00, 320.05it/s]Loading weights:  94%|█████████▍| 453/483 [00:01<00:00, 293.03it/s]Loading weights: 100%|██████████| 483/483 [00:01<00:00, 297.93it/s]
+[    3.7 min]   [target] done 450 files in 3.6 min (476 ms/file)
+[    3.7 min] target signals: peak GPU 10.7 GiB, peak RAM 13.8 GiB
+[    3.7 min] [target-rich] ffn hooks on 30/30 layers
+[    3.8 min] target-rich OOM -> token budget 4096
+[    3.8 min] [target-rich] ffn hooks on 30/30 layers
+[    3.8 min] target-rich OOM -> token budget 2048
+[    3.8 min] [target-rich] ffn hooks on 30/30 layers
+[    3.8 min] target-rich OOM -> token budget 1024
+[    3.8 min] [target-rich] ffn hooks on 30/30 layers
+slurmstepd: error: *** JOB 1096914 ON sonicgpu9 CANCELLED AT 2026-11-09T06:58:49 ***
