@@ -1,8 +1,0 @@
-group,n,best_lb,median_lb,worst_lb
-Selective pooling (Min-K% tokens),40,0.73741,0.73361,0.71067
-Rank-region blending / q-extension,18,0.73741,0.73712,0.63903
-ft4 / tuned-probe swap,37,0.7344,0.72735,0.71268
-ft3 backbone (retrained 15b),32,0.7344,0.72467,0.716
-Multi-model weighted ensemble,53,0.70918,0.70489,0.67498
-Fusion probe (frozen+ft concat),15,0.70705,0.70287,0.69821
-Other,5,0.70435,0.70393,0.7016

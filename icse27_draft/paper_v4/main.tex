@@ -1,0 +1,287 @@
+% Draft 4, 2026-11-28. Poisoned Chalice (ICSE 2027) solution paper, team AlienX.
+% Organiser requirements (call of the second stage): IEEE conference template, \documentclass[10pt,conference]{IEEEtran}
+% without compsoc/compsocconf (24pt title, 10pt text are the class defaults); at most 4 pages for main text AND
+% references, including figures, tables and appendices; not blind (names and affiliations listed); must describe the
+% approach, key technical details, the evolution of the solution, and team composition, communication and
+% responsibilities.
+% Structure follows .orca/drops/main.pdf; content follows final_package/ (the submitted reproduction package),
+% final_notebook_alt_docs/ and icse27_draft/experiments.md. Red TODO marks = information only the team can provide.
+\documentclass[10pt,conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,shapes.geometric,calc,shadows}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\definecolor{cdata}{HTML}{DCE9F7}\definecolor{cdatab}{HTML}{3B6EA8}
+\definecolor{ctrain}{HTML}{FCE8D2}\definecolor{ctrainb}{HTML}{C0712B}
+\definecolor{cout}{HTML}{DFF1DC}\definecolor{coutb}{HTML}{3F8A3A}
+\definecolor{clane}{HTML}{F6F6F6}
+
+\begin{document}
+
+\title{Six Judges, One Target: Run-Time LoRA Classifiers and Reference-Model Fusion for File-Level Membership
+Inference on Code Models}
+
+\author{\IEEEauthorblockN{Yusuf Iqbal Ifti}
+\IEEEauthorblockA{Sreemangal Govt. College\\
+Sylhet, Bangladesh\\
+yusuf.iqbal.ifti@gmail.com}
+\and
+\IEEEauthorblockN{Samia Haque Tisha}
+\IEEEauthorblockA{InfinitiBit Ltd.\\
+Dhaka, Bangladesh\\
+samiatisha35@gmail.com}
+\and
+\IEEEauthorblockN{Md Asif Iqbal Fahim}
+\IEEEauthorblockA{University College Dublin\\
+Dublin, Ireland\\
+md.fahim@ucdconnect.ie}
+\and
+\IEEEauthorblockN{Alkabashi Alnour}
+\IEEEauthorblockA{University College Dublin\\
+Dublin, Ireland\\
+alkabashi.alnour@ucdconnect.ie}}
+
+\maketitle
+
+\begin{abstract}
+A code model that has memorised a benchmark file scores recall, not capability, on it. The Poisoned Chalice
+competition asks whether a model saw a given source file during training, and its second stage runs each entry,
+unmodified, on a held-out model and held-out files. We describe the entry of team AlienX. Because
+reference-free scores such as loss stay close to chance when members and non-members come from the same corpus,
+our entry is built from six supervised \emph{judges}: a LoRA classifier fine-tuned on the target model during the
+evaluation run, and five public code models whose classifiers were trained beforehand on the provided labels.
+Their per-language ranks are averaged. On 2,500 validation files that no component was trained or tuned on, the
+entry reaches a competition score of 0.747 (AUC 0.953), and 0.728 on the public leaderboard. We trace how the
+solution evolved over Stage~1, show that leaderboard scores of entries that used the revealed validation labels
+were inflated by up to 0.16, and report which design choices did not survive.
+\end{abstract}
+
+\input{fig_pipeline}
+
+\section{Introduction}
+Benchmark contamination undermines the evaluation of large language models (LLMs) for code. When a model's
+training corpus is not public, the model itself is the only evidence, which makes membership inference attacks
+(MIAs)~\cite{shokri} the natural auditing tool. The Poisoned Chalice competition~\cite{pc27}, now in its second
+edition~\cite{pcreport}, turns this audit into a shared task. Members and non-members come from the same corpus,
+The Heap~\cite{heap}, and the unit of inference is a whole file. In Stage~1, teams develop attacks against
+StarCoder2-3b~\cite{starcoder2} with a labelled training set and a scored validation split. In Stage~2, the
+organisers execute each submitted package against an undisclosed decoder-only model of similar size and new files,
+on one A100 (80\,GB) with 128\,GB RAM, 200\,GB disk, no internet and a 24\,h limit. An attack is therefore valuable
+only if it captures membership in whichever model is supplied.
+
+Reference-free scores are close to chance in this setting (AUC 0.51--0.56 on the Stage-1 target), so our entry is
+supervised throughout. Our contributions are: (i) a classifier trained on the undisclosed target model during the
+evaluation run, guarded against failed training; (ii) five classifiers on public code models, trained in advance and
+trimmed to fit the evaluation budget, fused by per-language rank averaging; (iii) an honest evaluation protocol that
+excludes leaked labels, with the history of the solution and the experiments behind each design choice.
+
+\section{Background and Related Work}
+\textbf{Task and metric.} \texttt{train.csv} holds 49,040 labelled files (50\% members) in Go, Java, Python, Ruby
+and Rust; \texttt{validation.csv} holds 5,000 files, 1,000 per language, with the labels of 2,500 published
+(\emph{revealed rows}). With $\mathcal M$ the members, $\mathcal C\subseteq\mathcal M$ the members ranked above the
+threshold that flags 1\% of non-members, and $k_i$ the number of the $N$ reference attacks that also flag member
+$i$ at that rate,
+\begin{equation}
+S=\tfrac12\,(\mathrm{AUC}+S_{\mathrm{nov}}),\qquad
+S_{\mathrm{nov}}=\frac{1}{|\mathcal M|}\sum_{i\in\mathcal C}\Bigl(1-\frac{k_i}{N}\Bigr).
+\end{equation}
+$S_{\mathrm{nov}}$ is a true-positive rate at 1\% false-positive rate (TPR@1\%) that discounts members other attacks
+already find. We compute $S$ with the four standard attacks (loss, Min-K\%, Min-K\%++, zlib on StarCoder2-3b) as
+references, or with the SERSEM and CalibratedProbs predictions shipped with the data, which reproduces the
+leaderboard (written $S_{\mathrm{LB}}$). The 1\% threshold rests on only about 13 non-members of the revealed half,
+so the novelty term is noisy.
+
+\textbf{Likelihood attacks.} Loss, zlib~\cite{carlini}, Min-K\%~\cite{mink} and Min-K\%++~\cite{minkpp} score a
+sample from its token probabilities; ReCaLL~\cite{recall} and CAMIA~\cite{camia} use prefixes and loss curves, and
+FSD~\cite{fsd} fine-tunes the target on non-members. Without distribution shift they reach only 0.51--0.58
+AUC~\cite{duan}, blind classifiers match them~\cite{das}, and on code they reach 0.58--0.70~\cite{codemi,astpac};
+code-specific attacks do better only on fine-tuned models~\cite{gotcha}.
+
+\textbf{Supervised attacks.} Aggregating weak scores with a trained classifier recovers signal~\cite{maini}, and
+probes on hidden states~\cite{lumia}, gradient norms~\cite{pandora} or attention~\cite{attenmia} give the largest
+gains in deduplicated settings. The 2026 winner, SERSEM~\cite{sersem}, trained probes on target activations
+weighted towards comments, strings and identifiers. We go one step further and fine-tune the model itself as the
+classifier with LoRA~\cite{lora}, so that features and readout are learned jointly.
+
+\section{Methodology}
+Fig.~\ref{fig:pipeline} gives an overview: a single judge architecture, used once for the target (trained at run
+time) and five times for reference models (trained beforehand), followed by rank fusion.
+
+
+\textbf{Judge architecture.} A judge is a causal language model turned into a binary classifier. We keep the first
+half of its decoder layers and remove the next-token output layer, which halves time and memory. LoRA
+adapters, $y=Wx+\tfrac{\alpha}{r}BAx$ with $\alpha=2r$ and dropout 0.05, are added to every linear layer. The last
+hidden states over the first 512 tokens are mean-pooled, passed through LayerNorm and a linear layer to one logit,
+and trained with binary cross-entropy. The LayerNorm is required: a few hidden dimensions are orders of magnitude
+larger than the others and, without it, the head did not learn. Training uses 16 files per update, AdamW at
+$5\cdot10^{-5}$ ($10\times$ for the head), 50 warm-up steps then linear decay to 5\%, clipping at 1.0, bf16 and
+gradient checkpointing, for 3 epochs (8,913 updates).
+
+\textbf{Checkpoint selection.} Files with $\mathrm{md5}(\texttt{sample\_id})\bmod 33=0$ (1,518 files, 3\%) are never
+trained on; their AUC is computed every 1,000 updates and the best checkpoint is kept. The hash gives the same split
+on every machine, so no judge, offline or at run time, sees these files. With about 750 files per class, the
+standard error of an AUC near 0.9 is about 0.008~\cite{hanley}, small enough to compare checkpoints.
+
+\textbf{Run-time target judge.} The target is unknown until the evaluation run, so its judge is trained there (rank
+128, capped at 10\,h; about 4.4\,h for a 7B model). In 13 of our 54 logged trainings the selection AUC at update
+1,000 was 0.57--0.63 instead of about 0.76 and never recovered. Training therefore restarts with a new seed if the
+selection AUC is below 0.70 at update 1,000, at most three times.
+
+\textbf{Reference judges.} The organisers allow adapters trained in advance on \texttt{train.csv} whose scores are
+combined with the target's. We trained judges (rank 64) on the strongest public code models that fit one 80\,GB GPU:
+CodeLlama-34B~\cite{codellama}, Qwen2.5-Coder-32B and -14B~\cite{qwencoder}, and DeepSeek-Coder-33B and
+-6.7B~\cite{deepseekcoder}. Since each judge uses only its first half of layers, we ship only those layers: the full
+models would need about 230\,GB, more than the 200\,GB disk, the trimmed package 121\,GB, with identical rankings
+(rank correlation 1.0000).
+
+\textbf{Fusion.} Judges output logits on different scales, so we use only their order. For judge $j$ and file $x$ in
+language $\ell$, $r_j(x)=\mathrm{rank}_\ell(s_j(x))/n_\ell$ among the $n_\ell$ files of that language, and the final
+score is $\frac16\sum_j r_j(x)$. Ranking within a language keeps one language's systematically higher logits from
+filling the top of the ranking. If one stage fails (e.g., out of memory), the remaining judges are still fused, so a
+submission file is always written.
+
+\section{Evolution of the Solution}
+Table~\ref{tab:evo} traces the main phases; over 200 Kaggle submissions were made between October~5 and
+November~20 alone.
+
+\begin{table}[t]
+\caption{Evolution of the solution (public leaderboard scores).}
+\label{tab:evo}
+\centering\footnotesize\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Main change & Score \\
+\midrule
+Loss, Min-K\%, zlib on StarCoder2-3b & 0.283 \\
+Loss difference StarCoder2-15b vs.\ -3b & 0.363 \\
+Probe on 15b activations (train.csv) & 0.635$^\dagger$ \\
+Fine-tuned 15b backbone, multi-model fusion & 0.737$^\dagger$ \\
+Fine-tuned Qwen-32B backbone, ensembles & 0.780$^\dagger$ \\
+Run-time target notebook; leak found & 0.586 \\
+Five reference judges + target LoRA & 0.728 \\
+Target-only LoRA ensemble (alternative) & 0.634 \\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize $^\dagger$Components trained on the revealed validation rows, which the
+leaderboard also scores; inflated (Section~IV, ``The leak'').}
+\end{table}
+
+\textbf{From thresholds to probes.} Likelihood attacks on StarCoder2-3b scored 0.277--0.283. A loss difference
+between StarCoder2-15b and -3b reached 0.363, then first place and the best reference-free result we found. The
+decisive step was supervision: a linear probe on StarCoder2-15b hidden states reached validation AUC 0.738 when
+trained on the 2,500 revealed rows and 0.870 on the 49,040 training files. Fine-tuned backbones and ensembles then
+reached AUC 0.91--0.93.
+
+\textbf{The leak.} The public leaderboard scores all 5,000 validation files, including the revealed rows: a file
+containing only the revealed labels, with 0.5 elsewhere, scores 0.682 without any model. Our later Stage-1 scores,
+up to 0.780, came from components that had seen those rows. We therefore call a number \emph{honest} only if no
+component was trained or tuned on the rows it is scored on, and evaluate on the revealed rows. Pasting the revealed
+labels into our final file raises its leaderboard score from 0.728 to 0.890.
+
+\textbf{Towards Stage 2.} Probes trained on the target alone during the run reached $S$ 0.49--0.57 on four
+stand-in targets; a LoRA classifier on the target was clearly stronger, and adding a CodeLlama-34B reference judge
+raised the honest leaderboard score to 0.675. Five reference judges led to the final entry.
+
+\textbf{What did not work.} Training the target-only model families of Section~II on the target (calibrated
+combinations of loss statistics, gradient norms, feed-forward activity, FSD, attention, prefix and renaming signals)
+reached at most $S$ 0.43. 300k extra rows from the 2026 edition lowered a probe's AUC by 0.099. Five instead of three
+epochs gave no gain on StarCoder2-3b (0.600 vs.\ 0.601) and 1,024 instead of 512 tokens lowered it (0.590).
+Training also on the revealed rows (cross-fitted, 0.603--0.616) and self-training on pseudo-labels (0.610) both
+fell below train.csv alone (0.624). On a DeepSeek-6.7B judge (0.612), stripping comments (0.574) and pooling a
+middle layer (0.569) hurt beyond seed noise ($\pm$0.013); LoRA rank, 256-token inputs and whitespace normalisation
+stayed within it.
+
+\section{Results}
+\begin{table}[t]
+\caption{Judges and fusion on the 2,500 revealed rows, with 95\% bootstrap confidence intervals (1,000
+stratified resamples).}
+\label{tab:main}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Judge & AUC & TPR@1\% & $S$ \\
+\midrule
+CodeLlama-34B & 0.936 {\scriptsize[.926,.945]} & 0.342 {\scriptsize[.264,.433]} & 0.650 {\scriptsize[.599,.688]} \\
+Qwen2.5-Coder-32B & 0.928 {\scriptsize[.918,.937]} & 0.266 {\scriptsize[.141,.471]} & 0.651 {\scriptsize[.534,.702]} \\
+Qwen2.5-Coder-14B & 0.935 {\scriptsize[.926,.945]} & 0.371 {\scriptsize[.277,.484]} & 0.660 {\scriptsize[.613,.710]} \\
+DeepSeek-Coder-33B & 0.928 {\scriptsize[.918,.937]} & 0.274 {\scriptsize[.169,.443]} & 0.610 {\scriptsize[.551,.686]} \\
+DeepSeek-Coder-6.7B & 0.912 {\scriptsize[.901,.922]} & 0.313 {\scriptsize[.165,.414]} & 0.612 {\scriptsize[.553,.667]} \\
+Target (StarCoder2-7b) & 0.896 {\scriptsize[.885,.907]} & 0.342 {\scriptsize[.272,.407]} & 0.624 {\scriptsize[.580,.654]} \\
+\midrule
+Rank average of six & \textbf{0.953} {\scriptsize[.946,.960]} & \textbf{0.544} {\scriptsize[.402,.610]} & \textbf{0.747} {\scriptsize[.676,.780]} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Main result.} Each judge alone reaches $S$ 0.61--0.66, the fusion 0.747 (Table~\ref{tab:main}). Averaging
+raises TPR@1\% from at most 0.371 to 0.544, so the judges err on different files. On the same resamples the fusion
+exceeds the best single judge by 0.087 in $S$ (95\% CI 0.035--0.125); the difference was not positive in fewer than
+0.5\% of resamples. A full offline rehearsal, which trained the target judge inside the run, reached 0.731 (AUC
+0.952). The honest leaderboard score is 0.728; the difference to 0.747 implies about 0.71 on the 2,500 unrevealed
+rows, our realistic expectation for new files.
+
+\textbf{Fusion weights.} Weights fitted on one half of the revealed rows and scored on the other (30 splits) did not
+beat equal weights ($S_{\mathrm{LB}}$ 0.716): logistic regression gave 0.709, grid search 0.689, which beat the
+equal average in only 7\% of splits. Dropping any one judge lowered the score (0.703--0.712).
+
+\textbf{Robustness to the target.} Swapping the target judge for judges trained on other targets changed
+$S_{\mathrm{LB}}$ by at most 0.012 (StarCoder2-3b 0.701, SmolLM2-1.7B 0.706, Mellum-4b 0.700, StarCoder2-7b 0.712);
+a stalled target training lowered it to 0.674, which the restart guard prevents.
+
+\textbf{Cost.} Training the target judge took 4.4\,h on an A100 (11.2\,GiB GPU, 7.2\,GiB RAM); the five reference
+judges scored 5,000 files in 15.5\,min on an H100 (at most 65\,GiB). The end-to-end run fits the 24\,h job.
+
+\section{Discussion}
+\textbf{Lessons.} First, supervision dominates: no threshold attack exceeded 0.37, whereas one run-time classifier
+reaches 0.62. Second, useful complements are judges that catch different members, not those with a higher AUC:
+fusion raises AUC by only 0.018 over the best judge but TPR@1\% by 0.17. Third, a public score computed partly on revealed
+labels is an unreliable guide, and with a novelty term resting on about 13 non-members, tuning on it fits noise.
+
+\textbf{Rule compliance.} The entry cannot run without the target model, but the five reference judges alone reach
+$S$ 0.741 (leaderboard 0.723), so most of the signal comes from them. The organisers permitted reference models
+trained on \texttt{train.csv} and combined with the target's scores, and also stated that probes should ``target the
+model and not the data''. As a fallback we built a target-only variant: three all-layer target judges and a
+hidden-state probe, distilled from the reference judges on 60,000 unlabelled files of the 2026 edition, reach $S$
+0.663 (leaderboard 0.634).
+
+\section{Threats to Validity}
+\textbf{Internal validity.} (1) Honest estimates rest on the 2,500 revealed rows; the score on the unrevealed half
+(about 0.71) is inferred from two leaderboard submissions, not measured. (2) Seeds change a judge by about
+$\pm$0.013 and most design choices were compared with one run per setting, so smaller differences are not
+conclusive. The restart guard against stalled training (13 of 54 runs) was added after the end-to-end rehearsal
+and has not been exercised in a full run. (3) The set of judges was chosen on the revealed rows, which may bias
+0.747 upwards; equal weights limit, but do not remove, this effect.
+
+\textbf{Construct validity.} (1) Our local $S$ uses the four standard attacks as novelty reference, the
+leaderboard SERSEM and CalibratedProbs; for the final entry, 0.747 vs.\ about 0.716
+($S_{\mathrm{LB}}$, mean over held-out halves). (2) The 1\% threshold rests on about 13 non-members, so the novelty term, half of the
+score, has wide intervals (Table~\ref{tab:main}). (3) The labels carry shortcuts: surface features (length, years,
+licence text, character n-grams) reach AUC 0.61--0.68. Within groups these classifiers score alike the fused AUC
+stays at 0.945, but subtler shortcuts cannot be ruled out.
+
+\textbf{External validity.} (1) The reference judges learned which files belong to the Stage-1 training data; if
+the held-out model was trained on data that overlaps less with StarCoder2's, they may transfer poorly. (2) The
+target judge was tested only on stand-ins of 1.7B--7B parameters (StarCoder2-3b/-7b, SmolLM2-1.7B, Mellum-4b).
+(3) The package was rehearsed outside the organisers' container (transformers 4.48 and 5.x; the container pins
+5.15.1); per-stage error handling limits, but cannot exclude, environment failures.
+
+\section{Conclusion}
+We presented a membership inference entry that trains a LoRA classifier on the target at run time and fuses it with
+five pre-trained reference judges by per-language rank averaging, reaching an honest $S$ of 0.747 (leaderboard
+0.728). Our experience suggests that file-level membership inference on deduplicated code is a supervised problem,
+and that honest evaluation matters more than leaderboard feedback.
+
+\textbf{Data availability.} The reproduction package (code, notebook, adapters and trimmed models, 121\,GB) was
+submitted to the organisers. \todo{public URL once released.}
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

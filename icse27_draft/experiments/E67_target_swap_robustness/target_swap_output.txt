@@ -1,0 +1,8 @@
+target model in the 6th slot              target alone S  6-judge mix S
+none (5 helpers only)                                            0.7078
+StarCoder2-7b (used)                              0.5960         0.7124
+StarCoder2-3b                                     0.4948         0.7008
+SmolLM2-1.7B                                      0.5407         0.7056
+Mellum-4b                                         0.5002         0.6998
+Mellum-4b, failed training                        0.3004         0.6736
+pure noise (training totally broken)              0.2422         0.6917

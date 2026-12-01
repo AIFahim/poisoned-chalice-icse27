@@ -1,0 +1,3 @@
+{"id":"aifahim/alienx-stage2-entry","title":"alienx stage2 entry","code_file":"alienx-stage2-entry.ipynb","language":"python","kernel_type":"notebook",
+ "is_private":true,"enable_gpu":true,"enable_tpu":false,"enable_internet":true,"machine_shape":"NvidiaTeslaT4",
+ "dataset_sources":[],"competition_sources":["poisoned-chalice-icse27"],"kernel_sources":[],"model_sources":[]}

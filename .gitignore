@@ -1,9 +1,34 @@
-data/*.csv
-data/*.zip
-*.zip
-.venv/
-**/__pycache__/
-*.pyc
+# ---- data, model weights and results: not in the repository ----
+# competition data (Kaggle / Hugging Face: Poisoned-Chalice/ICSE-2027-public)
+data/
+*.csv
+*.parquet
+# model weights, adapters, features, score arrays (the replication package ships the weights separately;
+# final_package/TRAINING.md says how to rebuild them)
 models/
+final_package/data/
+final_package/alienx_s2pkg/
+*.pt
+*.safetensors
+*.npy
+*.zip
+# raw run logs and outputs
+*.log
+submissions/
+stage2_container_test/result_*/
+# third-party material
+fire/
+references/
+last_year_solution_paper.pdf
+# local housekeeping
+KEEP_FILES.txt
+KEEP_LIST.md
+DELETION_ASSESSMENT.md
+*.bak*
+.venv/
 hf_cache/
 .env
+**/__pycache__/
+*.pyc
+.idea/
+.orca/
