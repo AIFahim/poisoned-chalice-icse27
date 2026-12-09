@@ -1,5 +1,8 @@
 # data (not included in this repository)
 
+**Stage-2 evaluation:** these files are in `alienx_final_package.zip` on Google Drive; see "Assembling the
+package" in `../README.md` for where to put them.
+
 `run.sh`, `smoke_test.sh` and the training scripts expect two files here:
 
 | file | contents | size |

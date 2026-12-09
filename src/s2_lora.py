@@ -17,24 +17,70 @@ import time, math, numpy as np, torch, torch.nn as nn
 from sklearn.metrics import roc_auc_score
 
 
+LAYER_ATTRS = ("num_hidden_layers", "n_layer", "num_layers", "n_layers")
+WIDTH_ATTRS = ("hidden_size", "n_embd", "d_model", "hidden_dim", "dim", "embed_dim")
+CONTEXT_ATTRS = ("max_position_embeddings", "n_positions", "n_ctx", "seq_length", "max_seq_len", "max_sequence_length")
+
+
 def text_config(model):
     """The config that holds the decoder's depth and width: the model's own config, or its text sub-config
     for checkpoints that nest it (multimodal-style configs), so an unusual held-out target still loads."""
     cfg = model.config
-    if getattr(cfg, "num_hidden_layers", None) is None and hasattr(cfg, "get_text_config"):
-        cfg = cfg.get_text_config()
+    if all(getattr(cfg, a, None) is None for a in LAYER_ATTRS) and hasattr(cfg, "get_text_config"):
+        try:
+            cfg = cfg.get_text_config()
+        except Exception:
+            pass
     return cfg
 
 
+def _cfg_int(cfg, attrs):
+    for a in attrs:
+        v = getattr(cfg, a, None)
+        if isinstance(v, int) and v > 0:
+            return a, v
+    return None, None
+
+
 def decoder_layers(model):
-    nL = text_config(model).num_hidden_layers
-    best = None
-    for name, mod in model.named_modules():
-        if isinstance(mod, nn.ModuleList) and len(mod) == nL:
-            best = (name, mod); break
-    if best is None:
-        raise RuntimeError("could not locate decoder layer stack")
-    return best
+    """The decoder's layer stack: the ModuleList whose length is the configured layer count (as before);
+    if the config names the count differently or not at all, the longest ModuleList of identical blocks."""
+    _, nL = _cfg_int(text_config(model), LAYER_ATTRS)
+    lists = [(name, mod) for name, mod in model.named_modules() if isinstance(mod, nn.ModuleList) and len(mod) > 0]
+    for name, mod in lists:
+        if nL is not None and len(mod) == nL:
+            return name, mod
+    same = [(n, m) for n, m in lists if len(m) >= 2 and len({type(c) for c in m}) == 1]
+    if same:
+        return max(same, key=lambda x: (len(x[1]), sum(p.numel() for p in x[1].parameters())))
+    raise RuntimeError("could not locate decoder layer stack")
+
+
+def set_layer_count(model, k):
+    """Record the new depth wherever the config keeps it, and trim per-layer config lists to match."""
+    tc = text_config(model)
+    for a in LAYER_ATTRS:
+        if isinstance(getattr(tc, a, None), int):
+            setattr(tc, a, k)
+    for attr in ("layer_types",):                      # per-layer config lists must match the new depth
+        if isinstance(getattr(tc, attr, None), list):
+            setattr(tc, attr, getattr(tc, attr)[:k])
+
+
+def model_device(model):
+    try:
+        return model.get_input_embeddings().weight.device
+    except Exception:
+        return next(model.parameters()).device
+
+
+def vocab_limit(model):
+    """Number of rows of the input embedding (token ids must be below it)."""
+    try:
+        return int(model.get_input_embeddings().weight.shape[0])
+    except Exception:
+        _, v = _cfg_int(text_config(model), ("vocab_size", "n_vocab", "padded_vocab_size"))
+        return v
 
 
 def lora_targets(model):
@@ -51,29 +97,54 @@ def load_for_training(path, dtype, device="cuda:0", depth=1.0, log=print):
 
     Truncating BEFORE the move means a 7B target needs only ~7GB on the card at depth 0.5, so it
     still fits a 16GB T4 without bitsandbytes (absent on the Kaggle image: measured)."""
-    _lc = globals().get("load_causal")
-    if _lc is None:
-        from s2_extract import load_causal as _lc
-    m = _lc(path, dtype=dtype, low_cpu_mem_usage=True)
-    tc = text_config(m); nL = tc.num_hidden_layers
-    if depth < 1.0:
-        lname, layers = decoder_layers(m)
-        k = max(1, round(len(layers) * depth))
+    _lb = globals().get("load_backbone")
+    if _lb is None:
+        from s2_extract import load_backbone as _lb
+    m = _lb(path, dtype=dtype, low_cpu_mem_usage=True)
+
+    def truncate(k, why):
+        lname, layers = decoder_layers(m); nL = len(layers)
+        if k >= nL:
+            return
         parent = m.get_submodule(lname.rsplit(".", 1)[0]) if "." in lname else m
         setattr(parent, lname.rsplit(".", 1)[-1], nn.ModuleList(list(layers)[:k]))
-        tc.num_hidden_layers = k
-        for attr in ("layer_types",):                  # per-layer config lists must match the new depth
-            if isinstance(getattr(tc, attr, None), list):
-                setattr(tc, attr, getattr(tc, attr)[:k])
-        log(f"[lora] truncated decoder to {k}/{nL} layers")
-    if hasattr(m, "lm_head"):                 # never used by the classifier; saves V*H memory
+        set_layer_count(m, k)
+        log(f"[lora] truncated decoder to {k}/{nL} layers ({why})")
+
+    if depth < 1.0:
+        try:
+            truncate(max(1, round(len(decoder_layers(m)[1]) * depth)), f"depth {depth}")
+        except RuntimeError as e:                      # unknown layout: keep the whole model
+            log(f"[lora] cannot truncate ({e}); using all layers")
+    if isinstance(getattr(m, "lm_head", None), nn.Module):   # never used by the classifier; saves V*H memory
         m.lm_head = nn.Identity()
     need = sum(p.numel() * p.element_size() for p in m.parameters())
-    free = torch.cuda.mem_get_info(torch.device(device))[0]
-    if need > 0.85 * free:
-        raise RuntimeError(f"model needs {need/2**30:.1f}GiB > 80% of free {free/2**30:.1f}GiB on {device}")
+    if torch.device(device).type == "cuda":
+        free = torch.cuda.mem_get_info(torch.device(device))[0]
+        if need > 0.6 * free:                          # a very large target: keep fewer layers so training fits
+            try:
+                _, layers = decoder_layers(m)
+                per = sum(p.numel() * p.element_size() for p in layers[0].parameters())
+                rest = need - sum(p.numel() * p.element_size() for p in layers.parameters())
+                k = int((0.6 * free - rest) // max(per, 1))
+                if 1 <= k < len(layers):
+                    truncate(k, f"{need/2**30:.0f} GiB of weights for {free/2**30:.0f} GiB free on the GPU")
+                    need = sum(p.numel() * p.element_size() for p in m.parameters())
+            except RuntimeError:
+                pass
+        if need > 0.85 * free:
+            raise RuntimeError(f"model needs {need/2**30:.1f}GiB > 80% of free {free/2**30:.1f}GiB on {device}")
     m.to(device)
-    log(f"[lora] on {device}: {need/2**30:.1f}GiB weights ({dtype})")
+    fl = [p for p in m.parameters() if p.is_floating_point()]
+    odd = [p for p in fl if p.dtype != dtype]
+    plain = len(fl) == len(list(m.parameters()))       # quantised models (integer weights) are left as they load
+    if plain and odd and sum(p.numel() for p in odd) > 0.5 * sum(p.numel() for p in fl):
+        # custom code sometimes ignores the dtype argument (most weights are then in another precision): cast the
+        # parameters only; buffers such as rotary tables keep theirs, and models that load as asked are untouched
+        for p in odd:
+            p.data = p.data.to(dtype)
+        log(f"[lora] cast {len(odd)} parameters to {dtype}")
+    log(f"[lora] {type(m).__name__} on {device}: {need/2**30:.1f}GiB weights ({dtype})")
     return m, False
 
 
@@ -106,10 +177,125 @@ def add_lora(model, targets, r, alpha, dropout=0.05):
     return n
 
 
+class LoRAAny(nn.Module):
+    """LoRA around any module that acts as a linear map on its first input (transformers' Conv1D, custom
+    linear classes of remote-code models, quantised linears ...): y = base(x, ...) + (alpha/r) * B(A(dropout(x)))."""
+    def __init__(self, base, d_in, d_out, r, alpha, dropout, dev):
+        super().__init__()
+        self.base = base; self.r = r; self.scale = alpha / r; self.drop = nn.Dropout(dropout)
+        self.lora_A = nn.Parameter(torch.empty(r, d_in, device=dev, dtype=torch.float32))
+        self.lora_B = nn.Parameter(torch.zeros(d_out, r, device=dev, dtype=torch.float32))
+        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
+
+    def forward(self, *args, **kwargs):
+        y = self.base(*args, **kwargs)
+        x = args[0] if args else next(v for v in kwargs.values() if torch.is_tensor(v))
+        z = (self.drop(x).to(self.lora_A.dtype) @ self.lora_A.t()) @ self.lora_B.t()
+        return y + (self.scale * z).to(y.dtype)
+
+
+def add_lora_generic(model, call, r, alpha, dropout=0.05):
+    """Wrap every leaf module in the decoder stack that behaves as a linear map, found by watching one forward
+    pass: its first input and its output are float tensors of widths d_in / d_out, and it holds a 2-D weight of
+    shape (d_out, d_in) or (d_in, d_out). Returns the number wrapped."""
+    for p in model.parameters():
+        p.requires_grad_(False)
+    _, layers = decoder_layers(model)
+    seen, hooks = {}, []
+    for name, mod in layers.named_modules():
+        if list(mod.children()) or isinstance(mod, (nn.Embedding, LoRALinear, LoRAAny)):
+            continue
+        shapes = {tuple(p.shape) for p in mod.parameters(recurse=False) if p.dim() == 2 and p.is_floating_point()}
+        named_linear = "linear" in type(mod).__name__.lower()
+        if not shapes and not named_linear:
+            continue
+        def hook(m, args, out, name=name, shapes=shapes, named_linear=named_linear):
+            x = args[0] if args else None
+            if torch.is_tensor(x) and x.is_floating_point() and torch.is_tensor(out) and out.is_floating_point() \
+                    and x.dim() >= 2 and out.shape[:-1] == x.shape[:-1]:
+                d_in, d_out = x.shape[-1], out.shape[-1]
+                if (d_out, d_in) in shapes or (d_in, d_out) in shapes or named_linear:
+                    seen[name] = (d_in, d_out)
+        hooks.append(mod.register_forward_hook(hook))
+    try:
+        with torch.no_grad():
+            call()
+    finally:
+        for h in hooks:
+            h.remove()
+    done = []
+    for name, (d_in, d_out) in seen.items():
+        parent_name, _, cname = name.rpartition(".")
+        parent = layers.get_submodule(parent_name) if parent_name else layers
+        child = getattr(parent, cname)
+        dev = next(iter(list(child.parameters()) + list(child.buffers()))).device
+        setattr(parent, cname, LoRAAny(child, d_in, d_out, r, alpha, dropout, dev)); done.append((parent, cname, child))
+    def undo():
+        for parent, cname, child in done:
+            setattr(parent, cname, child)
+    return len(done), undo
+
+
+_CALLS = [  # ways to call a model, most informative first; the first that works is kept for the whole run
+    lambda b, ids, am: b(input_ids=ids, attention_mask=am, output_hidden_states=True, use_cache=False),
+    lambda b, ids, am: b(input_ids=ids, attention_mask=am, output_hidden_states=True),
+    lambda b, ids, am: b(input_ids=ids, attention_mask=am),
+    lambda b, ids, am: b(input_ids=ids),
+    lambda b, ids, am: b(ids),
+]
+
+
+def call_model(base, ids, am, state):
+    """base(...) with the first call form the model accepts (standard models: the first one, as before)."""
+    if "mode" in state:
+        return _CALLS[state["mode"]](base, ids, am)
+    first = None
+    for i, f in enumerate(_CALLS):
+        try:
+            o = f(base, ids, am)
+            state["mode"] = i
+            return o
+        except torch.cuda.OutOfMemoryError:
+            raise
+        except Exception as e:
+            first = first or e
+    raise first
+
+
+def _first_tensor(o):
+    if torch.is_tensor(o):
+        return o
+    if isinstance(o, (tuple, list)) and o and torch.is_tensor(o[0]):
+        return o[0]
+    return None
+
+
 class Clf(nn.Module):
-    def __init__(self, base, H, pool="mean"):
+    def __init__(self, base, H, pool="mean", state=None):
         super().__init__(); self.base = base; self.head = nn.Linear(H, 1); self.pool = pool
         self.norm = nn.LayerNorm(H)                       # hidden states have outlier dims; normalise before the head
+        self.state = state if state is not None else {}; self._cap = []; self._want = True
+        try:                                              # fallback source of hidden states: the last decoder layer
+            last = decoder_layers(base)[1][-1]
+            self._hook = last.register_forward_hook(lambda m, a, out: self._cap.append(_first_tensor(out)) if self._want else None)
+        except Exception:
+            self._hook = None
+
+    def hidden(self, ids, am):
+        """Last hidden state: o.hidden_states[-1] whenever the model returns it (all standard models, as before);
+        otherwise the output of the last decoder layer, captured by the hook."""
+        self._cap.clear()
+        o = call_model(self.base, ids, am, self.state)
+        hs = getattr(o, "hidden_states", None) if not isinstance(o, (tuple, list, torch.Tensor)) else None
+        if hs:
+            self._want = False; self._cap.clear()          # standard model: hidden states come with the output
+            return hs, hs[-1]
+        cap = self._cap[-1] if self._cap else None
+        if cap is None:
+            cap = getattr(o, "last_hidden_state", None)
+        if cap is None:
+            raise RuntimeError("the model returned no hidden states")
+        return None, cap
 
     def embed(self, ids, am):
         """mean-pooled hidden states at 4 relative depths of the adapted stack (for the ft-probe)"""
@@ -119,12 +305,11 @@ class Clf(nn.Module):
         return torch.cat([(hs[k].float() * m).sum(1) / m.sum(1).clamp_min(1) for k in ks], -1)
 
     def forward(self, ids, am):
-        o = self.base(input_ids=ids, attention_mask=am, output_hidden_states=True, use_cache=False)
+        hs, h = self.hidden(ids, am)
         m = am.unsqueeze(-1).float()
-        if self.pool == "mid":                            # mean of a middle layer (probes peak mid-depth)
-            h = o.hidden_states[len(o.hidden_states) // 2].float()
-        else:
-            h = o.hidden_states[-1].float()
+        if self.pool == "mid" and hs:                     # mean of a middle layer (probes peak mid-depth)
+            h = hs[len(hs) // 2]
+        h = h.float()
         if self.pool == "last":
             idx = am.sum(1) - 1
             v = h[torch.arange(h.shape[0], device=h.device), idx]
@@ -158,18 +343,85 @@ def train_lora(path, tok, tr_texts, ytr, sel_texts, ysel, budget_s, max_len=512,
     """
     t_start = time.time()
     torch.manual_seed(seed); rng = np.random.RandomState(seed)
+    _enc = globals().get("encode_texts"); _pad = globals().get("pad_id")
+    if _enc is None:
+        from s2_extract import encode_texts as _enc, pad_id as _pad
     base, q4 = load_for_training(path, dtype, device, depth, log)
-    tg = lora_targets(base)
-    nlo = 0 if head_only else add_lora(base, tg, rank, 2 * rank)          # LoRA weights are fp32 masters
+    dev = model_device(base); dt = dev.type
+    state = {}                                          # how this model is called (see call_model)
+
+    def clip_ids(enc, V):                               # ids the embedding cannot hold would crash the GPU
+        if V is None:
+            return enc
+        fb = pad if pad < V else 0
+        return [[i if 0 <= i < V else fb for i in e] for e in enc]
+
+    def probe_call(b):
+        ids = torch.tensor([clip_ids(_enc(tok, ["def add(a, b):\n    return a + b"], 32), vocab_limit(b))[0] or [0, 0]],
+                           device=model_device(b))
+        with torch.no_grad(), torch.autocast(dt, dtype=dtype, enabled=dtype != torch.float32):
+            return call_model(b, ids, torch.ones_like(ids), state)
+
+    pad = _pad(tok)
+    try:                                                # does the (truncated) model run at all?
+        probe_call(base)
+    except Exception as e:
+        if depth >= 1.0:
+            raise
+        log(f"[lora] the truncated model does not run ({type(e).__name__}: {str(e)[:120]}); reloading it whole")
+        del base; state.clear(); torch.cuda.empty_cache() if dt == "cuda" else None
+        base, q4 = load_for_training(path, dtype, device, 1.0, log); dev = model_device(base)
+        probe_call(base)
+    V = vocab_limit(base)
+    if pad >= (V or pad + 1):
+        pad = 0
+    _, ctx = _cfg_int(text_config(base), CONTEXT_ATTRS)
+    if ctx is not None and 16 <= ctx < max_len:
+        log(f"[lora] model context is {ctx} tokens: inputs cut to {ctx} instead of {max_len}")
+        max_len = ctx
+    with torch.random.fork_rng(devices=[]):            # leaves the random stream (LoRA/head init) as before
+        tmp = Clf(base, 1, pool, dict(state))           # width of the hidden states the classifier will read
+    with torch.no_grad(), torch.autocast(dt, dtype=dtype, enabled=dtype != torch.float32):
+        ids0 = torch.arange(4, device=dev).clamp(max=(V or 4) - 1)[None]
+        H = tmp.hidden(ids0, torch.ones_like(ids0))[1].shape[-1]
+    if tmp._hook is not None:
+        tmp._hook.remove()
+    del tmp
+    try:
+        tg = lora_targets(base)
+        nlo = 0 if head_only else add_lora(base, tg, rank, 2 * rank)      # LoRA weights are fp32 masters
+    except RuntimeError as e:                           # no recognisable layer stack
+        log(f"[lora] {e}"); tg, nlo = [], 0
+    if nlo == 0 and not head_only:                      # no nn.Linear: any layer that acts as a linear map
+        try:
+            nlo, undo = add_lora_generic(base, lambda: probe_call(base), rank, 2 * rank)
+            tg = f"{nlo} linear-like layers (not nn.Linear)"
+            if nlo:
+                try:
+                    probe_call(base)
+                except Exception as e:
+                    log(f"[lora] model fails with the LoRA layers ({type(e).__name__}: {str(e)[:120]}); removing them")
+                    undo(); nlo = 0
+        except RuntimeError as e:
+            log(f"[lora] {e}"); nlo = 0
+    if nlo == 0 and not head_only:
+        log("[lora] no layer can carry LoRA: training the classifier head on the target's hidden states instead")
+        head_only = True; abort_below = None
     if head_only:
         for p_ in base.parameters():
             p_.requires_grad_(False)
+        grad_ckpt = False
     if grad_ckpt:
-        base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-        base.enable_input_require_grads()
+        try:
+            base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            try:
+                base.enable_input_require_grads()
+            except Exception:
+                pass
+        except Exception as e:
+            log(f"[lora] gradient checkpointing not available ({type(e).__name__}); training without it")
     log(f"[lora] targets={tg}  wrapped {nlo} linears  q4={q4}")
-    dev = base.get_input_embeddings().weight.device
-    model = Clf(base, text_config(base).hidden_size, pool).to(dev)
+    model = Clf(base, H, pool, state).to(dev)
     model.head.float(); model.norm.float()
     if init_state is not None:                       # resume from / score with a saved LoRA+head state
         missing = model.load_state_dict({k: v.to(dev) for k, v in init_state.items()}, strict=False)
@@ -178,25 +430,24 @@ def train_lora(path, tok, tr_texts, ytr, sel_texts, ysel, budget_s, max_len=512,
     groups = [{"params": [p for n, p in model.named_parameters() if p.requires_grad and not n.startswith(("head", "norm"))], "lr": lr},
               {"params": list(model.head.parameters()) + list(model.norm.parameters()), "lr": lr * 10}]
     opt = torch.optim.AdamW([g for g in groups if g["params"]], weight_decay=0.0)
-    pad = tok.pad_token_id if tok.pad_token_id is not None else 0
     span = max_len * (4 if train_chunk == "random" else 1)
-    enc_tr = tok([str(t) for t in tr_texts], truncation=True, max_length=span)["input_ids"]
+    enc_tr = clip_ids(_enc(tok, tr_texts, span), V)
     from collections import deque
     neg_hist = deque(maxlen=2000)
-    enc_se = tok([str(t) for t in sel_texts], truncation=True, max_length=max_len)["input_ids"]
+    enc_se = clip_ids(_enc(tok, sel_texts, max_len), V)
     ytr_t = torch.tensor(np.asarray(ytr, np.float32))
     per_epoch = math.ceil(len(enc_tr) / (bs * accum)); n_steps = per_epoch * epochs
     total = [n_steps]            # re-estimated from measured step time so the LR decays within the budget
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 50) * max(0.05, 1 - s / total[0]))
     lf = nn.BCEWithLogitsLoss()
-    scaler = torch.amp.GradScaler("cuda", enabled=(dtype == torch.float16))   # T4: fp16 needs loss scaling
+    scaler = torch.amp.GradScaler("cuda", enabled=(dtype == torch.float16 and dt == "cuda"))   # T4: fp16 needs loss scaling
 
     @torch.no_grad()
     def predict(enc):
         model.eval(); out = np.zeros(len(enc), np.float32)
         idx = sorted(range(len(enc)), key=lambda i: len(enc[i]))
         for j, ids, am in _batches(enc, idx, bs * 4, pad):
-            with torch.autocast("cuda", dtype=dtype):
+            with torch.autocast(dt, dtype=dtype, enabled=dtype != torch.float32):
                 out[j] = model(ids.to(dev), am.to(dev)).float().cpu().numpy()
         model.train(); return np.nan_to_num(out)
 
@@ -209,7 +460,7 @@ def train_lora(path, tok, tr_texts, ytr, sel_texts, ysel, budget_s, max_len=512,
     for ep in range(0 if skip_train else epochs):
         if pseudo_texts is not None and ep == pseudo_from and ep > 0 and not stop:
             # self-training on the (unlabeled) evaluation files: adapt to the Stage 2 file distribution
-            enc_ps = tok([str(t) for t in pseudo_texts], truncation=True, max_length=span)["input_ids"]
+            enc_ps = clip_ids(_enc(tok, pseudo_texts, span), V)
             zp = predict([e[:max_len] for e in enc_ps]); k = int(len(zp) * pseudo_frac)
             o = np.argsort(zp); pick = np.concatenate([o[:k], o[-k:]])
             enc_tr = list(enc_tr) + [enc_ps[i] for i in pick]
@@ -226,7 +477,7 @@ def train_lora(path, tok, tr_texts, ytr, sel_texts, ysel, budget_s, max_len=512,
             else:
                 view = enc_tr
             for j, ids, am in _batches(view, list(chunk), bs, pad):
-                with torch.autocast("cuda", dtype=dtype):
+                with torch.autocast(dt, dtype=dtype, enabled=dtype != torch.float32):
                     z = model(ids.to(dev), am.to(dev))
                 yy = ytr_t[j].to(dev); zf = z.float()
                 if hardneg > 0:
@@ -272,8 +523,8 @@ def train_lora(path, tok, tr_texts, ytr, sel_texts, ysel, budget_s, max_len=512,
 
     def score(texts):
         if score_chunks <= 1:
-            return predict(tok([str(t) for t in texts], truncation=True, max_length=max_len)["input_ids"])
-        full = tok([str(t) for t in texts], truncation=True, max_length=max_len * score_chunks)["input_ids"]
+            return predict(clip_ids(_enc(tok, texts, max_len), V))
+        full = clip_ids(_enc(tok, texts, max_len * score_chunks), V)
         pieces, owner = [], []
         for i, e in enumerate(full):
             for c in range(0, max(1, len(e)), max_len):
@@ -283,16 +534,17 @@ def train_lora(path, tok, tr_texts, ytr, sel_texts, ysel, budget_s, max_len=512,
         return np.bincount(owner, weights=z, minlength=len(full)) / np.maximum(1, np.bincount(owner, minlength=len(full)))
     @torch.no_grad()
     def embed(texts):
-        model.eval(); enc = tok([str(t) for t in texts], truncation=True, max_length=max_len)["input_ids"]
+        model.eval(); enc = clip_ids(_enc(tok, texts, max_len), V)
         out = None; idx = sorted(range(len(enc)), key=lambda i: len(enc[i]))
         for j, ids, am in _batches(enc, idx, bs * 4, pad):
-            with torch.autocast("cuda", dtype=dtype):
+            with torch.autocast(dt, dtype=dtype, enabled=dtype != torch.float32):
                 e = model.embed(ids.to(dev), am.to(dev)).float().cpu().numpy()
             if out is None:
                 out = np.zeros((len(enc), e.shape[1]), np.float16)
             out[j] = e
         return out
     return score, dict(best_auc=best[0], best_step=best[2], steps=step, n_steps=n_steps, hist=hist, aborted=aborted,
+                       head_only=head_only, n_lora=nlo, max_len=max_len,
                        minutes=round((time.time() - t_start) / 60, 1), q4=q4, embed=embed, state=best[1])
 
 

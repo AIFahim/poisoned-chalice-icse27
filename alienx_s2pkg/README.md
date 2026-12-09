@@ -1,5 +1,8 @@
 # alienx_s2pkg: model weights (not included in this repository)
 
+**Stage-2 evaluation:** these files are in `alienx_final_package.zip` on Google Drive; see "Assembling the
+package" in `../README.md` for where to put them.
+
 This folder holds the model files that `run.sh` loads. We put the adapters and models here, and they will
 not be public until the paper is accepted. Until then, `adapters/` and `models/` are empty.
 

@@ -27,4 +27,5 @@ done
 python "$HERE/src/s2x_stage2.py" \
     --target "$MODEL_PATH" --manifest "$PC_MANIFEST" \
     --train "$HERE/data/train.csv" --pkg "$HERE/alienx_s2pkg" \
+    --helpers "${PC_HELPERS:-all}" \
     --out "$OUT_DIR/submission.csv" --work "$OUT_DIR/work" 2>&1 | tee "$OUT_DIR/run.log"

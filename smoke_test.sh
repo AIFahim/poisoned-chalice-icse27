@@ -20,22 +20,29 @@ v = pd.read_csv(sys.argv[1]); v["membership"] = None
 v.groupby(v.sample_id.str.split("-").str[0], group_keys=False).head(50).to_csv(sys.argv[2], index=False)
 PY
 
+RC=0
 python "$HERE/src/s2x_stage2.py" \
     --target "$MODEL_PATH" --manifest "$OUT_DIR/smoke_manifest.csv" \
     --train "$HERE/data/train.csv" --pkg "$HERE/alienx_s2pkg" \
+    --helpers "${PC_HELPERS:-all}" \
     --out "$OUT_DIR/submission.csv" --work "$OUT_DIR/work" \
-    --smoke-train-rows 2000 --smoke-max-steps 60 2>&1 | tee "$OUT_DIR/smoke.log"
+    --smoke-train-rows 2000 --smoke-max-steps 60 2>&1 | tee "$OUT_DIR/smoke.log" || RC=$?
 
-python - "$OUT_DIR/smoke_manifest.csv" "$OUT_DIR/submission.csv" "$OUT_DIR/smoke.log" <<'PY'
-import sys, pandas as pd
-m, s, log = pd.read_csv(sys.argv[1]), pd.read_csv(sys.argv[2]), open(sys.argv[3]).read()
+python - "$OUT_DIR/smoke_manifest.csv" "$OUT_DIR/submission.csv" "$OUT_DIR/smoke.log" "$RC" <<'PY'
+import os, sys, pandas as pd
+m, log, rc = pd.read_csv(sys.argv[1]), open(sys.argv[3]).read(), int(sys.argv[4])
+result = [l for l in log.splitlines() if "RESULT:" in l]
+if not os.path.exists(sys.argv[2]):
+    print("\nSMOKE TEST: FAIL - no submission written, exit code", rc)
+    print("  ", result[-1].split("RESULT:")[-1].strip() if result else "no RESULT line")
+    sys.exit(1)
+s = pd.read_csv(sys.argv[2])
 ok = list(s.columns) == ["sample_id", "membership_score"] and len(s) == len(m) and s.membership_score.notna().all() \
      and (s.sample_id.values == m.sample_id.values).all()
 failed = [l for l in log.splitlines() if "FAILED" in l]
-comps = [l for l in log.splitlines() if "components" in l]
-print("\nSMOKE TEST:", "PASS" if ok and not failed else "FAIL")
-print("  rows", len(s), "of", len(m), "| columns", list(s.columns))
+print("\nSMOKE TEST:", "PASS" if ok and not failed and rc == 0 else "FAIL")
+print("  rows", len(s), "of", len(m), "| columns", list(s.columns), "| exit code", rc)
 print("  stage failures:", failed or "none")
-print("  ", comps[-1] if comps else "no components line")
-sys.exit(0 if ok and not failed else 1)
+print("  ", result[-1].split("RESULT:")[-1].strip() if result else "no RESULT line")
+sys.exit(0 if ok and not failed and rc == 0 else 1)
 PY
